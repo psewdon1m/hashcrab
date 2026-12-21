@@ -18,6 +18,18 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+      - name: Read release metadata with the scoped workflow token
+        if: github.repository == 'psewdon1m/hashcrab' && github.event_name == 'push'
+        env:
+          HASHCRAB_GITHUB_API_TOKEN: ${{ github.token }}
+          PYTHONPATH: deploy/stage05
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 - <<'PY'
+          from release_contract import release, source_revision
+          version = release("latest")["tag_name"]
+          print(f"Read stable tag {version}, commit {source_revision(version)}")
+          PY
       - name: Formatting
         run: |
           test -z "$(gofmt -l .)"
