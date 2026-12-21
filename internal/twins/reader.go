@@ -10,11 +10,13 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/hashcrab/hashcrab/internal/config"
@@ -532,6 +534,52 @@ func ServeReader(cfg config.Config, root string) error {
 	if !net.ParseIP(ip).IsLoopback() {
 		return errors.New("public reader must bind loopback")
 	}
-	s := &http.Server{Addr: cfg.Twins.PublicListen, Handler: handler, ReadHeaderTimeout: 3 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8 << 10, ErrorLog: log.New(io.Discard, "", 0)}
-	return s.ListenAndServe()
+	listener, err := net.Listen("tcp", cfg.Twins.PublicListen)
+	if err != nil {
+		return err
+	}
+	return serveReader(handler, listener)
+}
+
+func ServeReaderSocket(cfg config.Config, root, socket string) error {
+	if !filepath.IsAbs(socket) {
+		return errors.New("reader socket must be absolute")
+	}
+	handler, err := Reader(cfg, root)
+	if err != nil {
+		return err
+	}
+	info, err := os.Lstat(socket)
+	if err == nil {
+		if info.Mode()&os.ModeSocket == 0 {
+			return errors.New("reader path already exists and is not a socket")
+		}
+		c, dialErr := net.DialTimeout("unix", socket, time.Second)
+		if dialErr == nil {
+			c.Close()
+			return errors.New("reader socket is already serving")
+		}
+		if !errors.Is(dialErr, syscall.ECONNREFUSED) {
+			return dialErr
+		}
+		if err = os.Remove(socket); err != nil {
+			return err
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	listener, err := net.Listen("unix", socket)
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+	if err = os.Chmod(socket, 0666); err != nil {
+		return err
+	}
+	return serveReader(handler, listener)
+}
+
+func serveReader(handler http.Handler, listener net.Listener) error {
+	s := &http.Server{Handler: handler, ReadHeaderTimeout: 3 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8 << 10, ErrorLog: log.New(io.Discard, "", 0)}
+	return s.Serve(listener)
 }

@@ -90,11 +90,12 @@ func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBro
 	if err = os.WriteFile(opsfile, nil, 0666); err != nil {
 		return out, err
 	}
-	args := []string{"run", "--pull", "never", "--rm", "-d", "-p", "127.0.0.1::8443",
-		"--mount", "type=bind,source=" + temp + ",target=/probe",
-		"--mount", "type=bind,source=" + root + ",target=/release,readonly",
-		"--mount", "type=bind,source=" + logfile + ",target=/var/log/nginx/twins-access.ndjson",
-		"--mount", "type=bind,source=" + opsfile + ",target=/var/log/nginx/twins-ops.ndjson"}
+	args := append([]string{"run", "--pull", "never", "--rm", "-d"}, fixtureDockerUser()...)
+	args = append(args, "-p", "127.0.0.1::8443",
+		"--mount", "type=bind,source="+temp+",target=/probe",
+		"--mount", "type=bind,source="+root+",target=/release,readonly",
+		"--mount", "type=bind,source="+logfile+",target=/var/log/nginx/twins-access.ndjson",
+		"--mount", "type=bind,source="+opsfile+",target=/var/log/nginx/twins-ops.ndjson")
 	if bundle != "" {
 		args = append(args, "--mount", "type=bind,source="+bundle+",target=/bundle,readonly")
 	}
@@ -119,7 +120,7 @@ func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBro
 		time.Sleep(time.Millisecond * 50)
 	}
 	if !reachable {
-		_, err = command("", "docker", "run", "--pull", "never", "--rm", "--network", "none", "--mount", "type=bind,source="+temp+",target=/probe", "--entrypoint", "nginx", image, "-t", "-c", "/probe/nginx.conf")
+		_, err = command("", "docker", append(append([]string{"run", "--pull", "never", "--rm", "--network", "none"}, fixtureDockerUser()...), "--mount", "type=bind,source="+temp+",target=/probe", "--entrypoint", "nginx", image, "-t", "-c", "/probe/nginx.conf")...)
 		return out, fmt.Errorf("nginx startup failed: %v", err)
 	}
 	dial := net.Dialer{}

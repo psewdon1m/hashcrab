@@ -31,6 +31,7 @@
 
 # Local dependencies for browser and MCP checks
 node_modules/
+__pycache__/
 npm-debug.log*
 /playwright-report/
 /test-results/

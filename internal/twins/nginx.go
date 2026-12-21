@@ -34,7 +34,24 @@ func NginxWithLogs(cfg config.Config, root, documentRoot, cert, key string, port
 }
 
 func NginxWithMountedKey(cfg config.Config, root, documentRoot, cert, key string, port int, indexKeyFile, indexKeyMount, rawLog, opsLog string) ([]byte, error) {
-	if port < 1 || port > 65535 || !safeNginxPath.MatchString(documentRoot) || !safeNginxPath.MatchString(cert) || !safeNginxPath.MatchString(key) {
+	return nginxConfig(cfg, root, documentRoot, cert, key, port, indexKeyFile, indexKeyMount, rawLog, opsLog, NginxHostOptions{})
+}
+
+type NginxHostOptions struct {
+	CertificateDir string
+	ReaderSocket   string
+	HTTPInclude    bool
+}
+
+func NginxForHost(cfg config.Config, root, documentRoot string, port int, rawLog, opsLog string, host NginxHostOptions) ([]byte, error) {
+	if !safeNginxPath.MatchString(host.CertificateDir) || !safeNginxPath.MatchString(host.ReaderSocket) {
+		return nil, fmt.Errorf("unsafe per-host certificate or Unix socket path")
+	}
+	return nginxConfig(cfg, root, documentRoot, "", "", port, "", "", rawLog, opsLog, host)
+}
+
+func nginxConfig(cfg config.Config, root, documentRoot, cert, key string, port int, indexKeyFile, indexKeyMount, rawLog, opsLog string, host NginxHostOptions) ([]byte, error) {
+	if port < 1 || port > 65535 || !safeNginxPath.MatchString(documentRoot) || host.CertificateDir == "" && (!safeNginxPath.MatchString(cert) || !safeNginxPath.MatchString(key)) {
 		return nil, fmt.Errorf("invalid Nginx paths or port")
 	}
 	if !safeNginxPath.MatchString(rawLog) || !safeNginxPath.MatchString(opsLog) || path.Clean(rawLog) == path.Clean(opsLog) {
@@ -62,12 +79,19 @@ func NginxWithMountedKey(cfg config.Config, root, documentRoot, cert, key string
 		publicKey = strings.TrimSpace(string(raw))
 	}
 	var b bytes.Buffer
-	b.WriteString(`worker_processes 1;
+	if !host.HTTPInclude {
+		b.WriteString(`worker_processes 1;
 error_log /dev/null crit;
 pid /tmp/hashcrab-twins-nginx.pid;
 events { worker_connections 1024; }
 http {
-  server_tokens off;
+`)
+		b.WriteString(`  server_tokens off;
+  client_body_temp_path /tmp/hashcrab-client-body;
+  proxy_temp_path /tmp/hashcrab-proxy;
+  fastcgi_temp_path /tmp/hashcrab-fastcgi;
+  uwsgi_temp_path /tmp/hashcrab-uwsgi;
+  scgi_temp_path /tmp/hashcrab-scgi;
   gzip on;
   gzip_vary on;
   gzip_min_length 256;
@@ -76,6 +100,9 @@ http {
   if_modified_since exact;
   charset utf-8;
   charset_types application/json application/xml text/plain text/markdown text/css image/svg+xml;
+`)
+	}
+	b.WriteString(`
   map $remote_addr $origin {
     default external;
     127.0.0.1 internal;
@@ -109,14 +136,27 @@ http {
   log_format twins_ops escape=json '{"schema":"twins-edge-operations.v1","timestamp":"$time_iso8601","role":"$edge_role","operation":"$operation","status":$status}';
   log_format twins escape=json '{"schema":"edge_raw_event.v1","requestId":"$request_id","timestamp":"$time_iso8601","siteId":"$twins_site","hostname":"$server_name","method":"$request_method","httpVersion":"$server_protocol","path":"$log_path","routeClass":"$route_class","representation":"$representation","status":$status,"responseBytes":$body_bytes_sent,"latencyMs":0,"requestTimeSeconds":$request_time,"userAgent":"$http_user_agent","sourceIp":"$remote_addr","trafficOrigin":"$origin","originReason":"$origin_reason","originPolicyVersion":"twins-origin.v1","pageId":"$page_id","experimentId":"$twins_experiment","edgePolicyVersion":"twins-bot-policy.v1","contentSnapshotVersion":"$twins_snapshot","mcpOperation":"$mcp_operation","mcpResults":$mcp_results,"aiReferrer":"$ai_referrer"}';
 `)
-	fmt.Fprintf(&b, "  server { listen %d ssl default_server; server_name _; ssl_reject_handshake on; access_log off; }\n", port)
+	if !host.HTTPInclude {
+		fmt.Fprintf(&b, "  server { listen %d ssl default_server; server_name _; ssl_reject_handshake on; access_log off; }\n", port)
+	}
+	reader := cfg.Twins.PublicListen
+	if host.ReaderSocket != "" {
+		reader = "unix:" + host.ReaderSocket + ":"
+	}
 	for _, role := range m.Hosts {
+		if host.CertificateDir != "" {
+			cert = path.Join(host.CertificateDir, role.Host, "fullchain.pem")
+			key = path.Join(host.CertificateDir, role.Host, "privkey.pem")
+		}
 		fmt.Fprintf(&b, "  server {\n    listen %d ssl; server_name %s;\n    ssl_certificate %s; ssl_certificate_key %s; ssl_protocols TLSv1.2 TLSv1.3;\n", port, role.Host, cert, key)
 		fmt.Fprintf(&b, "    set $edge_role %s;\n", role.Role)
 		fmt.Fprintf(&b, "    set $twins_site \"%s\"; set $twins_experiment \"%s\"; set $twins_snapshot \"%s\";\n", ngValue(role.SiteID), ngValue(m.Experiment), ngValue(m.Snapshot))
 		b.WriteString("    set $log_path /unknown; set $route_class unknown; set $representation none; set $page_id \"\";\n")
 		fmt.Fprintf(&b, "    if ($ssl_server_name != %s) { return 421; }\n    if ($http_host = \"\") { return 421; }\n    if ($host != %s) { return 421; }\n", role.Host, role.Host)
 		fmt.Fprintf(&b, "    access_log %s twins if=$observation;\n    access_log %s twins_ops if=$operational;\n", rawLog, opsLog)
+		if host.CertificateDir != "" {
+			b.WriteString("    if ($origin = external) { return 404; }\n")
+		}
 		if role.Role != "control" {
 			b.WriteString("    location / { return 404; }\n")
 		}
@@ -160,10 +200,10 @@ http {
 				b.WriteString("      add_header Cache-Control no-store always; add_header X-Robots-Tag noindex always;\n    }\n")
 			}
 			if cfg.Twins.MCPEnabled {
-				proxyReader(&b, "= /mcp", "/mcp", "public_mcp", cfg.Twins.PublicListen)
+				proxyReader(&b, "= /mcp", "/mcp", "public_mcp", reader)
 			}
-			proxyReader(&b, "= /api/public/v1/search", "/api/public/v1/search", "public_search", cfg.Twins.PublicListen)
-			proxyReader(&b, "^~ /api/public/v1/evidence/", "/api/public/v1/evidence/", "public_evidence", cfg.Twins.PublicListen)
+			proxyReader(&b, "= /api/public/v1/search", "/api/public/v1/search", "public_search", reader)
+			proxyReader(&b, "^~ /api/public/v1/evidence/", "/api/public/v1/evidence/", "public_evidence", reader)
 		}
 		if role.Variant != "" {
 			for _, old := range m.LegacyRoutes {
@@ -193,7 +233,9 @@ http {
 		}
 		b.WriteString("  }\n")
 	}
-	b.WriteString("}\n")
+	if !host.HTTPInclude {
+		b.WriteString("}\n")
+	}
 	return b.Bytes(), nil
 }
 func ngValue(v string) string {

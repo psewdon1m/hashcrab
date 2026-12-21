@@ -36,6 +36,7 @@ import (
 )
 
 var version = "dev"
+var revision = "unknown"
 
 func main() {
 	log.SetFlags(log.Ldate | log.Ltime | log.LUTC)
@@ -50,6 +51,12 @@ func run(args []string) error {
 		return usageError()
 	}
 	if args[0] == "version" {
+		if len(args) == 2 && args[1] == "--json" {
+			return printJSON(map[string]string{"version": version, "revision": revision})
+		}
+		if len(args) != 1 {
+			return errors.New("version accepts only --json")
+		}
 		fmt.Println(version)
 		return nil
 	}
@@ -200,12 +207,16 @@ func run(args []string) error {
 		return printJSON(result)
 	case "twins-reader":
 		root := fs.String("root", "", "verified release directory")
+		socket := fs.String("socket", "", "listen on an absolute private Unix socket")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
 		cfg, err := config.Load(*configPath)
 		if err != nil {
 			return err
+		}
+		if *socket != "" {
+			return twins.ServeReaderSocket(cfg, choose(*root, cfg.Paths.Generated), *socket)
 		}
 		return twins.ServeReader(cfg, choose(*root, cfg.Paths.Generated))
 	case "twins-import", "twins-metric", "twins-freeze", "twins-admit", "twins-open", "twins-invalidate":
@@ -351,6 +362,9 @@ func run(args []string) error {
 		indexKey := fs.String("index-key-file", "", "optional public IndexNow key file")
 		rawLog := fs.String("raw-log", "", "override the configured observation log")
 		opsLog := fs.String("ops-log", "", "override the separate operations log")
+		certDir := fs.String("certificate-dir", "", "root of the per-host live certificates")
+		readerSocket := fs.String("reader-socket", "", "host path of the isolated reader Unix socket")
+		httpInclude := fs.Bool("http-include", false, "emit an include for an existing Nginx http context")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -359,8 +373,17 @@ func run(args []string) error {
 			return err
 		}
 		observationLog := choose(*rawLog, cfg.Paths.RawLog)
-		data, err := twins.NginxWithLogs(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *cert, *key, *port, *indexKey,
-			observationLog, choose(*opsLog, twins.OperationsLogPath(observationLog)))
+		operationsLog := choose(*opsLog, twins.OperationsLogPath(observationLog))
+		var data []byte
+		if *certDir != "" || *readerSocket != "" || *httpInclude {
+			if *indexKey != "" {
+				return errors.New("closed host configuration cannot publish an IndexNow key")
+			}
+			data, err = twins.NginxForHost(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *port, observationLog, operationsLog,
+				twins.NginxHostOptions{CertificateDir: *certDir, ReaderSocket: *readerSocket, HTTPInclude: *httpInclude})
+		} else {
+			data, err = twins.NginxWithLogs(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *cert, *key, *port, *indexKey, observationLog, operationsLog)
+		}
 		if err != nil {
 			return err
 		}
@@ -404,6 +427,8 @@ func run(args []string) error {
 			return errors.New("the candidate differs from the active release and requires the reviewed comparison hash")
 		}
 		return nil
+	case "twins-configure":
+		return configureDeployment(os.Stdout, fs, configPath, args[1:])
 	case "twins-layout":
 		prefix := fs.String("prefix", "", "absolute installed stack root")
 		if err := fs.Parse(args[1:]); err != nil {
@@ -730,7 +755,10 @@ func run(args []string) error {
 			return err
 		}
 		defer s.Close()
-		token := os.Getenv(cfg.Security.InternalTokenEnv)
+		token, err := configuredSecret(cfg.Security.InternalTokenEnv)
+		if err != nil {
+			return err
+		}
 		if token == "" {
 			return fmt.Errorf("environment variable %s is required", cfg.Security.InternalTokenEnv)
 		}
@@ -840,7 +868,10 @@ func loadProtector(cfg config.Config) (*privacy.Protector, error) {
 			}
 			return nil, nil
 		}
-		value := os.Getenv(name)
+		value, err := configuredSecret(name)
+		if err != nil {
+			return nil, err
+		}
 		if value == "" {
 			if required {
 				return nil, fmt.Errorf("environment variable %s is required", name)
@@ -871,7 +902,10 @@ func serve(configPath, listenOverride, fixtureAt string) error {
 		return err
 	}
 	defer s.Close()
-	keyValue := os.Getenv(cfg.Security.SessionKeyEnv)
+	keyValue, err := configuredSecret(cfg.Security.SessionKeyEnv)
+	if err != nil {
+		return err
+	}
 	if keyValue == "" {
 		return fmt.Errorf("environment variable %s is required", cfg.Security.SessionKeyEnv)
 	}
@@ -879,8 +913,14 @@ func serve(configPath, listenOverride, fixtureAt string) error {
 	if err != nil {
 		return fmt.Errorf("decode session key: %w", err)
 	}
-	owner := os.Getenv(cfg.Security.OwnerPasswordHashEnv)
-	readonly := os.Getenv(cfg.Security.ReadOnlyPasswordHashEnv)
+	owner, err := configuredSecret(cfg.Security.OwnerPasswordHashEnv)
+	if err != nil {
+		return err
+	}
+	readonly, err := configuredSecret(cfg.Security.ReadOnlyPasswordHashEnv)
+	if err != nil {
+		return err
+	}
 	if owner == "" || readonly == "" {
 		return errors.New("owner and readonly bcrypt password hashes are required")
 	}
@@ -976,5 +1016,5 @@ func choose(value, fallback string) string {
 }
 
 func usageError() error {
-	return errors.New("usage: hashcrab <hosts|prepare|generate|preflight|content-check|migrate|import|registry-update|ingest|classify|aggregate|freeze|report|backup|verify-backup|restore|retention|safety|monitor|serve|stress|twins-import|twins-metric|twins-admit|twins-open|twins-invalidate|twins-freeze|twins-layout|twins-diff|twins-reader|twins-nginx|twins-indexnow|twins-external-import|twins-external-fetch|hash-password|version> [flags]")
+	return errors.New("usage: hashcrab <hosts|prepare|generate|preflight|content-check|migrate|import|registry-update|ingest|classify|aggregate|freeze|report|backup|verify-backup|restore|retention|safety|monitor|serve|stress|twins-import|twins-metric|twins-admit|twins-open|twins-invalidate|twins-freeze|twins-layout|twins-configure|twins-diff|twins-reader|twins-nginx|twins-indexnow|twins-external-import|twins-external-fetch|hash-password|version> [flags]")
 }

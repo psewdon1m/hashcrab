@@ -81,10 +81,12 @@ func linuxArchive(cfg config.Config, out, image string, first twins.Manifest) er
 		return err
 	}
 	// The workspace and dependency cache are deliberately absent from this run.
-	_, err = command("", "docker", "run", "--pull", "never", "--rm", "--network", "none",
+	owner := fixtureDockerUser()
+	extract := append([]string{"run", "--pull", "never", "--rm", "--network", "none"}, owner...)
+	_, err = command("", "docker", append(extract,
 		"--mount", "type=bind,source="+pkg+",target=/package.tar.gz,readonly",
 		"--mount", "type=bind,source="+unpacked+",target=/out",
-		"--entrypoint", "/bin/sh", image, "-ec", `cd /out && tar -xzf /package.tar.gz && ./hashcrab generate --config config.yaml --out release >/dev/null && ./hashcrab preflight --config config.yaml --root release > verification.json`)
+		"--entrypoint", "/bin/sh", image, "-ec", `cd /out && tar -xzf /package.tar.gz && ./hashcrab generate --config config.yaml --out release >/dev/null && ./hashcrab preflight --config config.yaml --root release > verification.json`)...)
 	if err != nil {
 		return err
 	}
@@ -99,7 +101,8 @@ func linuxArchive(cfg config.Config, out, image string, first twins.Manifest) er
 	if v.Manifest != first.Hash {
 		return errors.New("Linux archive produced a different release")
 	}
-	_, err = command("", "docker", "run", "--pull", "never", "--rm", "--network", "none",
+	install := append([]string{"run", "--pull", "never", "--rm", "--network", "none"}, owner...)
+	_, err = command("", "docker", append(install,
 		"--mount", "type=bind,source="+unpacked+",target=/out",
 		"--mount", "type=bind,source="+tls+",target=/tls,readonly",
 		"--entrypoint", "/bin/bash", "golang:1.27-bookworm", "-ec", `
@@ -130,7 +133,7 @@ approval=$(sed -n 's/^  "approvalSha256": "\([a-f0-9]*\)".*/\1/p' release-compar
 test "${#approval}" -eq 64
 bash deploy/twins-switch.sh "$stack/bin/hashcrab" "$stack/changed.yaml" "$stack/releases" "$stack/releases/changed" "$stack/current" "$approval" >/dev/null
 test "$(readlink "$stack/current")" = "$stack/releases/changed"
-`)
+`)...)
 	if err != nil {
 		return err
 	}

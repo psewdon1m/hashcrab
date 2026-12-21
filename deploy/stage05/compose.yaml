@@ -1,0 +1,52 @@
+name: hashcrab
+services:
+  app:
+    image: ${APP_IMAGE:?}
+    user: "61123:61123"
+    command: [serve, --config, /configuration/lab.yaml, --listen, "0.0.0.0:8080"]
+    ports: ["127.0.0.1:${CONTROL_PORT:?}:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    pids_limit: 80
+    cpus: 1.0
+    environment:
+      HASHCRAB_SECRETS_FILE: /run/secrets/hashcrab
+    secrets:
+      - source: panel_secrets
+        target: hashcrab
+    volumes:
+      - "${APP_CONFIG:?}:/configuration/lab.yaml:ro"
+      - "${RELEASE_INPUTS:?}:/inputs:ro"
+      - "${PUBLISHED:?}:/published:ro"
+      - "${PRIVATE:?}:/private"
+      - "${EDGE_LOGS:?}:/edge:ro"
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    logging: &logging
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+  reader:
+    image: ${READER_IMAGE:?}
+    user: "61124:61124"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    init: true
+    mem_limit: 160m
+    pids_limit: 48
+    cpus: 0.75
+    volumes:
+      - "${APP_CONFIG:?}:/configuration/reader.yaml:ro"
+      - "${RELEASE_INPUTS:?}:/inputs:ro"
+      - "${PUBLISHED:?}:/published:ro"
+      - "${READER_SOCKET_DIR:?}:/socket"
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    logging: *logging
+secrets:
+  panel_secrets:
+    file: ${PANEL_SECRETS:?}
