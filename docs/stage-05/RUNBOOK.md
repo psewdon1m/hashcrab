@@ -1,6 +1,6 @@
 # Выпуск и установка HashCrab
 
-Выделите Ubuntu Server 24.04 amd64 с systemd, Python 3.12, nginx, curl, OpenSSL, jq, Docker Engine 28+ и Compose v2. Используйте доверенный пакетный источник Docker. На только что подготовленной машине проверьте следующие команды.
+Выделите Ubuntu Server 24.04 amd64 с systemd, Python 3.12, nginx, curl, OpenSSL, jq, iproute2, Docker Engine 28+ и Compose v2. Используйте доверенный пакетный источник Docker. На только что подготовленной машине проверьте следующие команды.
 
 ```bash
 cat /etc/os-release

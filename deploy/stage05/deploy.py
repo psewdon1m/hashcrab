@@ -178,6 +178,7 @@ class Install:
         require(not old or semver(doc["version"]) >= semver(old_version), "older versions require rollback")
         if old_version == doc["version"]:
             require(old["revision"] == doc["revision"] and old["images"] == doc["images"], "stable release identity changed")
+            stack.check_ports(old)
             stack.ready()
             return {"state": "UNCHANGED", **old}
         self.check_window(stack)

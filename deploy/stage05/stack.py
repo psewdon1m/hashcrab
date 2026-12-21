@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import ssl
@@ -153,6 +154,24 @@ class Stack:
             if source != str(NGINX) and tokens[:1] == ["server_name"]:
                 require(owned_hosts.isdisjoint(tokens[1:]), "a requested name is configured by another Nginx owner")
 
+    def check_ports(self, active):
+        control = self.cfg["CONTROL_PORT"]
+        current = ""
+        if active:
+            installed = self.root / "releases" / active["version"]
+            current = self.compose(installed, ["port", "app", "8080"], check=False).stdout.decode().strip()
+        require(current == "127.0.0.1:" + control or available(control), "control port is already occupied")
+        nginx_running = command(["systemctl", "is-active", "--quiet", "nginx"], check=False).returncode == 0
+        tls_port = self.cfg["NGINX_PORT"]
+        listeners = output(["ss", "-H", "-ltnp", "sport", "=", ":" + tls_port]).splitlines()
+        if listeners:
+            require(nginx_running, "TLS port is already occupied by another service")
+            master = output(["systemctl", "show", "-p", "MainPID", "--value", "nginx"]).strip()
+            require(master.isdecimal() and master != "0" and all(
+                re.search(rf'\("nginx",pid={master}(?:,|\))', listener) for listener in listeners),
+                "TLS port is already occupied outside the host Nginx")
+        return nginx_running
+
     def switch_nginx(self, fragment):
         require(not NGINX.is_symlink() and (not NGINX.exists() or NGINX.read_bytes().startswith(MARK)),
                 "refusing to overwrite an unowned Nginx include")
@@ -278,11 +297,7 @@ class Stack:
         mem = {line.split(":", 1)[0]: int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
                if line.startswith(("MemTotal:", "SwapTotal:"))}
         require(mem["MemTotal"] >= 1700 * 1024, "at least 1700 MiB of host RAM required")
-        if not active:
-            require(available(self.cfg["CONTROL_PORT"]), "control port is already occupied")
-        nginx_running = command(["systemctl", "is-active", "--quiet", "nginx"], check=False).returncode == 0
-        if not nginx_running:
-            require(available(self.cfg["NGINX_PORT"]), "TLS port is already occupied by another service")
+        nginx_running = self.check_ports(active)
         self.nginx_check_conflicts(active)
         if doc:
             for ref in doc["images"].values():

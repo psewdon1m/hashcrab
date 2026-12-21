@@ -86,6 +86,30 @@ fi
 jq -e '.state == "UNCHANGED"' "$evidence/repeat.json" >/dev/null
 active_before=$(sha256sum "$root/active.json")
 if flock --exclusive "$root/.lock" "$root/deploy.sh" backup; then exit 1; fi
+PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 - "$root" > "$evidence/port-conflicts.json" <<'PY'
+import json
+import socket
+import sys
+from pathlib import Path
+from host import parse
+from stack import Stack
+root = Path(sys.argv[1])
+cfg = parse((root / ".env").read_text())
+active = json.loads((root / "active.json").read_text())
+Stack(root, cfg, True).check_ports(active)
+for name in ("CONTROL_PORT", "NGINX_PORT"):
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen()
+        conflicting = {**cfg, name: str(server.getsockname()[1])}
+        try:
+            Stack(root, conflicting, True).check_ports(active)
+        except ValueError as error:
+            assert "occupied" in str(error)
+        else:
+            raise ValueError("an unrelated listener was accepted")
+print(json.dumps({"existingListenersAccepted": True, "foreignControlRejected": True, "foreignTLSRejected": True}))
+PY
 test "$active_before" = "$(sha256sum "$root/active.json")"
 for role in "${hosts[@]}"; do
     case "$role" in
