@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Run only on a clean, disposable Ubuntu runner with Docker and host Nginx.
 set -euo pipefail
-[[ $# == 2 ]] || { printf '%s\n' 'usage: fixture.sh VERIFIED_KIT EVIDENCE_DIR' >&2; exit 64; }
+[[ $# == 2 || $# == 3 ]] || { printf '%s\n' 'usage: fixture.sh VERIFIED_KIT EVIDENCE_DIR [REFERENCE_KIT]' >&2; exit 64; }
 kit=$(realpath -e -- "$1")
 evidence=$(realpath -m -- "$2")
-mkdir -m 0750 -p "$evidence"
+reference=${3:-$kit}
+mkdir -p "$evidence"
+chmod 0750 "$evidence"
 root=/srv/hashcrab-stage05-fixture
 test ! -e "$root"
 scratch=$(mktemp -d /var/tmp/hashcrab-fixture.XXXXXXXX)
@@ -39,7 +41,8 @@ request() {
 owner=$(openssl rand -base64 24)
 visitor=$(openssl rand -base64 24)
 runner=("$kit/deploy.sh" --root "$root" --fixture)
-"${runner[@]}" prepare --zone "$zone" --published 2027-01-15T00:00:00Z --snapshot editorial-twins.v1 \
+published=$(date -u -d '3 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+"${runner[@]}" prepare --zone "$zone" --published "$published" --snapshot editorial-twins.v1 \
     --tls-root "$tls/live" --tls-ca "$tls/ca.pem" --nginx-port "$port" \
     --owner-fd 3 --readonly-fd 4 3<<<"$owner" 4<<<"$visitor" > "$evidence/prepare.json"
 pre_hash=$(sha256sum "$root/.env" | cut -d' ' -f1)
@@ -47,7 +50,38 @@ pre_hash=$(sha256sum "$root/.env" | cut -d' ' -f1)
 test "$pre_hash" = "$(sha256sum "$root/.env" | cut -d' ' -f1)"
 test "$(stat -c %a "$root/.env")" = 600
 "${runner[@]}" doctor > "$evidence/doctor.json"
-"${runner[@]}" install > "$evidence/install.json"
+"$reference/deploy.sh" --root "$root" --fixture install > "$evidence/install.json"
+app_cli() {
+    local release
+    release=$(jq -er .version "$root/active.json")
+    release="$root/releases/$release"
+    docker compose --env-file "$release/compose.env" -f "$release/kit/compose.yaml" run --no-deps --rm -T app "$@"
+}
+if [[ $reference != "$kit" ]]; then
+    initial=$(jq -er .version "$root/active.json")
+    jq --arg now "$published" '{manifestHash, mode:"local", checkedAt:$now, hosts, tls:true,
+        intake:true, isolation:true, barrier:true}' "$root/releases/$initial/published/content/twins-manifest.json" > "$root/private/admission.json"
+    chown 61123:61123 "$root/private/admission.json"
+    common=(--config /configuration/lab.yaml --window twins-28d)
+    approval=$(app_cli twins-admit "${common[@]}" --fixture-at "$published" --evidence /private/admission.json | jq -er .sha256)
+    app_cli twins-open "${common[@]}" --fixture-at "$published" --approval "$approval" > "$evidence/open.json"
+    if "$root/deploy.sh" update --fixture-bundle "$kit"; then exit 1; fi
+    for role in climate-a climate-b; do request "$role" --fail "https://$role.$zone:$port/" >/dev/null; done
+    "$root/deploy.sh" _job intake > "$evidence/initial-intake.json"
+    end=$(date -u -d "@$(( $(date -u -d "$published" +%s) + 28 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)
+    freeze() { app_cli twins-freeze "${common[@]}" --fixture-at "$end" | jq -er .sha256; }
+    frozen=$(freeze)
+fi
+if [[ $reference != "$kit" ]]; then
+    "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update.json"
+    test "$(freeze)" = "$frozen"
+    "$root/deploy.sh" rollback > "$evidence/rollback.json"
+    test "$(freeze)" = "$frozen"
+    jq -e --slurpfile old "$evidence/install.json" '.state=="ROLLED_BACK" and .version==$old[0].version' "$evidence/rollback.json" >/dev/null
+    "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update-repeat.json"
+    test "$(freeze)" = "$frozen"
+    jq -n --arg digest "$frozen" '{frozenHash:$digest,observingBlockedUpdate:true}' > "$evidence/window.json"
+fi
 "$root/deploy.sh" install > "$evidence/repeat.json"
 jq -e '.state == "UNCHANGED"' "$evidence/repeat.json" >/dev/null
 for role in "${hosts[@]}"; do
@@ -84,6 +118,18 @@ for pair in "owner:$owner" "readonly:$visitor"; do
 done
 test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/mcp")" = 405
 test "$(request climate-b -o /dev/null -w '%{http_code}' "https://climate-b.$zone:$port/mcp")" = 404
+test "$(request api -o /dev/null -w '%{http_code}' "https://api.$zone:$port/api/control/v1/twins")" = 401
+live=$(jq -er .version "$root/active.json")
+live="$root/releases/$live"
+compose=(docker compose --env-file "$live/compose.env" -f "$live/kit/compose.yaml")
+reader_id=$("${compose[@]}" ps -q reader)
+docker inspect "$reader_id" | jq -e '.[0] | .HostConfig.NetworkMode=="none" and .HostConfig.ReadonlyRootfs and
+  .Config.User=="61124:61124" and all(.Mounts[]; .Destination=="/configuration/reader.yaml" or .Destination=="/inputs" or .Destination=="/published" or .Destination=="/socket")' > "$evidence/reader-isolation.json"
+for service in app reader; do
+    "${compose[@]}" stop "$service" >/dev/null
+    for role in climate-a climate-b; do request "$role" --fail "https://$role.$zone:$port/" >/dev/null; done
+    "${compose[@]}" start "$service" >/dev/null
+done
 ip netns add hc-stage05
 ip link add hc-stage05-host type veth peer name hc-stage05-client
 ip link set hc-stage05-client netns hc-stage05

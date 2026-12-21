@@ -97,6 +97,7 @@ class Stack:
     def stage(self, temp, kit, doc):
         shutil.copytree(kit, temp / "kit", ignore=shutil.ignore_patterns("deployment.json", "__pycache__"))
         atomic(temp / "deployment.json", json.dumps(doc))
+        atomic(temp / "kit/deployment.json", json.dumps(doc))
         cfg = self.cfg
         binary = kit / "hashcrab"
         yaml = output([binary, "twins-configure", "--config", kit / "inputs/lab.yaml", "--zone", cfg["ZONE"],
@@ -162,6 +163,35 @@ class Stack:
             command(["systemctl", "reload", "nginx"])
         elif fragment is not None:
             command(["systemctl", "enable", "--now", "nginx"])
+
+    def rotate(self):
+        from datetime import datetime, timezone
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
+        paths = [self.edge / n for n in ("edge.ndjson", "twins-operations.ndjson")]
+        for path in paths:
+            require(path.is_file() and not path.is_symlink(), "unsafe active log path")
+            path.rename(path.with_name(path.name + "." + stamp))
+            atomic(path, b"", 0o640)
+            os.chown(path, 0, APP)
+        command(["nginx", "-s", "reopen"])
+    def prune(self):
+        import re
+        import sqlite3
+        cutoff = time.time() - 7 * 86400
+        source = self.private / "observation.db"
+        with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as db:
+            for path in self.edge.iterdir():
+                if not re.fullmatch(r"(edge|twins-operations)\.ndjson\.[0-9]{20}", path.name):
+                    continue
+                require(path.is_file() and not path.is_symlink(), "unsafe rotated journal")
+                info = path.stat()
+                if info.st_mtime >= cutoff:
+                    continue
+                if path.name.startswith("edge.") and info.st_size:
+                    saved = db.execute("SELECT last_committed_offset FROM ingestion_files WHERE path=? ORDER BY id DESC LIMIT 1",
+                                       ("/edge/" + path.name,)).fetchone()
+                    require(saved == (info.st_size,), "old journal has uncommitted bytes, preserving it")
+                path.unlink()
 
     def probe(self, host, path, *, fail=True):
         port = self.cfg["NGINX_PORT"]

@@ -689,6 +689,7 @@ func run(args []string) error {
 		return printJSON(manifest)
 	case "retention":
 		archiveDir := fs.String("archive-dir", "runtime/archives", "sanitized fact archive directory")
+		pruneEdge := fs.Bool("prune-edge", true, "prune expired rotated edge journals")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -714,9 +715,12 @@ func run(args []string) error {
 			}
 			archives = append(archives, item)
 		}
-		removed, err := ops.PruneRotatedRawLogs(cfg.Paths.RawLog, cfg.Retention.RawDays, time.Now())
-		if err != nil {
-			return err
+		var removed []string
+		if *pruneEdge {
+			removed, err = ops.PruneRotatedRawLogs(cfg.Paths.RawLog, cfg.Retention.RawDays, time.Now())
+			if err != nil {
+				return err
+			}
 		}
 		if err := audit.Trim(ctx, s.DB, cfg.Retention.AuditDays, cfg.Retention.AuditCount, cfg.Retention.AuditBytes); err != nil {
 			return err

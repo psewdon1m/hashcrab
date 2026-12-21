@@ -10,6 +10,17 @@ reader=ghcr.io/$repo-reader
 tag_digest() {
     docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' | jq -er '.digest'
 }
+optional_digest() {
+    local result
+    if result=$(docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' 2>&1); then
+        jq -er '.digest' <<<"$result"
+    elif grep -Eiq '(manifest unknown|not found)' <<<"$result"; then
+        return 0
+    else
+        printf '%s\n' 'Cannot establish the previous registry pointer' >&2
+        return 1
+    fi
+}
 pointer() {
     local name=$1 ref=$2
     local digest
@@ -26,7 +37,7 @@ restore() {
         if [[ $prior == null ]]; then
             # The failed version is owned by this run. Delete it only if that
             # exact manifest became latest and the previous alias was absent.
-            now=$(tag_digest "$repository:latest" 2>/dev/null || true)
+            now=$(optional_digest "$repository:latest") || { failed=1; continue; }
             candidate=$(jq -er --arg role "$role" '.images[$role]' "$manifest")
             if [[ -n $now && $now == "${candidate##*@}" ]]; then
                 local package="${repository##*/}" version_id
@@ -44,15 +55,22 @@ restore() {
     if gh release view "$tag" --repo "$repo" --json isDraft > /dev/null 2>&1; then
         gh release edit "$tag" --repo "$repo" --draft=true --latest=false || failed=1
     fi
+    prior_release=$(jq -er .release "$previous") || return 1
+    gh release edit "$prior_release" --repo "$repo" --latest=true || failed=1
     if [[ $failed != 0 ]]; then
         printf '%s\n' 'ROLLBACK_FAILED: previous stable pointers require operator intervention' >&2
         return 1
     fi
 }
+restore_on_failure() {
+    local code=$?
+    if (( code != 0 )); then restore; fi
+    return "$code"
+}
 case "$mode" in
     capture)
-        current_app=$(tag_digest "$main:latest" 2>/dev/null || true)
-        current_reader=$(tag_digest "$reader:latest" 2>/dev/null || true)
+        current_app=$(optional_digest "$main:latest")
+        current_reader=$(optional_digest "$reader:latest")
         [[ -z $current_app && -z $current_reader || -n $current_app && -n $current_reader ]]
         stable=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
         python3 - "$stable" "$tag" <<'PY'
@@ -64,11 +82,11 @@ def version(tag):
 if version(sys.argv[2]) <= version(sys.argv[1]):
     raise SystemExit("older or already published stable version")
 PY
-        jq -n --arg app "$current_app" --arg reader "$current_reader" \
-            '{app:($app|select(length>0)//null),reader:($reader|select(length>0)//null)}' > "$previous"
+        jq -n --arg app "$current_app" --arg reader "$current_reader" --arg release "$stable" \
+            '{app:($app|select(length>0)//null),reader:($reader|select(length>0)//null),release:$release}' > "$previous"
         ;;
     promote)
-        trap 'rc=$?; if [[ $rc != 0 ]]; then restore; fi' EXIT
+        trap restore_on_failure EXIT
         digest_sha=$(jq -er .revision "$manifest")
         for role in app reader; do
             base=$main

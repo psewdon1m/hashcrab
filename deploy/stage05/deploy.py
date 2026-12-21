@@ -244,7 +244,7 @@ class Install:
             return stack.doctor(self.state(), manifest(json.loads((KIT / "deployment.json").read_text())))
         if args.action in ("status", "logs"):
             return self.status(stack, args.action == "logs")
-        with self.lock(shared=args.action == "_job"):
+        with self.lock():
             if args.action != "_job":
                 self.recover(stack)
             return self.perform(stack, args)
@@ -253,6 +253,11 @@ class Install:
         if args.action == "install":
             return self.activate(stack, KIT, manifest(json.loads((KIT / "deployment.json").read_text())))
         if args.action == "update":
+            if args.fixture_bundle:
+                require(args.fixture, "a local update bundle is accepted only in the reserved-zone fixture")
+                kit = args.fixture_bundle.resolve(strict=True)
+                doc = manifest(json.loads((kit / "deployment.json").read_text()))
+                return self.activate(stack, kit, doc)
             with tempfile.TemporaryDirectory() as temp:
                 folder = Path(temp)
                 doc = resolved_bundle(args.version, folder)
@@ -295,7 +300,11 @@ class Install:
             stack.oneoff(dest, ["classify", *common], kind="observer", network="bridge")
             return {"files": len(lines)}
         archive = self.backup(stack, dest)
-        stack.oneoff(dest, ["retention", *common, "--archive-dir", "/private/archives"])
+        stack.oneoff(dest, ["retention", *common, "--archive-dir", "/private/archives", "--prune-edge=false"])
+        stack.oneoff(dest, ["ingest", *common, "--all-files"], kind="observer")
+        stack.rotate()
+        stack.oneoff(dest, ["ingest", *common, "--all-files"], kind="observer")
+        stack.prune()
         old_files = sorted((stack.private / "backups").glob("hashcrab-*.zip"), reverse=True)[7:]
         for path in old_files:
             require(path.is_file() and not path.is_symlink(), "unsafe backup retention file")
@@ -318,6 +327,7 @@ def main():
     upd = sub.add_parser("update")
     upd.add_argument("--check", action="store_true")
     upd.add_argument("--version", default="latest")
+    upd.add_argument("--fixture-bundle", type=Path, help=argparse.SUPPRESS)
     restore = sub.add_parser("restore")
     restore.add_argument("--archive", required=True)
     restore.add_argument("--name", required=True)

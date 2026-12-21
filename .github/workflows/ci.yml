@@ -50,10 +50,20 @@ jobs:
         run: |
           evidence="$(mktemp -d)/acceptance"
           go run -mod=readonly ./cmd/stage04-check --config config/lab.twins.yaml --out "$evidence"
-          (cd "$evidence" && sha256sum --check SHA256SUMS)
+          (cd "$evidence" && sha256sum --check --quiet SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/stage04-evidence"
+          cp "$evidence"/{summary.json,checks.json,manifest-verification.json,baseline.json,stress.json} "$RUNNER_TEMP/stage04-evidence"
+          wc -l < "$evidence/SHA256SUMS" > "$RUNNER_TEMP/stage04-evidence/verified-file-count.txt"
       - name: Reconciliation smoke
         run: /tmp/hashcrab stress --events 10000 --chunk 1000 | tee /tmp/stress.json && jq -e '.reconciliationMismatches == 0 and .databaseIntegrity == "ok"' /tmp/stress.json
       - name: Stage 5 deployment contracts and Linux images
         run: |
           shellcheck deploy/stage05/*.sh
           bash deploy/stage05/check-local.sh "$RUNNER_TEMP/stage05-images"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-ci-evidence
+          path: |
+            ${{ runner.temp }}/stage04-evidence/
+            ${{ runner.temp }}/stage05-images/
+          if-no-files-found: error
