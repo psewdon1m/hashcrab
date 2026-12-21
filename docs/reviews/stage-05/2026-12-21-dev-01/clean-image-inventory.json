@@ -1,0 +1,23 @@
+{
+  "app": {
+    "dockerImageID": "sha256:67f87e627cb0553070da45c5c674cc820c7bcc9215b5258d2c197834e83d7046",
+    "user": "61123:61123",
+    "architecture": "amd64",
+    "revision": "3cc4d8a4cc586569a3829509582fde5bd353a3f6",
+    "files": [
+      "etc/ssl/certs/ca-certificates.crt",
+      "usr/bin/hashcrab"
+    ],
+    "markerAbsentFromLayersHistoryAndInspect": true
+  },
+  "reader": {
+    "dockerImageID": "sha256:037821fe2d239faf9684bb7fbf91a303f019b43f82b33d2179e9a550a70ddee0",
+    "user": "61124:61124",
+    "architecture": "amd64",
+    "revision": "3cc4d8a4cc586569a3829509582fde5bd353a3f6",
+    "files": [
+      "usr/bin/hashcrab"
+    ],
+    "markerAbsentFromLayersHistoryAndInspect": true
+  }
+}

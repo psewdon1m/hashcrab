@@ -1,0 +1,10 @@
+test_archives_reject_links_and_traversal (test_contract.DeploymentContracts.test_archives_reject_links_and_traversal) ... ok
+test_dotenv_has_no_shell_expansion (test_contract.DeploymentContracts.test_dotenv_has_no_shell_expansion) ... ok
+test_github_redirect_and_asset_guard (test_contract.DeploymentContracts.test_github_redirect_and_asset_guard) ... ok
+test_manifest_rejects_changed_identity (test_contract.DeploymentContracts.test_manifest_rejects_changed_identity) ... ok
+test_second_latest_failure_restores_both_aliases_and_release (test_promotion.PromotionStandIn.test_second_latest_failure_restores_both_aliases_and_release) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.383s
+
+OK

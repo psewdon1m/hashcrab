@@ -1,0 +1,9 @@
+{
+  "scope": "disposable-ubuntu",
+  "firstIntake": "60s from timer activation",
+  "daily": "1d from timer activation",
+  "enabledTimers": 2,
+  "immediateRepeatInstalls": 8,
+  "parallelInstallRejected": true,
+  "retryAfterLockReleased": "UNCHANGED"
+}

@@ -1,0 +1,19 @@
+{"state": "PREPARED", "configuration": "/tmp/install/.env"}
+{"state": "PREPARED", "configuration": "/tmp/install/.env"}
+{"tlsNames": 7}
+unsafe mode refused
+mismatched TLS path refused
+{
+  "revision": "6dbdd0e2a1fa8d1fd295542aaf75e112656dd3b9",
+  "version": "v0.0.2"
+}
+Ubuntu package hashes, mode, key preservation, seven independent TLS identities and negative tests passed.
+different private key in correct archive refused
+hostname refused
+expiry refused
+chain refused
+All seven original test certificates pass again.
+debconf: delaying package configuration, since apt-utils is not installed
+2026/12/21 17:17:52 [notice] 2440#2440: signal process started
+2026/12/21 17:17:54 [notice] 2493#2493: signal process started
+Host-Nginx include: 7/7 SNI trusted, 2/2 static hosts, one fingerprint rotated, invalid reload preserved 7/7 previously served certificates.

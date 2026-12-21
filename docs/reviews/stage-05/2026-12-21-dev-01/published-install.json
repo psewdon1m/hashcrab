@@ -1,0 +1,1 @@
+{"state": "INSTALLED", "version": "v0.0.3", "revision": "63d46b7732be8b53b90f8ccc0531eb1f2856d8df", "images": {"app": "ghcr.io/psewdon1m/hashcrab@sha256:625f993c755e3c3c8ee4230a8c36d02b25db0bb5597a9cf42d8cbdbe1d7fad8b", "reader": "ghcr.io/psewdon1m/hashcrab-reader@sha256:8ec6313a81cb5fc29c6b3d5b67ae06424ad3b7e91071ad23f7183ebcd083f21d"}, "previous": null}

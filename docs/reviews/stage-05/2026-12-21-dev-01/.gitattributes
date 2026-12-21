@@ -1,0 +1,2 @@
+# Preserve SHA-256 evidence byte for byte across checkouts.
+* -text

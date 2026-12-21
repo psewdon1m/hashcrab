@@ -1,0 +1,7 @@
+{
+  "schema": "hashcrab-release.v1",
+  "version": "v0.0.2",
+  "sourceCommit": "50de449404f426c1f7fdf23c78b056904f259312",
+  "toolchain": "go version go1.27.0 linux/amd64",
+  "artifactSha256": "856018f83c5ee0b3aa6fba45ab9761bedfebfc1ca62d5cf4ebbdff5aad86b710"
+}

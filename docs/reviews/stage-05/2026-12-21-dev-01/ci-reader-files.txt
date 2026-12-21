@@ -1,0 +1,15 @@
+.dockerenv
+dev/
+dev/console
+dev/pts/
+dev/shm/
+etc/
+etc/hostname
+etc/hosts
+etc/mtab
+etc/resolv.conf
+proc/
+sys/
+usr/
+usr/bin/
+usr/bin/hashcrab

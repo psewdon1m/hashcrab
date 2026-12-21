@@ -1,0 +1,434 @@
+{
+  "schema": "hashcrab-stage05-acceptance.v1",
+  "revision": "63d46b7732be8b53b90f8ccc0531eb1f2856d8df",
+  "ci": "https://github.com/psewdon1m/hashcrab/actions/runs/50869633438",
+  "releaseRun": "https://github.com/psewdon1m/hashcrab/actions/runs/50873328130",
+  "criteria": [
+    {
+      "id": "D01",
+      "status": "PASS",
+      "reason": "Linux/amd64 проверен для app и reader. На исходном SHA GitHub подтвердил gofmt, vet, race, сборку, скрипты, зависимости и установочный прогон.",
+      "artifacts": [
+        {
+          "path": "ci-jobs.json",
+          "sha256": "bf979e04770fb7a0264d2726a9b80ee538f2bacc67b030a771607fd8e7976c2c"
+        },
+        {
+          "path": "ci-app-image.json",
+          "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+        },
+        {
+          "path": "ci-reader-image.json",
+          "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "reason": "На SHA выпуска 17 PASS, 0 FAIL, 0 BLOCKED. Сохранены исходные контрольные материалы и прежний манифест. Новый эталон подтверждает 216 источников, 288 публикаций, 324 HTML, 504 представления, 855 маршрутов и 81 пару, в том числе 72 статьи.",
+      "artifacts": [
+        {
+          "path": "ci-summary.json",
+          "sha256": "081829112ba6ef7ef4c9ae8db05cb876c17cffef59081577adab3882ace27427"
+        },
+        {
+          "path": "ci-manifest-verification.json",
+          "sha256": "1957b6d7b8128c08e1b75422f2b258e576e6594d3e13ce40a4a8d567cf8105b8"
+        },
+        {
+          "path": "ci-baseline.json",
+          "sha256": "7705bda24f36b74d94e9a2ea0fb46501496a335d233dc815dd52882aaba7e277"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "reason": "Для app и reader подтверждены Linux/amd64, OCI-метки и непривилегированные пользователи. Инвентаризация чистых образов и поиск тестового маркера прошли. Reader работает без сети, с rootfs только для чтения, публикует MCP discovery через Unix-сокет.",
+      "artifacts": [
+        {
+          "path": "ci-app-files.txt",
+          "sha256": "493ef75082be02e6588fc2d1e2b1b05681aaa1de9922734ae1e35cefc761e77f"
+        },
+        {
+          "path": "ci-reader-files.txt",
+          "sha256": "fb43312062bf080653d339a8c4a1507ab7f3dd87a84c7bad55270a61fc46102a"
+        },
+        {
+          "path": "clean-image-inventory.json",
+          "sha256": "2752b6c5ce4b5b9732135724b6a2a58a04d7aa642a24ee74700b2ca252bd4795"
+        },
+        {
+          "path": "reader-socket.txt",
+          "sha256": "c66265b8f9a9cf89184880cf91e1a85d9b1ca46565ea80dc19e22fc966f9c4d1"
+        },
+        {
+          "path": "published-reader-isolation.json",
+          "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+        },
+        {
+          "path": "local-oci-attestations.json",
+          "sha256": "d6ceb05f81e4fa4c564d5d2c373567c766d78aba94110d0553046c0e2bb0f138"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "reason": "Чистая Ubuntu прошла prepare, doctor, install без checkout и компиляции. Повтор дал UNCHANGED, настройки и учётные данные сохранились.",
+      "artifacts": [
+        {
+          "path": "published-install.json",
+          "sha256": "de6120092cfc21810b5a02e98859715770ac8f801351a0839d8cc0b913089010"
+        },
+        {
+          "path": "published-repeat.json",
+          "sha256": "56e3731d19675bd7d5eaaf8590770fcc5db3af8158a8b17ec0f5a62a2098ec52"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "reason": "В окружении установки .env имеет 0600. Небезопасные настройки отклонены. Существующие слушатели приняты, посторонние на портах управления и TLS отклонены. Обе учётные записи проверены.",
+      "artifacts": [
+        {
+          "path": "vm-port-conflicts.json",
+          "sha256": "0940efa61d9d0bc01082a837805d3ec916c39a3b1b31fad2b47c364ea08df34d"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "ubuntu-container.txt",
+          "sha256": "3ab6bbadbe28161e6826eefd502cd71f4b76140ed57404474ee1525382545353"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "reason": "Подтверждены семь доверенных SNI. Ошибки срока, имени, пары ключа и цепочки отклонены. При ротации изменился один отпечаток. При повреждении прежние HTTPS-ответы сохранились.",
+      "artifacts": [
+        {
+          "path": "published-tls-before.txt",
+          "sha256": "2c32f3f619df503d2279bfa5d62da1f27953573a5f536c5597b3e238765c7f4b"
+        },
+        {
+          "path": "published-tls-after.txt",
+          "sha256": "b7a640ebc568773fa2ff9a8cd3a8a4a6c45a5f5cd3b21786f8eaf2ac5de51ff0"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "ubuntu-container.txt",
+          "sha256": "3ab6bbadbe28161e6826eefd502cd71f4b76140ed57404474ee1525382545353"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "status": "PASS",
+      "reason": "Клиент из внешнего сетевого пространства получил 404. Внутренние проверки прошли на четырёх сайтах, двух gateway и контуре управления. MCP доступен по маршруту V1, V0 вернул 404.",
+      "artifacts": [
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "published-status.json",
+          "sha256": "57dd950bd20b884e197fff94066ddf5e1c358a07ef62ee43f2f153bf707ee699"
+        },
+        {
+          "path": "wsl-reader-isolation.json",
+          "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "status": "PASS",
+      "reason": "В журнале Nginx подтверждён адрес отдельного тестового узла. Служебные события исключены из публичных фактов. В нагрузке полностью сверены 4 050 публичных фактов из 4 050, ротация и догон прошли.",
+      "artifacts": [
+        {
+          "path": "vm-resource-load.json",
+          "sha256": "71ebf39f91a1b70b9362b0933dbf85eeb853e57eed479a0e772c651fa32cbe52"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "ci-summary.json",
+          "sha256": "081829112ba6ef7ef4c9ae8db05cb876c17cffef59081577adab3882ace27427"
+        },
+        {
+          "path": "published-intake.json",
+          "sha256": "df610f395f7aee735a3d2cf6411fc0282338c660ffefc2e853f4693c796c37b0"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "status": "PASS",
+      "reason": "После перезагрузки Ubuntu VM активны службы и оба таймера, установка вернула UNCHANGED. При остановке каждого контейнера статические страницы продолжали работать. После активации первый запуск обслуживания отложен на 60 секунд.",
+      "artifacts": [
+        {
+          "path": "vm-after-reboot.json",
+          "sha256": "36e68e5f275413e881741452d21e6aeb71b37f0e54384e289d87049f344c2c5d"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "wsl-restart.txt",
+          "sha256": "24f73e621219cabf908abd56e894cb5ffae7aeb6f38da86cebdc2e01c4cbbc4c"
+        },
+        {
+          "path": "wsl-cli.json",
+          "sha256": "3becb29448d6e0a917d125d0782e4c5c00a697ebd401996ce8b7500143cee830"
+        },
+        {
+          "path": "wsl-timer-contention.json",
+          "sha256": "432cdc69142d09e95cecb890a7dd37539acabeb01dc24da9a5ebd3f91f5af6de"
+        },
+        {
+          "path": "published-intake-schedule.txt",
+          "sha256": "af7e7bbdf2f8416dfd5763bc0b550d05ff9c7a0e31a4c118872472111de845c9"
+        },
+        {
+          "path": "independent-update-check.json",
+          "sha256": "fb41ceb8e30fcd2e63af8a15f80c9418de0bcc7bf5d554478cc3df9bbcf3f1a1"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "status": "PASS",
+      "reason": "Проверены A → B → A → B и повторная установка. При OBSERVING обновление отклонено. Закрытый отчёт после переключений сохранил хеш.",
+      "artifacts": [
+        {
+          "path": "candidate-window.json",
+          "sha256": "613f806c879b7e53ba89bbddbe0f9d8773ac2731894ac47ec9851e87b99a6461"
+        },
+        {
+          "path": "candidate-rollback.json",
+          "sha256": "345cd1cb4a50b6210ea32fcc0e6dd533be7d609379660d3934d8a85d7d68481b"
+        },
+        {
+          "path": "wsl-window.json",
+          "sha256": "a5160dba31973871f1e1742172ead8291942fe64d93ccd006cde86385c30dea0"
+        },
+        {
+          "path": "wsl-offline-rollback.json",
+          "sha256": "85b1ea74eeb6ade1c23b2e6b0c3db8114b51a45f7ef94262d423c9e67fdfc3e1"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "status": "PASS",
+      "reason": "Проверены ошибки пакета, дайджеста, схемы, конкурирующего запуска, миграции, readiness и места на диске. Покрыты прерывание, локальный откат при остановленном реестре и отдельное состояние ROLLBACK_FAILED.",
+      "artifacts": [
+        {
+          "path": "vm-low-disk.json",
+          "sha256": "4ac56669a2ed33c8f5e5348cd854f709c05766e0fc67ba3cbd2217652355580f"
+        },
+        {
+          "path": "vm-port-conflicts.json",
+          "sha256": "0940efa61d9d0bc01082a837805d3ec916c39a3b1b31fad2b47c364ea08df34d"
+        },
+        {
+          "path": "operation-recovery.txt",
+          "sha256": "2098f2f232b9b8f0942d044eaed80821db6ac86b94003f51108ede70be161d77"
+        },
+        {
+          "path": "negative-contracts.txt",
+          "sha256": "84e0bb9d49260009e8750fb507bdf4c4fe297463b3eadd7040fde3c4c2f4a51e"
+        },
+        {
+          "path": "wsl-offline-rollback.json",
+          "sha256": "85b1ea74eeb6ade1c23b2e6b0c3db8114b51a45f7ef94262d423c9e67fdfc3e1"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "status": "PASS",
+      "reason": "Восстановленная SQLite прошла integrity_check и обслужила панель. Один новый факт принят, повтор дал 0. Повреждённый архив отклонён. Очередь проверена отдельно, тестовый приёмник работал по loopback.",
+      "artifacts": [
+        {
+          "path": "published-restore-continuity.json",
+          "sha256": "4449b0ef83ba568045ddd4d435b37418082e302d22d712827a3c3abb2fc697c8"
+        },
+        {
+          "path": "wsl-queue-restore.json",
+          "sha256": "0d988f3141b6525976873eeaabe1cd19d7676e9224eae2005c33d7329454cbff"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "status": "PASS",
+      "reason": "Изолированная Ubuntu VM с 2 ГиБ RAM, без swap и диском 20 ГиБ выдержала 900 секунд профиля. Нет OOM, перезапусков, ошибок 5xx или потерь. Время догона, свободный диск и прогноз приведены ниже.",
+      "artifacts": [
+        {
+          "path": "vm-resource-load.json",
+          "sha256": "71ebf39f91a1b70b9362b0933dbf85eeb853e57eed479a0e772c651fa32cbe52"
+        },
+        {
+          "path": "vm-after-reboot.json",
+          "sha256": "36e68e5f275413e881741452d21e6aeb71b37f0e54384e289d87049f344c2c5d"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "status": "PASS",
+      "reason": "Негативные проверки источника, версии, несовместимости, хеша и частичного продвижения пройдены. Release workflow сверил исходный SHA и успешный CI. Для двух образов получены SBOM и provenance. Первый релизный прогон проверил восстановление прежнего latest на реальной инфраструктуре GitHub.",
+      "artifacts": [
+        {
+          "path": "negative-contracts.txt",
+          "sha256": "84e0bb9d49260009e8750fb507bdf4c4fe297463b3eadd7040fde3c4c2f4a51e"
+        },
+        {
+          "path": "release-jobs.json",
+          "sha256": "6837c026e3df46220b081b987774665b67f293db3290ddc4bac5bf1494e64512"
+        },
+        {
+          "path": "release-assets.json",
+          "sha256": "6ebe0a41f9211296d3e054c908834e1074cb69e18a1cbff12aa897b33da818cc"
+        },
+        {
+          "path": "local-oci-attestations.json",
+          "sha256": "d6ceb05f81e4fa4c564d5d2c373567c766d78aba94110d0553046c0e2bb0f138"
+        },
+        {
+          "path": "app-sbom.json",
+          "sha256": "7b902c23ca54b52207f9b94f667bc3bff3a0bb881ad5f65b7b28abcdf496b242"
+        },
+        {
+          "path": "reader-sbom.json",
+          "sha256": "2c155c8ba42f69bdb0552c3c80249da10d8a62c3f8ba869e7a188c1e5da970dc"
+        },
+        {
+          "path": "app-provenance.json",
+          "sha256": "1ee11131cf0198f8b6a864aebfcee7652899e8768e024aff0a2c47d9358501c9"
+        },
+        {
+          "path": "reader-provenance.json",
+          "sha256": "0e46d5caa9208711a0cc41f6640ffd58be70c5a7a5b5425fdd555a5517bf9e8b"
+        },
+        {
+          "path": "v0.0.2-live-recovery.json",
+          "sha256": "35de6fe7a2e5af6309d49ea32c1b2902e4da51ddaf81e1a2103c279afae170c4"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "status": "PASS",
+      "reason": "На исходном SHA подтверждены основной CI, стабильный релиз и его фактически скачанные активы. v0.0.1 и его ZIP остались доступны.",
+      "artifacts": [
+        {
+          "path": "release-jobs.json",
+          "sha256": "6837c026e3df46220b081b987774665b67f293db3290ddc4bac5bf1494e64512"
+        },
+        {
+          "path": "release-assets.json",
+          "sha256": "6ebe0a41f9211296d3e054c908834e1074cb69e18a1cbff12aa897b33da818cc"
+        },
+        {
+          "path": "deployment.json",
+          "sha256": "ca168a30c357f4fd3e9f30acdebd5f204959818437fca3c33db765b06ae3f71c"
+        },
+        {
+          "path": "previous-release.json",
+          "sha256": "bc791e916f27a564b5c45d5a71d07ccf42912848056c1731428824245dc85636"
+        },
+        {
+          "path": "independent-published-check.json",
+          "sha256": "db6b72cf4711aad7fc6ac92a77c6d9ce79857af0493c3d732fa64a98ed1de4ff"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "status": "PASS",
+      "reason": "Для обоих опубликованных образов получатель без прав записи выполнил pull по latest, версии, SHA-тегу и digest. Указатели совпали с deployment.json.",
+      "artifacts": [
+        {
+          "path": "published-registry-access.json",
+          "sha256": "879949b37b387b70c1cabbe4e0aaaa3e24763a9a2a890f26170e58104fd741f5"
+        },
+        {
+          "path": "deployment.json",
+          "sha256": "ca168a30c357f4fd3e9f30acdebd5f204959818437fca3c33db765b06ae3f71c"
+        },
+        {
+          "path": "release-jobs.json",
+          "sha256": "6837c026e3df46220b081b987774665b67f293db3290ddc4bac5bf1494e64512"
+        },
+        {
+          "path": "anonymous-ghcr.json",
+          "sha256": "c162e20488be2caa36df52bc8d6433d335ebf3543568563e9af289d496a7218f"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "status": "PASS",
+      "reason": "На отдельном новом Ubuntu runner bootstrap latest скачал реальные активы. Проверка и установка прошли без checkout, с защищённой TLS-выдачей, двумя учётными записями, MCP server/discover, приёмом, перезапуском Docker и backup/restore.",
+      "artifacts": [
+        {
+          "path": "published-registry-access.json",
+          "sha256": "879949b37b387b70c1cabbe4e0aaaa3e24763a9a2a890f26170e58104fd741f5"
+        },
+        {
+          "path": "published-fixture.json",
+          "sha256": "ee142b492dafee8ba249a4104690ddf074cfba85ad755e00ee8ac1c15956d90b"
+        },
+        {
+          "path": "published-install.json",
+          "sha256": "de6120092cfc21810b5a02e98859715770ac8f801351a0839d8cc0b913089010"
+        },
+        {
+          "path": "published-restore-continuity.json",
+          "sha256": "4449b0ef83ba568045ddd4d435b37418082e302d22d712827a3c3abb2fc697c8"
+        },
+        {
+          "path": "published-mcp-discovery.json",
+          "sha256": "67512fed2969156c335302aab92effde2b2f234ff1f40b97ebb188d86722afea"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "status": "PASS",
+      "reason": "ТЗ, README, инструкция, матрица и протокол доступны. Приложена машинная сводка по 18 уникальным ID. Контрольные суммы и ссылки проверены.",
+      "artifacts": [
+        {
+          "path": "REVIEW.md",
+          "sha256": "622b38972413dd069288389a152f2c1d21112d5d0408f87dd97f8ba1ddcb890c"
+        },
+        {
+          "path": "verify-submission.py",
+          "sha256": "42424f760bcf5c6a8947906be2339a7b20004cd7015110ad30d59be102a684b7"
+        },
+        {
+          "path": "github-archives.json",
+          "sha256": "af1edde1319259752d31852ed6ecbb63a25035e6a0986448ce5d65c45bdfce3e"
+        }
+      ]
+    }
+  ]
+}

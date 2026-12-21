@@ -1,0 +1,13 @@
+{
+  "releaseRestored": "v0.0.1",
+  "registry": [
+    {
+      "reference": "ghcr.io/psewdon1m/hashcrab:latest",
+      "missingAfterRollback": true
+    },
+    {
+      "reference": "ghcr.io/psewdon1m/hashcrab-reader:latest",
+      "missingAfterRollback": true
+    }
+  ]
+}

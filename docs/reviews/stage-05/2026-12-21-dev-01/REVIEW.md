@@ -1,0 +1,29 @@
+# Этап 5. Протокол разработчика
+
+Задача по [ТЗ](../../../STAGE_05_RELEASE_AND_DEPLOYMENT.md) выполнялась в изолированной Ubuntu, в GitHub Actions и в GitHub Releases/GHCR. Допуск среды эксплуатации ведётся отдельно.
+
+## Сборка и испытания
+
+- Команда `go test -race -count=1 ./...` выполняется в основном GitHub CI вместе с gofmt, go vet, сборкой, проверкой схем и ShellCheck. Команда `go run -mod=readonly ./cmd/stage04-check --config config/lab.twins.yaml --out /tmp/hashcrab-stage04` повторяет S01–S17. Список доказательств проверяется через `sha256sum --check`. [CI исходного SHA](https://github.com/psewdon1m/hashcrab/actions/runs/50869633438).
+- `bash deploy/stage05/check-local.sh` проверяет контракты поставки, файлы и владельцев образов. `fixture.sh` устанавливает проверенный комплект на одноразовой Ubuntu, проверяет 4+2+1 роли, семь имён TLS, изоляцию reader, источник запроса Nginx, два входа, ротацию сертификата, резервное копирование и продолжение приёма. [Предыдущие локальные доказательства](LOCAL.md), [ответ MCP через TLS на изолированной установке](wsl-https-mcp.json).
+- `build-vm-fixture.sh` и `vm-smoke.sh` запускают изолированный набор A/B на Ubuntu 24.04 amd64 с systemd, 2 ГиБ RAM без swap и диском 20 ГиБ. Исполняются три 30-секундных пика 20 запросов/с, восстановление приёма на отдельной SQLite, проверка отказа при нехватке места и перезагрузка ОС. [Задание Ubuntu](https://github.com/psewdon1m/hashcrab/actions/runs/50869633438/job/157012798855).
+- На отдельной локальной Ubuntu 15 минут дали 4 500 HTTPS 200 и 4 050 из 4 050 публичных фактов. Догон 4,21 с. В отдельном восстановлении сохранились 81 запись IndexNow и замороженный отчёт, один пакет принял тестовый endpoint loopback. [Нагрузка WSL](wsl-load-summary.json), [тест очереди](wsl-queue-restore.json).
+- На предшествующих ревизиях воспроизведены гонка готовности HTTPS, права на чтение Linux-доказательств, отказ ingest для отметок Nginx с ненулевым смещением, приём чужих слушателей, SC2054 для аргумента QEMU и сбой доверия Docker к TLS локального реестра. Готовность проверяется реальными TLS-запросами, нормализация выполняется схемой `edge_raw_event.twins.v2` с прежним хешем сырой строки, порты сверяются с активными слушателями, аргумент QEMU передаётся одной строкой. Docker и containerd получают новое доверие к реестру только внутри одноразовой VM. [Локальная репетиция SBOM, provenance и OCI-указателей](local-oci-attestations.json). Сохранены результаты [раннего успешного Linux-прогона](https://github.com/psewdon1m/hashcrab/actions/runs/50853148224), [Ubuntu до последней правки](https://github.com/psewdon1m/hashcrab/actions/runs/50859762968/artifacts/17463119409) и [отдельной проверки порта](wsl-port-conflict.txt).
+
+## Восстановление прежнего latest при первой публикации
+
+У v0.0.2 прошли сборка, кандидат и продвижение. Отдельная проверка скачала реальные образы по всем четырём адресам обоих пакетов и успешно выполнила первую установку. Повторная установка совпала с первым запуском таймера и получила штатный отказ по блокировке. Восстановление вернуло v0.0.1 в GitHub Latest и сняло новые GHCR latest, которых прежде не было. Тег v0.0.2 сохранён. В новой версии запуск обслуживания отсчитывается от активации таймера. Проверка ждёт освобождения блокировки только при точной служебной ошибке. Непосредственный параллельный вызов по-прежнему отклоняется. [Опубликованный прогон v0.0.2](https://github.com/psewdon1m/hashcrab/actions/runs/50868273889/job/157010843913) · [Восстановление](https://github.com/psewdon1m/hashcrab/actions/runs/50868273889/job/157011460915) · [Контроль lock и таймера](wsl-timer-contention.json).
+
+## Опубликованный v0.0.3
+
+Исходный SHA `63d46b7732be8b53b90f8ccc0531eb1f2856d8df`. Главный CI и четыре обязательных релизных задания дали success. Ветка восстановления успешно проверена при первой попытке и пропущена при успешной публикации v0.0.3. [CI](https://github.com/psewdon1m/hashcrab/actions/runs/50869633438) · [Release workflow](https://github.com/psewdon1m/hashcrab/actions/runs/50873328130) · [Чистая установка latest](https://github.com/psewdon1m/hashcrab/actions/runs/50873328130/job/157028218814).
+
+Скачаны все 11 активов GitHub Latest. Сошлись размеры и SHA-256 API, файл SHA256SUMS, манифест и sidecar совместимого ZIP. Исходный `deployment.json` совпал байт в байт с проверенным кандидатом. Оба опубликованных OCI-индекса проверены анонимным pull через latest, версию, SHA и digest. [Выпуск](https://github.com/psewdon1m/hashcrab/releases/tag/v0.0.3) · [Сверка активов](release-assets.json) · [Анонимный доступ](published-registry-access.json).
+
+Свежий runner выполнил `python3 artifacts/bootstrap.sh --version latest --out public-kit` и установил комплект без checkout. Повтор вернул UNCHANGED. Получены семь доверенных TLS-ответов, успешный MCP server/discover, входы Owner и ReadOnly, закрытое окно LOCAL_PLANNED и 14 синтетических фактов приёма. Перезапуск Docker прошёл. Восстановленная SQLite приняла один новый факт, повтор добавил ноль. [Статус](published-status.json) · [MCP](published-mcp-discovery.json) · [Повтор](published-repeat.json) · [Восстановление](published-restore-continuity.json) · [Архивы Actions и их SHA-256](github-archives.json).
+
+Отдельно `python3 deploy/stage05/verify-published.py --version latest --out /tmp/hashcrab-release` подтвердила SHA, успешные GitHub CI и release workflow, активы и анонимный pull. Повтор в Docker Desktop с пустой Docker-конфигурацией дал те же OCI digest. `deploy.sh update --check --version latest` вернул CHECKED для v0.0.3. [CLI сверки](independent-published-check.json) · [Индексы GHCR](anonymous-ghcr.json) · [Проверка обновления](independent-update-check.json).
+
+## Передача
+
+[Отчёт D01–D18](../../../stage-05/ACCEPTANCE.md) · [Процедура оператора](../../../stage-05/RUNBOOK.md) · [Матрица применимости](../../../stage-05/APPLICABILITY.md)

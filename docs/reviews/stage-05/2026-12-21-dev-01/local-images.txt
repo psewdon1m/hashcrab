@@ -1,0 +1,8 @@
+#15 exporting config sha256:2e0a3342f066df7d64a8ea02ab095d8a8e38f343afaac8ff6ff2fc56a9e01a46 0.0s done
+#15 exporting manifest list sha256:c1151da4930b709da6bd54c966936b4084862a91aacffbc6ca63e96e2ba4b298 0.0s done
+linux/amd64 user=61123:61123 commit=6dbdd0e2a1fa8d1fd295542aaf75e112656dd3b9
+#14 exporting config sha256:0ca1bfb2e951b4c370c3ed948ddf3ed4203e48d6c91d669e474998e2715473de 0.0s done
+#14 exporting manifest list sha256:30f2f114885da40ef308d57ca32ccf215be4fa38b2ad3b2e689baaaaede64b32 0.0s done
+linux/amd64 user=61124:61124 commit=6dbdd0e2a1fa8d1fd295542aaf75e112656dd3b9
+  "revision": "6dbdd0e2a1fa8d1fd295542aaf75e112656dd3b9",
+  "version": "v0.0.2"

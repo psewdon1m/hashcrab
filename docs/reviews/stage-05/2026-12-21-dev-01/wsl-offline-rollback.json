@@ -1,0 +1,9 @@
+{
+  "scope": "isolated-loopback-registry",
+  "missingImageRejected": true,
+  "offlineDoctorRejected": true,
+  "activePreservedOnErrors": true,
+  "offlineRollback": "v0.0.1",
+  "fixtureRestored": "v0.0.2",
+  "frozenHash": "1031a4149dcd49e134804ac2c3caac910b2a769dc99a5067480278f1170b83f8"
+}

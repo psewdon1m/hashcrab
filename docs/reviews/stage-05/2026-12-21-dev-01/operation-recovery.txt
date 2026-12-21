@@ -1,0 +1,10 @@
+test_failed_rollback_is_a_distinct_persisted_outcome (__main__.Recovery.test_failed_rollback_is_a_distinct_persisted_outcome) ... ok
+test_parallel_operation_stops_before_mutation (__main__.Recovery.test_parallel_operation_stops_before_mutation) ... ok
+test_readiness_failure_restores_without_registry (__main__.Recovery.test_readiness_failure_restores_without_registry) ... ok
+test_restarts_reconcile_an_interrupted_switch (__main__.Recovery.test_restarts_reconcile_an_interrupted_switch) ... ok
+test_schema_failure_isolated_on_sqlite_copy (__main__.Recovery.test_schema_failure_isolated_on_sqlite_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.041s
+
+OK

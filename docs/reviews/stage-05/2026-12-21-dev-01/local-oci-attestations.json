@@ -1,0 +1,26 @@
+{
+  "scope": "isolated-loopback-registry",
+  "publishedImages": false,
+  "images": [
+    {
+      "role": "app",
+      "architecture": "amd64",
+      "user": "61123:61123",
+      "revision": "50de449404f426c1f7fdf23c78b056904f259312",
+      "loopbackDigest": "sha256:fff83a3c008cdfa07e0bf536ed53607bc795f5b1d75258d2b1250ddeb800e73c",
+      "aliasesMatched": true,
+      "sbomPresent": true,
+      "provenancePresent": true
+    },
+    {
+      "role": "reader",
+      "architecture": "amd64",
+      "user": "61124:61124",
+      "revision": "50de449404f426c1f7fdf23c78b056904f259312",
+      "loopbackDigest": "sha256:5e0f22ba00e313d0958e924545f70cfba81bd9965518edf44d144bfe1799bc9f",
+      "aliasesMatched": true,
+      "sbomPresent": true,
+      "provenancePresent": true
+    }
+  ]
+}

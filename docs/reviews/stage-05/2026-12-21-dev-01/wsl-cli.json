@@ -1,0 +1,7 @@
+{
+  "statusAndLogs": true,
+  "serviceFieldsOnly": true,
+  "serviceRecords": 50,
+  "invalidArgumentsRejected": 4,
+  "activePreserved": true
+}

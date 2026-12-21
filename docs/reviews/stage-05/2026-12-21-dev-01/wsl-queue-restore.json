@@ -1,0 +1,8 @@
+{
+  "queueItems": 81,
+  "queueState": "awaiting_key",
+  "receivedBatches": 1,
+  "frozenHash": "1031a4149dcd49e134804ac2c3caac910b2a769dc99a5067480278f1170b83f8",
+  "integrity": "ok",
+  "receiver": "namespace loopback"
+}
