@@ -57,7 +57,8 @@ def response(url):
     if url.startswith(API + "/"):
         token = os.environ.get("HASHCRAB_GITHUB_API_TOKEN")
         if token:
-            require(re.fullmatch(r"[A-Za-z0-9_\-]+", token), "invalid GitHub API token format")
+            require(token.isascii() and token.isprintable() and not any(ch.isspace() for ch in token),
+                    "invalid characters in GitHub API token")
             req.add_unredirected_header("Authorization", "Bearer " + token)
     try:
         return build_opener(BoundedRedirects()).open(req, timeout=30)

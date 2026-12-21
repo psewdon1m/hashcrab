@@ -23,7 +23,7 @@ free -h
 
 ```bash
 repo=psewdon1m/hashcrab
-version=v0.0.5
+version=v0.0.6
 api="https://api.github.com/repos/$repo/releases/tags/$version"
 release_info=$(mktemp)
 curl -fsS --proto '=https' "$api" -o "$release_info"
