@@ -1,0 +1,71 @@
+Windows Go 1.27.0 • go test -mod=readonly -count=1 ./...
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	11.454s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.496s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.111s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.136s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.029s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.148s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	5.505s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.027s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.108s
+ok  	github.com/hashcrab/hashcrab/internal/ops	0.234s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.026s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.080s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.168s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.531s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Linux container • network disabled • hashcrab hosts and go test -mod=readonly -race -count=1 ./...
+web.hashcrab.example models.hashcrab.example climate.hashcrab.example agent-web.hashcrab.example agent-models.hashcrab.example agent-climate.hashcrab.example api.hashcrab.example
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	71.010s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.133s
+ok  	github.com/hashcrab/hashcrab/internal/audit	1.905s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.231s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.099s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.432s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	28.089s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.047s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	1.883s
+ok  	github.com/hashcrab/hashcrab/internal/ops	3.702s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.018s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.447s
+ok  	github.com/hashcrab/hashcrab/internal/store	2.539s
+ok  	github.com/hashcrab/hashcrab/internal/stress	6.525s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Local TLS • Nginx, control service deliberately stopped
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+api.hashcrab.example /overview 502
+web.hashcrab.example / 200
+web.hashcrab.example /robots.txt 200
+agent-web.hashcrab.example /.well-known/c4c.json 200
+models.hashcrab.example / 200
+models.hashcrab.example /robots.txt 200
+agent-models.hashcrab.example /.well-known/c4c.json 200
+climate.hashcrab.example / 200
+climate.hashcrab.example /robots.txt 200
+agent-climate.hashcrab.example /.well-known/c4c.json 200
+web.hashcrab.example /nginx_status 404
+Active connections: 1 
+Static public and agent hosts served with Control Plane stopped.
+
+Isolated bootstrap • mock Certbot, no ACME requests
+web.zone.test
+models.zone.test
+climate.zone.test
+agent-web.zone.test
+agent-models.zone.test
+agent-climate.zone.test
+api.zone.test
+2026/12/16 19:03:50 ERROR invalid config: expected unique direct subdomains of zone.test, got "agent-models.other.test"
+PASS certbot arguments and rejection before second certificate request
+
+Dashboard, CLI and content browser checks
+{"result":"PASS","browser":"159.0.4402.55","widths":[390,1440],"states":["empty","unobserved traffic","normal","stale","recovered","frozen report"],"interactions":["HTTPS login","keyboard","mobile menu","filters","back","forward","reload","30-second refresh","disable refresh","pause hidden tab","session expiry notice","logout"]}
+CLI and HTTPS API agree for window A, run 1, SHA-256 3a626157686a455300a8366fce9d25aa296644b615481ef856699e0da27bd9e6
+{"screens":18,"browser":"159.0.4402.55"}

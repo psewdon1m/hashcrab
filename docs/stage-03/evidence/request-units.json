@@ -1,0 +1,34 @@
+{
+  "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+  "entries": [
+    {
+      "id": "site-b-triage-break-even",
+      "treatment": "machine",
+      "columns": [
+        "Model ID",
+        "1 request",
+        "2 requests"
+      ],
+      "formats": [
+        "HTML",
+        "Markdown",
+        "JSON",
+        "Evidence answer"
+      ],
+      "answer": "Original condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 4.6 — $0.0375 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.0135 cached versus $0.02 regular input; Sonnet 4.6 — $0.0405 cached versus $0.06 regular input."
+    },
+    {
+      "id": "site-b-reuse-window-lost",
+      "treatment": "base",
+      "columns": [
+        "Model ID",
+        "5 requests",
+        "1 request"
+      ],
+      "formats": [
+        "HTML"
+      ],
+      "answer": "Original condition (5 requests): Haiku 4.5 — $0.0165 cached versus $0.05 regular input; Sonnet 5.5 — $0.029 cached versus $0.10 regular input. Changed condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 5.5 — $0.025 cached versus $0.02 regular input."
+    }
+  ]
+}

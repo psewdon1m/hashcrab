@@ -1,0 +1,14 @@
+=== RUN   TestReviewReconciliationRecovered
+    independent_review_test.go:38: RunIDs: 1 -> 2 -> 1, report reads run #1, mismatches=0, freeze=<nil>
+--- PASS: TestReviewReconciliationRecovered (2.13s)
+=== RUN   TestReviewRepeatImport
+--- PASS: TestReviewRepeatImport (1.20s)
+=== RUN   TestReviewTrafficQuality
+/api/control/v1/traffic?window=observe&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=window-two&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=observe&range=1h requests 0 available false buckets 0 lastCheck 2026-09-30T00:00:00Z
+--- PASS: TestReviewTrafficQuality (1.17s)
+=== RUN   TestReviewMachineFormatMismatch
+--- PASS: TestReviewMachineFormatMismatch (1.20s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	5.757s

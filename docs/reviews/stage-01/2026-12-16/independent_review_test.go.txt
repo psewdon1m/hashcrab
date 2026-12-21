@@ -1,0 +1,138 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"github.com/hashcrab/hashcrab/internal/aggregate"
+	"github.com/hashcrab/hashcrab/internal/classify"
+	"github.com/hashcrab/hashcrab/internal/control"
+	"github.com/hashcrab/hashcrab/internal/corpus"
+	"github.com/hashcrab/hashcrab/internal/events"
+	"github.com/hashcrab/hashcrab/internal/report"
+	"testing"
+	"time"
+)
+
+func TestReviewReconciliationRecovered(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "recover")
+	must(t, err)
+	defer l.db.Close()
+	_, err = l.ingest(ctx, []events.RawEdgeEvent{s.event(1, 0, 1, s.pages("site-a", "machine")[0], "content_html")})
+	must(t, err)
+	must(t, l.classify(ctx))
+	first, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	_, err = l.db.DB.Exec("UPDATE ingestion_reconciliations SET status='MISMATCH'")
+	must(t, err)
+	mid, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	_, err = l.db.DB.Exec("UPDATE ingestion_reconciliations SET status='OK'")
+	must(t, err)
+	end, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	preview, err := report.Build(ctx, l.db.DB, l.window, false)
+	must(t, err)
+	fErr := aggregate.Seal(ctx, l.db.DB, l.window, l.now)
+	t.Logf("RunIDs: %d -> %d -> %d, report reads run #%d, mismatches=%d, freeze=%v", first.RunID, mid.RunID, end.RunID, preview.Observation.RunID, preview.Observation.Quality.Mismatches, fErr)
+	if preview.Observation.RunID != end.RunID || preview.Observation.Quality.Mismatches != 0 || fErr != nil {
+		t.Error("recovered state not selected")
+	}
+}
+
+func TestReviewRepeatImport(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "import")
+	must(t, err)
+	defer l.db.Close()
+	cfg := l.cfg
+	cfg.Experiment.PublicationBatch = "different-batch"
+	if err := corpus.Import(ctx, l.db.DB, cfg, s.manifest); err == nil {
+		t.Error("reimport silently accepted a different publication batch")
+	}
+	cfg = l.cfg
+	cfg.Experiment.Seed = "different-seed"
+	if err := corpus.Import(ctx, l.db.DB, cfg, s.manifest); err == nil {
+		t.Error("reimport silently accepted a different seed")
+	}
+	cfg = l.cfg
+	cfg.Sites[0].PublicHostname = "different.example"
+	if err := corpus.Import(ctx, l.db.DB, cfg, s.manifest); err == nil {
+		t.Error("reimport silently accepted a different hostname")
+	}
+}
+
+func TestReviewTrafficQuality(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "observe")
+	must(t, err)
+	defer l.db.Close()
+	p := s.pages("site-a", "machine")[0]
+	e1 := s.event(1, 0, 1, p, "content_html")
+	e2 := s.event(2, 0, 1, p, "content_html")
+	e2.ExperimentID = "another-experiment"
+	e2.ContentSnapshotVersion = "other-version"
+	second, cfg2 := s.manifest, l.cfg
+	second.ExperimentID = e2.ExperimentID
+	second.SnapshotVersion = e2.ContentSnapshotVersion
+	cfg2.Experiment.ID = second.ExperimentID
+	cfg2.Experiment.SnapshotVersion = second.SnapshotVersion
+	must(t, rehashManifest(&second))
+	must(t, corpus.Import(ctx, l.db.DB, cfg2, second))
+	must(t, corpus.PrepareWindow(ctx, l.db.DB, cfg2, "window-two", classify.Version, aggregate.Version))
+	_, err = l.ingest(ctx, []events.RawEdgeEvent{e1})
+	must(t, err)
+	must(t, l.classify(ctx))
+	_, err = aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	_, err = l.ingest(ctx, []events.RawEdgeEvent{e2})
+	must(t, err)
+	must(t, l.classify(ctx))
+	if err = aggregate.Seal(ctx, l.db.DB, l.window, l.now); err != nil {
+		t.Errorf("only the second experiment gained a clean record, first window cannot close: %v", err)
+	}
+	_, err = aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	auth, err := demoAuth(l.db.DB, "test-password")
+	must(t, err)
+	server, err := control.NewServer(l.db.DB, l.cfg, auth)
+	must(t, err)
+	server.Now = func() time.Time { return l.now.Add(48 * time.Hour) }
+	owner, err := session(auth, "Owner", time.Now().Add(time.Hour))
+	must(t, err)
+	for _, path := range []string{"/api/control/v1/traffic?window=observe&range=window&site=site-a&purpose=ai_search", "/api/control/v1/traffic?window=window-two&range=window&site=site-a&purpose=ai_search", "/api/control/v1/traffic?window=observe&range=1h"} {
+		pg, err := decodePage(server.Handler(), path, owner)
+		must(t, err)
+		tr := pg.Traffic
+		fmt.Println(path, "requests", tr.Requests, "available", tr.Available, "buckets", len(tr.Series), "lastCheck", tr.LastIngest)
+		if tr.Filters.Range == "window" && tr.Requests != 1 {
+			t.Error("another experiment shown in selected window drilldown")
+		}
+		if tr.Requests == 0 && tr.Available {
+			t.Error("interval without evidence of ingestion reported as available")
+		}
+	}
+}
+func TestReviewMachineFormatMismatch(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "format")
+	must(t, err)
+	defer l.db.Close()
+	e := s.event(1, 0, 1, s.pages("site-a", "machine")[0], "content_json")
+	e.Representation = "html"
+	_, err = l.ingest(ctx, []events.RawEdgeEvent{e})
+	must(t, err)
+	must(t, l.classify(ctx))
+	_, err = aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	preview, err := report.Build(ctx, l.db.DB, l.window, false)
+	must(t, err)
+	o := preview.Observation
+	if o.Total.Machine.Numerator > 0 {
+		t.Errorf("content_json with representation=html counted as machine adoption %s, inconsistent=%d", fraction(o.Total.Machine), o.Quality.Inconsistent)
+	}
+}

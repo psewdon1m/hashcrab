@@ -1,0 +1,17 @@
+=== RUN   TestPublishedPairsThroughEventIntake
+=== RUN   TestPublishedPairsThroughEventIntake/example
+    measurement_test.go:227: openai without delta=0.00
+    measurement_test.go:227: perplexity without delta=16.67
+--- PASS: TestPublishedPairsThroughEventIntake (2.79s)
+    --- PASS: TestPublishedPairsThroughEventIntake/example (0.81s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/twins	2.818s
+=== RUN   TestAuditRetryAfter
+    coord_retry_test.go:14: Retry-After=600, state=retry, delay=10m0s
+    coord_retry_test.go:14: Retry-After=86400, state=retry, delay=24h0m0s
+    coord_retry_test.go:14: Retry-After=86401, state=retry, delay=1m2s
+    coord_retry_test.go:15: retry scheduled earlier than Retry-After=86401
+--- FAIL: TestAuditRetryAfter (0.00s)
+FAIL
+FAIL	github.com/hashcrab/hashcrab/internal/twins	0.019s
+FAIL

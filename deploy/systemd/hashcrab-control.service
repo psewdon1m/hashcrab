@@ -1,0 +1,22 @@
+[Unit]
+Description=Hashcrab baseline control plane
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hashcrab
+Group=hashcrab
+EnvironmentFile=/etc/hashcrab/secrets.env
+ExecStart=/opt/hashcrab/bin/hashcrab serve --config /etc/hashcrab/lab.yaml
+Restart=on-failure
+RestartSec=5s
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hashcrab /run/hashcrab
+
+[Install]
+WantedBy=multi-user.target

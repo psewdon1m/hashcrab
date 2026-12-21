@@ -1,0 +1,17 @@
+[Unit]
+Description=HashCrab twins operator panel
+
+[Service]
+User=hashcrab-twins
+Group=hashcrab-published
+EnvironmentFile=/etc/hashcrab/twins-secrets.env
+ExecStart=/srv/hashcrab/twins/bin/hashcrab serve --config /srv/hashcrab/twins/config.yaml
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/hashcrab/twins/private
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=HashCrab twins private retention and backup
+
+[Service]
+Type=oneshot
+User=hashcrab-twins
+Group=hashcrab-published
+ExecStart=/srv/hashcrab/twins/bin/hashcrab backup --config /srv/hashcrab/twins/config.yaml
+ExecStart=/srv/hashcrab/twins/bin/hashcrab retention --config /srv/hashcrab/twins/config.yaml --archive-dir /srv/hashcrab/twins/private/archives
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/hashcrab/twins/private /srv/hashcrab/twins/logs

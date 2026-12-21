@@ -1,0 +1,141 @@
+[
+  {
+    "id": "S01",
+    "status": "BLOCKED",
+    "evidence": [
+      "baseline.json"
+    ],
+    "reason": "The previous manifest and counts match. Stage 1, Stage 3, and archived report checks are tracked separately."
+  },
+  {
+    "id": "S02",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "http-alternate.json",
+      "linux-archive.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Clean Linux archive verified outside the worktree. Both local zones passed TLS and role validation."
+  },
+  {
+    "id": "S03",
+    "status": "PASS",
+    "evidence": [
+      "determinism.json",
+      "linux-archive.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Independent source and archive builds match, with repeated import verified through SQLite."
+  },
+  {
+    "id": "S04",
+    "status": "BLOCKED",
+    "evidence": [
+      "manifest-verification.json",
+      "http-primary.json"
+    ],
+    "reason": "All pairs matched in files and HTTPS. The full set of mutation and activation tests remains unverified."
+  },
+  {
+    "id": "S05",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "http-alternate.json"
+    ],
+    "reason": "Exhaustive HTTPS static checks for both zones."
+  },
+  {
+    "id": "S06",
+    "status": "PASS",
+    "evidence": [
+      "manifest-verification.json",
+      "http-primary.json"
+    ],
+    "reason": "Verified minimal heads and rejection of machine and protocol routes through Nginx."
+  },
+  {
+    "id": "S07",
+    "status": "BLOCKED",
+    "evidence": [
+      "manifest-verification.json"
+    ],
+    "reason": "The three CMS-free feeds and XML indices passed local structural checks. Editorial title and lifecycle coverage is incomplete."
+  },
+  {
+    "id": "S08",
+    "status": "PASS",
+    "evidence": [
+      "manifest-verification.json",
+      "mcp.json"
+    ],
+    "reason": "llms.txt links, catalog and anchors passed integrity checks. The deterministic extraction checked 72 answers through four channels."
+  },
+  {
+    "id": "S09",
+    "status": "BLOCKED",
+    "evidence": [
+      "mcp.json",
+      "http-primary.json"
+    ],
+    "reason": "The pinned client read all publications, fragments and resources. Withdrawal and burst saturation coverage remains incomplete."
+  },
+  {
+    "id": "S10",
+    "status": "BLOCKED",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "Dry-run delivery, deduplication and response state transitions passed. Full queue recovery and lifecycle remain open."
+  },
+  {
+    "id": "S11",
+    "status": "PASS",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "Real intake, classification, idempotency, boundaries, route exclusions and collision invalidation passed."
+  },
+  {
+    "id": "S12",
+    "status": "BLOCKED",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "All fourteen cases passed the HTTP fact intake and CSV checks. Full panel equivalence remains open."
+  },
+  {
+    "id": "S13",
+    "status": "BLOCKED",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "External inspection fixture and import validation passed. Full platform adapter and freshness checks remain open."
+  },
+  {
+    "id": "S14",
+    "status": "BLOCKED",
+    "evidence": [
+      "panel.json",
+      "panel-1440.png",
+      "panel-390.png"
+    ],
+    "reason": "Authenticated panel, anonymous access, CSV, navigation and two viewport checks passed. External freshness and final-window UI coverage remain incomplete."
+  },
+  {
+    "id": "S15",
+    "status": "BLOCKED",
+    "reason": "Full acceptance evidence is incomplete"
+  },
+  {
+    "id": "S16",
+    "status": "BLOCKED",
+    "reason": "Full acceptance evidence is incomplete"
+  },
+  {
+    "id": "S17",
+    "status": "BLOCKED",
+    "reason": "Full acceptance evidence is incomplete"
+  }
+]

@@ -1,0 +1,36 @@
+Окна и журналы созданы только для проверки. Бинарник собран из рабочего дерева с `go build -mod=readonly ./cmd/hashcrab`, его путь передан как HASHCRAB_TWINS_TEST_CLI. Вызов теста:
+go test -mod=readonly -count=1 -v ./internal/twins -run TestPublishedPairsThroughEventIntake
+
+=== RUN   TestPublishedPairsThroughEventIntake
+=== RUN   TestPublishedPairsThroughEventIntake/empty
+=== RUN   TestPublishedPairsThroughEventIntake/v1_only
+=== RUN   TestPublishedPairsThroughEventIntake/v0_only
+=== RUN   TestPublishedPairsThroughEventIntake/both_all
+=== RUN   TestPublishedPairsThroughEventIntake/one_provider
+=== RUN   TestPublishedPairsThroughEventIntake/union23
+=== RUN   TestPublishedPairsThroughEventIntake/discordant7
+=== RUN   TestPublishedPairsThroughEventIntake/union24_discordant8
+=== RUN   TestPublishedPairsThroughEventIntake/difference7
+=== RUN   TestPublishedPairsThroughEventIntake/difference8
+=== RUN   TestPublishedPairsThroughEventIntake/equal
+=== RUN   TestPublishedPairsThroughEventIntake/example
+=== RUN   TestPublishedPairsThroughEventIntake/swapped
+=== RUN   TestPublishedPairsThroughEventIntake/invalid_overrides
+--- PASS: TestPublishedPairsThroughEventIntake (11.68s)
+    --- PASS: TestPublishedPairsThroughEventIntake/empty (0.68s)
+    --- PASS: TestPublishedPairsThroughEventIntake/v1_only (0.69s)
+    --- PASS: TestPublishedPairsThroughEventIntake/v0_only (0.69s)
+    --- PASS: TestPublishedPairsThroughEventIntake/both_all (0.72s)
+    --- PASS: TestPublishedPairsThroughEventIntake/one_provider (0.69s)
+    --- PASS: TestPublishedPairsThroughEventIntake/union23 (0.69s)
+    --- PASS: TestPublishedPairsThroughEventIntake/discordant7 (0.68s)
+    --- PASS: TestPublishedPairsThroughEventIntake/union24_discordant8 (0.68s)
+    --- PASS: TestPublishedPairsThroughEventIntake/difference7 (0.70s)
+    --- PASS: TestPublishedPairsThroughEventIntake/difference8 (0.70s)
+    --- PASS: TestPublishedPairsThroughEventIntake/equal (0.67s)
+    --- PASS: TestPublishedPairsThroughEventIntake/example (0.73s)
+    --- PASS: TestPublishedPairsThroughEventIntake/swapped (0.68s)
+    --- PASS: TestPublishedPairsThroughEventIntake/invalid_overrides (0.69s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/twins	11.703s
+

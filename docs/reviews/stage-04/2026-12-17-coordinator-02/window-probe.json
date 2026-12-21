@@ -1,0 +1,40 @@
+{
+  "fixture": true,
+  "manifest": "898e023815b2efcebb95219d3decd3eecf95e99de73370172f90dcf60bfeaaf5",
+  "badApproval": "2026/12/17 16:39:44 ERROR opening requires matching admission and clock mode",
+  "opened": "OBSERVING",
+  "intake": {
+    "FileID": 1,
+    "Generation": 1,
+    "Lines": 53,
+    "Inserted": 52,
+    "Duplicates": 1,
+    "DeadLetters": 0,
+    "Collisions": 0,
+    "Offset": 34993,
+    "PartialLine": false
+  },
+  "cells": {
+    "n11": 13,
+    "n10": 15,
+    "n01": 4,
+    "n00": 40
+  },
+  "coverage": [
+    28,
+    17,
+    32
+  ],
+  "providers": 2,
+  "deltaPp": 15.277777777777779,
+  "decision": "V1_HIGHER",
+  "secondary": {
+    "v1": 29,
+    "v0": 17
+  },
+  "earlyFreeze": "2026/12/17 16:39:44 ERROR cannot close before an observing window reaches its UTC end",
+  "frozen": "4d2a4485619f97fc54d1e2720f8f287605e734994558af80b14c5b6f1bd27948",
+  "lateSnapshotKeptReport": true,
+  "pastEnd": "2026/12/17 16:39:44 ERROR external report is outside the observation period or D35 retrieval",
+  "status": "PASS"
+}

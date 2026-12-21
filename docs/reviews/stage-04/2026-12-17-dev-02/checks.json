@@ -1,0 +1,175 @@
+[
+  {
+    "id": "S01",
+    "status": "PASS",
+    "evidence": [
+      "baseline.json",
+      "stage01/result.json",
+      "stage03/result.json",
+      "baseline-history.txt"
+    ],
+    "reason": "Accepted manifest, previous reports, editorial checks and retained M12 scenarios."
+  },
+  {
+    "id": "S02",
+    "status": "PASS",
+    "evidence": [
+      "linux-archive.json",
+      "http-primary.json",
+      "http-alternate.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Installed package, named role validation, HTTPS in two zones and atomic rollback."
+  },
+  {
+    "id": "S03",
+    "status": "PASS",
+    "evidence": [
+      "determinism.json",
+      "linux-archive.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Independent builds, packaged build and idempotent versus conflicting imports."
+  },
+  {
+    "id": "S04",
+    "status": "PASS",
+    "evidence": [
+      "manifest-verification.json",
+      "pair-differences.json",
+      "http-primary.json",
+      "twins-tests.txt",
+      "linux-archive.json",
+      "release-comparison.json"
+    ],
+    "reason": "Byte-identical bodies, approved article hashes, invalid mutations, release comparison and activation rollback."
+  },
+  {
+    "id": "S05",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "http-alternate.json"
+    ],
+    "reason": "All public HTTPS routes, conditional GET and both kinds of redirects."
+  },
+  {
+    "id": "S06",
+    "status": "PASS",
+    "evidence": [
+      "manifest-verification.json",
+      "http-primary.json",
+      "http-alternate.json"
+    ],
+    "reason": "V0 head and prohibited routes plus shared internal link graph."
+  },
+  {
+    "id": "S07",
+    "status": "PASS",
+    "evidence": [
+      "http-alternate.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Description, actual editorial references, XML and RSS, plus moved and withdrawn URLs."
+  },
+  {
+    "id": "S08",
+    "status": "PASS",
+    "evidence": [
+      "manifest-verification.json",
+      "mcp.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Trust links, published evidence and four extraction channels."
+  },
+  {
+    "id": "S09",
+    "status": "PASS",
+    "evidence": [
+      "mcp.json",
+      "mcp-boundaries.json",
+      "http-primary.json"
+    ],
+    "reason": "Pinned HTTP client, argument schemas, withdrawal, burst and static separation."
+  },
+  {
+    "id": "S10",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Disabled mode, HTTPS ownership, dry-run pack, bounded response transitions, retries and withdrawals."
+  },
+  {
+    "id": "S11",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "http-alternate.json",
+      "twins-tests.txt"
+    ],
+    "reason": "Actual Nginx logs across both zones, rejected public input, classification and window admission."
+  },
+  {
+    "id": "S12",
+    "status": "PASS",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "Fourteen approved scenarios and the provider-sensitivity case across intake, CLI, CSV, API and panel."
+  },
+  {
+    "id": "S13",
+    "status": "PASS",
+    "evidence": [
+      "twins-tests.txt"
+    ],
+    "reason": "Source periods and D35, both climate URL sets, resumed quotas and separate platform scopes."
+  },
+  {
+    "id": "S14",
+    "status": "PASS",
+    "evidence": [
+      "panel.json",
+      "panel-1440.png",
+      "panel-390.png",
+      "panel-closed.png"
+    ],
+    "reason": "Both authenticated roles, keyboard navigation, filters, CSV, partial and stale source and closed window."
+  },
+  {
+    "id": "S15",
+    "status": "PASS",
+    "evidence": [
+      "http-primary.json",
+      "http-alternate.json",
+      "twins-tests.txt",
+      "archive-privacy.json"
+    ],
+    "reason": "Synthetic markers, sanitized diagnostics, private input retention and isolated archive."
+  },
+  {
+    "id": "S16",
+    "status": "PASS",
+    "evidence": [
+      "stress.json",
+      "http-primary.json",
+      "http-alternate.json",
+      "browser-pair.json",
+      "twins-tests.txt",
+      "linux-archive.json"
+    ],
+    "reason": "Million-event reconciliation, resumed observer, panel and reader faults, recovery and resource checks."
+  },
+  {
+    "id": "S17",
+    "status": "PASS",
+    "evidence": [
+      "checks.json",
+      "summary.json",
+      "SHA256SUMS"
+    ],
+    "reason": "All required checks produced evidence and the inventory is checked."
+  }
+]

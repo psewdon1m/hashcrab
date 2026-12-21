@@ -1,0 +1,117 @@
+{{if and .Window (or (ne .Active "traffic") (eq .Traffic.Filters.Range "window"))}}<p class="context">Window <strong>{{.Window.ID}}</strong> · {{.Window.Start.Format "2006-01-02 15:04:05"}} to {{.Window.End.Format "2006-01-02 15:04:05"}} UTC</p>{{end}}
+{{if .Connections}}
+<section class="panel" aria-labelledby="connections-title">
+  <h2 id="connections-title">Nginx connections</h2>
+  <p>{{.Connections.Scope}} · {{.Connections.State}}{{if .Connections.MeasuredAt}} · {{.Connections.MeasuredAt.Format "2006-01-02 15:04:05"}} UTC{{end}}</p>
+  {{if .Connections.Active}}
+  <dl class="stat-grid"><div><dt>Active</dt><dd>{{.Connections.Active}}</dd></div><div><dt>Reading</dt><dd>{{.Connections.Reading}}</dd></div>
+    <div><dt>Writing</dt><dd>{{.Connections.Writing}}</dd></div><div><dt>Waiting</dt><dd>{{.Connections.Waiting}}</dd></div></dl>
+  {{else}}<p>No connection data.</p>{{end}}
+  {{if .Connections.Reason}}<p>{{.Connections.Reason}}</p>{{end}}
+</section>
+{{end}}
+{{with .Traffic}}
+<section class="panel" aria-labelledby="traffic-title">
+  <h2 id="traffic-title">HTTP requests</h2>
+  {{if eq .Coverage "unobserved"}}<p>No traffic observations in this period.</p>{{else if eq .Coverage "partial"}}<p>Partial traffic observations. Totals count recorded requests. Unobserved intervals may contain additional traffic.</p>{{end}}
+  <p>{{.Filters.From.Format "2006-01-02 15:04:05"}} to {{.Filters.To.Format "2006-01-02 15:04:05"}} UTC · Updated {{.UpdatedAt.Format "15:04:05"}} UTC</p>
+  <p>Last recorded reconciliation {{if .LastIngest}}{{.LastIngest}}{{else}}unknown{{end}}. Intake runs about every 5 seconds, classification every 15 seconds and aggregation every 15 minutes.</p>
+  {{if or .Available .Requests}}
+  <dl class="stat-grid">
+    <div><dt>Requests</dt><dd>{{.Requests}}</dd></div><div><dt>Verified agents</dt><dd>{{.VerifiedAgents}}</dd></div>
+    <div><dt>HTTP errors</dt><dd>{{if .ErrorRate.Value}}{{ratio .ErrorRate}}{{else}}No denominator{{end}}</dd></div>
+    <div><dt>Response bytes</dt><dd>{{.Bytes}}</dd></div><div><dt>Latency p95</dt><dd>{{if .P95}}{{.P95}} ms{{else}}—{{end}}</dd></div>
+  </dl>
+  <p>1xx {{index .StatusCounts 1}} · 2xx {{index .StatusCounts 2}} · 3xx {{index .StatusCounts 3}} · 4xx {{index .StatusCounts 4}} · 5xx {{index .StatusCounts 5}}</p>
+  <p>{{.Verified}} verified requests · {{.Claimed}} claimed · {{.Unknown}} unknown</p>
+  {{end}}
+  {{if $.TrafficLink}}<a href="{{$.TrafficLink}}">Open traffic for this period</a>{{end}}
+  {{if eq $.Active "traffic"}}
+    {{if .Series}}
+    <section aria-labelledby="series-heading">
+      <h3 id="series-heading">Requests over time</h3>
+      <p>UTC · {{.Step}}-second buckets · requests per bucket. Shaded intervals lack a confirmed count.</p>
+      <div role="img" class="sparkline" aria-label="HTTP requests over time. Numeric counts follow.">
+        {{range .Series}}{{if .Requests}}<meter min="0" max="{{peak $.Traffic.Series}}" value="{{.Requests}}" aria-hidden="true"></meter>{{else}}<span class="traffic-gap" aria-hidden="true"></span>{{end}}{{end}}
+      </div>
+      <details><summary>Numeric counts</summary>
+        <div class="table-wrap"><table><thead><tr><th scope="col">UTC</th><th scope="col">Requests</th><th scope="col">Coverage</th></tr></thead>
+        <tbody>{{range .Series}}<tr><td>{{.Time.Format "2006-01-02 15:04"}}</td><td>{{if .Requests}}{{.Requests}}{{else}}—{{end}}</td><td>{{.Coverage}}</td></tr>{{end}}</tbody></table></div>
+      </details>
+    </section>
+    {{end}}
+    {{if .Top}}<details><summary>Most requested pages</summary><ul>{{range .Top}}<li>{{.Site}} · {{.Page}} · {{.Requests}}</li>{{end}}</ul></details>{{end}}
+    {{if .Available}}
+    <h3 id="requests-title">Recent requests</h3>
+    {{if .Rows}}
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="requests-title"><table>
+      <thead><tr><th scope="col">UTC</th><th scope="col">Site / host</th><th scope="col">Page / route</th><th scope="col">Method</th><th scope="col">Agent / purpose</th><th scope="col">Class / confidence</th><th scope="col">Status</th><th scope="col">Bytes</th><th scope="col">ms</th></tr></thead>
+      <tbody>{{range .Rows}}<tr>
+        <td>{{.Time}}</td><td>{{.Site}} / {{.Host}}</td><td>{{if .Page}}{{.Page}} · {{end}}{{.Route}}</td><td>{{.Method}}</td>
+        <td>{{if .Agent}}{{.Agent}} · {{end}}{{.Purpose}}</td><td>{{.Class}} · {{.Confidence}}</td><td>{{.Status}}</td><td>{{.Bytes}}</td><td>{{.Latency}}</td>
+      </tr>{{end}}</tbody>
+    </table></div>
+    {{else}}<p>No requests match these filters.</p>{{end}}
+    <nav class="pagination" aria-label="Traffic pages">
+      {{if $.Prev}}<a href="{{$.Prev}}">Previous</a>{{end}}
+      <span>Page {{.Filters.Page}}</span>
+      {{if $.Next}}<a href="{{$.Next}}">Next</a>{{end}}
+    </nav>
+    {{end}}
+  {{end}}
+</section>
+{{end}}
+{{if .Health}}
+<section class="panel"><h2 id="health-title">Host checks</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="health-title"><table>
+    <thead><tr><th scope="col">Site / host</th><th scope="col">State</th><th scope="col">Checked UTC</th><th scope="col">Source</th></tr></thead>
+    <tbody>{{range .Health}}<tr><td>{{.Label}}</td><td>{{.State}}</td><td>{{if .Time}}{{.Time}}{{else}}—{{end}}</td><td>{{.Source}}</td></tr>{{end}}</tbody>
+  </table></div>
+</section>
+{{end}}
+{{if .Report}}
+<section class="panel frozen-report"><h2>Frozen report · {{.Report.ObservationWindow}}</h2>
+  <p>{{.Report.ResultStatus}} · {{.Report.DataCompleteness}} · {{.Report.GeneratedAt}}</p>
+  <p>{{.Report.AnalysisVersion}} · {{.Report.ClassifierVersion}} · {{.Report.RegistryVersion}} · {{.Report.AggregationVersion}}</p>
+  <p>SHA-256 <code>{{.Report.PayloadHash}}</code></p>
+  {{if .Report.Reasons}}<ul>{{range .Report.Reasons}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  <ul>{{range .Report.Limitations}}<li>{{.}}</li>{{end}}</ul>
+  <a href="{{.ReportURL}}">Open authorized JSON</a>
+</section>
+{{end}}
+{{if .ReportLinks}}
+<section class="panel"><h2>Available snapshots</h2>
+  <ul>{{range .ReportLinks}}<li><a href="/reports?id={{.ID}}">{{.Window}} · {{.Generated}}</a> · {{.Version}}</li>{{end}}</ul>
+</section>
+{{end}}
+{{if and .Observation (ne .Active "traffic")}}
+<section class="panel" aria-labelledby="quality-title">
+  <h2 id="quality-title">Calculation quality</h2>
+  <p>Run {{.Observation.RunID}} · {{.Observation.CompletedAt}} · {{.Observation.Protocol}}</p>
+  {{with .Observation.Quality}}<p>{{.Files}} sources · {{.Lines}} lines · {{.Inserted}} accepted · {{.Duplicates}} attributed duplicates{{if .UnattributedDuplicates}} · {{.UnattributedDuplicates}} duplicates with unknown scope{{end}} · {{.Collisions}} collisions · {{.DeadLetters}} dead letters</p>
+    <p>{{.Pending}} awaiting classification · {{.Uncertain}} uncertain sources · {{.Mismatches}} reconciliation mismatches · {{.Inconsistent}} inconsistent events · {{.UnknownPurpose}} deliveries with unknown purpose</p>{{end}}
+  <p><a href="/ingestion">Ingestion details</a> · <a href="/system">System and backup</a> · <a href="/safety">Safety and open alerts</a></p>
+  {{if .Observation.Safety}}<ul>{{range .Observation.Safety}}<li>{{.Action}} · {{.Start}} to {{if .End}}{{.End}}{{else}}open{{end}}</li>{{end}}</ul>{{end}}
+</section>
+{{end}}
+{{if and .Observation (eq .Active "sites")}}
+<section class="panel"><h2>Sections in this snapshot</h2>
+  {{range .Observation.Sites}}<h3>{{.Name}}</h3><ul>{{range .Sections}}<li>{{.Title}}</li>{{end}}</ul>{{end}}
+</section>
+{{end}}
+{{range $index,$section := .Sections}}
+<section class="panel"><h2 id="section-{{$index}}">{{.Title}}</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="section-{{$index}}"><table>
+    <thead><tr>{{range .Columns}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
+    <tbody>{{range .Rows}}<tr>{{range .}}<td>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}</td>{{end}}</tr>{{end}}</tbody>
+  </table></div>
+</section>
+{{end}}
+{{range $index,$group := .ProviderGroups}}
+<details class="panel"><summary id="provider-{{$index}}">{{.Title}} · {{len .Rows}} agents</summary>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="provider-{{$index}}"><table>
+    <thead><tr>{{range .Columns}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
+    <tbody>{{range .Rows}}<tr>{{range .}}<td>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}</td>{{end}}</tr>{{end}}</tbody>
+  </table></div>
+</details>
+{{end}}

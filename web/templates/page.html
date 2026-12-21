@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>{{.Title}} — HashCrab Control Plane</title>
+  <link rel="stylesheet" href="/static/control.css">
+  <script src="/static/control.js" defer></script>
+</head>
+<body data-active="{{.Active}}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="/overview">HASHCRAB LAB</a>
+    <nav aria-label="Primary">
+      {{range .Navigation}}<a href="{{.Path}}" {{if eq $.Active .ID}}aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/documentation">Documentation</a>
+      <a href="/settings">Settings</a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <button type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <main id="main-content" tabindex="-1">
+    <header class="page-header">
+      <div>
+        <h1>{{.Title}}</h1>
+        <p>{{.Description}}</p>
+      </div>
+      <span class="role">{{.Role}}</span>
+    </header>
+    {{if or .Windows .Traffic}}
+    <form class="filters" method="get" action="/{{.Active}}">
+      {{if .Windows}}<label>Observation window <select name="window">{{range .Windows}}<option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>{{end}}</select></label>{{end}}
+      {{range .Filters}}<label>{{.Label}} <select name="{{.Name}}">{{range .Options}}<option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>{{end}}</select></label>{{end}}
+      {{with .ExtraFilter}}<label>{{.Label}} <select name="{{.Name}}">{{range .Options}}<option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>{{end}}</select></label>{{end}}
+      {{if eq .Active "traffic"}}<label>Agent ID <input name="agent" value="{{.Traffic.Filters.Agent}}" maxlength="128"></label>{{end}}
+      <button type="submit">Apply filters</button>
+    </form>
+    {{end}}
+    {{if .RunOptions}}
+    <form class="filters" method="get" action="/experiments">
+      <input type="hidden" name="window" value="{{.Window.ID}}">
+      <label for="calculation-run">Calculation history</label>
+      <select name="run" id="calculation-run">{{range .RunOptions}}<option value="{{.Value}}" {{if .Selected}}selected{{end}}>{{.Label}}</option>{{end}}</select>
+      <button type="submit">Open calculation</button>
+    </form>
+    {{end}}
+    {{if .Traffic}}
+    <div class="refresh-tools">
+      <button type="button" data-refresh>Refresh</button>
+      <label><input type="checkbox" data-auto-refresh checked> Auto-refresh every 30 seconds</label>
+      <span role="status" data-refresh-status></span>
+    </div>
+    {{end}}
+    <div data-observation-results>
+    {{if .Notice}}<p class="notice info">{{.Notice}}</p>{{end}}
+    {{if .Metrics}}<section class="metrics" aria-label="Key metrics">
+      {{range .Metrics}}<div><span>{{.Label}}</span><strong>{{.Value}}</strong>{{if .Hint}}<small>{{.Hint}}</small>{{end}}</div>{{end}}
+    </section>{{end}}
+    {{template "observation.html" .}}
+    {{template "twins.html" .}}
+    {{if .Rows}}<section class="collection">
+      <div class="collection-command-bar" role="toolbar" aria-label="{{.Title}} records">
+        <label class="collection-search">Search <input type="search" data-table-filter placeholder="Filter visible rows"></label>
+        <div class="collection-information">
+          <span>Records</span><strong data-result-count>{{len .Rows}}</strong>
+          {{if and (eq .Active "audit") (eq .Role "Owner")}}<a class="export-link" href="/api/control/v1/audit/export">Export bounded ZIP</a>{{end}}
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>{{range .Columns}}<th scope="col">{{.}}</th>{{end}}</tr></thead>
+        <tbody>{{range .Rows}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}</tbody>
+      </table></div>
+    </section>{{end}}
+    </div>
+    {{if .Settings}}<section class="settings-grid" aria-label="Appearance">
+      <label>Dark color <input id="theme-dark" type="color" value="#000000"></label>
+      <label>Light color <input id="theme-light" type="color" value="#ffffff"></label>
+      <label>Accent color <input id="theme-accent" type="color" value="#00a8ff"></label>
+      <button id="theme-reset" type="button">Reset appearance</button>
+      <p>Appearance is stored in this browser only and does not change experiment data.</p>
+    </section>{{end}}
+    {{if .Documentation}}<article class="documentation">
+      <h2>Baseline operator contract</h2>
+      <p>The Control Plane is read-only during baseline and is never part of the public content-serving path.</p>
+      <h3>Daily checks</h3>
+      <ol><li>Sites, TLS and agent hosts</li><li>Clock synchronization</li><li>Ingestion lag and reconciliation</li><li>Disk, SQLite and WAL</li><li>Dead letters, collisions and safety intervals</li><li>Verified backup status</li></ol>
+      <p>Full runbooks are shipped in the release documentation directory.</p>
+    </article>{{end}}
+  </main>
+</body>
+</html>

@@ -1,0 +1,277 @@
+{
+  "manifestHash": "e451cb8162cb45ff21e73c6bef7aaa31e2da0df007dc7dc13f7f3f0e318d6e2d",
+  "browser": "159.0.4402.55",
+  "javascript": false,
+  "screens": [
+    {
+      "file": "site-a-home-390.png",
+      "site": "site-a",
+      "page": "site-a-home",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-a-hub-390.png",
+      "site": "site-a",
+      "page": "site-a-hub-media-apis",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-a-article-390.png",
+      "site": "site-a",
+      "page": "site-a-abort-media-fetch",
+      "treatment": "base",
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": [
+          {
+            "width": 608,
+            "wrapper": 358,
+            "scroll": 608,
+            "overflow": "auto"
+          },
+          {
+            "width": 608,
+            "wrapper": 358,
+            "scroll": 608,
+            "overflow": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "file": "site-a-home-1440.png",
+      "site": "site-a",
+      "page": "site-a-home",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-a-hub-1440.png",
+      "site": "site-a",
+      "page": "site-a-hub-media-apis",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-a-article-1440.png",
+      "site": "site-a",
+      "page": "site-a-abort-media-fetch",
+      "treatment": "base",
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": [
+          {
+            "width": 647,
+            "wrapper": 647,
+            "scroll": 647,
+            "overflow": "auto"
+          },
+          {
+            "width": 647,
+            "wrapper": 647,
+            "scroll": 647,
+            "overflow": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "file": "site-b-home-390.png",
+      "site": "site-b",
+      "page": "site-b-home",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-b-hub-390.png",
+      "site": "site-b",
+      "page": "site-b-hub-batch-cache",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-b-article-390.png",
+      "site": "site-b",
+      "page": "site-b-archive-upload-limit",
+      "treatment": "machine",
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": [
+          {
+            "width": 608,
+            "wrapper": 358,
+            "scroll": 608,
+            "overflow": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "file": "site-b-home-1440.png",
+      "site": "site-b",
+      "page": "site-b-home",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-b-hub-1440.png",
+      "site": "site-b",
+      "page": "site-b-hub-batch-cache",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-b-article-1440.png",
+      "site": "site-b",
+      "page": "site-b-archive-upload-limit",
+      "treatment": "machine",
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": [
+          {
+            "width": 647,
+            "wrapper": 647,
+            "scroll": 647,
+            "overflow": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "file": "site-c-home-390.png",
+      "site": "site-c",
+      "page": "site-c-home",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-c-hub-390.png",
+      "site": "site-c",
+      "page": "site-c-hub-monthly-temperature",
+      "treatment": null,
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-c-article-390.png",
+      "site": "site-c",
+      "page": "site-c-boston-03-temperature",
+      "treatment": "gateway",
+      "width": 390,
+      "metrics": {
+        "width": 390,
+        "scroll": 390,
+        "tables": [
+          {
+            "width": 608,
+            "wrapper": 358,
+            "scroll": 608,
+            "overflow": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "file": "site-c-home-1440.png",
+      "site": "site-c",
+      "page": "site-c-home",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-c-hub-1440.png",
+      "site": "site-c",
+      "page": "site-c-hub-monthly-temperature",
+      "treatment": null,
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": []
+      }
+    },
+    {
+      "file": "site-c-article-1440.png",
+      "site": "site-c",
+      "page": "site-c-boston-03-temperature",
+      "treatment": "gateway",
+      "width": 1440,
+      "metrics": {
+        "width": 1440,
+        "scroll": 1440,
+        "tables": [
+          {
+            "width": 647,
+            "wrapper": 647,
+            "scroll": 647,
+            "overflow": "auto"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Hashcrab crawler classification pass
+After=hashcrab-ingest.service
+
+[Service]
+Type=oneshot
+User=hashcrab
+Group=hashcrab
+EnvironmentFile=/etc/hashcrab/secrets.env
+ExecStart=/opt/hashcrab/bin/hashcrab classify --config /etc/hashcrab/lab.yaml
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hashcrab

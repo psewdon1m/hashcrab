@@ -1,0 +1,374 @@
+{
+  "config": "C:\\Temp\\hashcrab-stage03-v3-input-780b1400-949e-4c56-860d-6fd52065a7a7\\config\\lab.editorial.yaml",
+  "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+  "releaseIndexHash": "766067441975b2c5f155df4447d81c2fd67a581216c0f7a09b53eef997cf420f",
+  "releases": [
+    {
+      "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+      "releaseIndexHash": "766067441975b2c5f155df4447d81c2fd67a581216c0f7a09b53eef997cf420f",
+      "snapshot": "editorial-content.v3",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "editorial-links",
+        "editorial-records",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    },
+    {
+      "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+      "releaseIndexHash": "766067441975b2c5f155df4447d81c2fd67a581216c0f7a09b53eef997cf420f",
+      "snapshot": "editorial-content.v3",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "editorial-links",
+        "editorial-records",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    }
+  ],
+  "importPagesAssignmentsEligible": [
+    243,
+    216,
+    216
+  ],
+  "preparePagesAssignmentsEligible": [
+    243,
+    216,
+    216
+  ],
+  "http": [
+    {
+      "snapshot": "editorial-content.v3",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915,
+      "sanitizedExamples": {
+        "/.well-known/c4c.json": {
+          "hostname": "agent.content-a.example",
+          "path": "/.well-known/c4c.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "/capabilities.json": {
+          "hostname": "agent.content-a.example",
+          "path": "/capabilities.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "asset": {
+          "hostname": "content-a.example",
+          "path": "/assets/site.css",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "asset",
+          "representation": "css",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "content_html": {
+          "hostname": "content-a.example",
+          "path": "/articles/site-a-abort-media-fetch/",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-abort-media-fetch",
+          "treatmentId": "base",
+          "routeClass": "content_html",
+          "representation": "html",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "content_json": {
+          "hostname": "content-a.example",
+          "path": "/machine/site-a-array-sort-groups.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "content_json",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "content_markdown": {
+          "hostname": "content-a.example",
+          "path": "/machine/site-a-array-sort-groups.md",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "content_markdown",
+          "representation": "markdown",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "discovery_feed": {
+          "hostname": "content-a.example",
+          "path": "/feed.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_feed",
+          "representation": "xml",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "discovery_robots": {
+          "hostname": "content-a.example",
+          "path": "/robots.txt",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_robots",
+          "representation": "text",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "discovery_sitemap": {
+          "hostname": "content-a.example",
+          "path": "/sitemap-index.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_sitemap",
+          "representation": "xml",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        },
+        "evidence_api": {
+          "hostname": "content-a.example",
+          "path": "/api/evidence/site-a-array-sort-groups.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "evidence_api",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3",
+          "status": 200
+        }
+      }
+    },
+    {
+      "snapshot": "editorial-content.v3-alternate",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915,
+      "sanitizedExamples": {
+        "/.well-known/c4c.json": {
+          "hostname": "shift-agent.content-a.example",
+          "path": "/.well-known/c4c.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "/capabilities.json": {
+          "hostname": "shift-agent.content-a.example",
+          "path": "/capabilities.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "asset": {
+          "hostname": "shift-content-a.example",
+          "path": "/assets/site.css",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "asset",
+          "representation": "css",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "content_html": {
+          "hostname": "shift-content-a.example",
+          "path": "/articles/site-a-abort-media-fetch/",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-abort-media-fetch",
+          "treatmentId": "base",
+          "routeClass": "content_html",
+          "representation": "html",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "content_json": {
+          "hostname": "shift-content-a.example",
+          "path": "/machine/site-a-array-sort-groups.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "content_json",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "content_markdown": {
+          "hostname": "shift-content-a.example",
+          "path": "/machine/site-a-array-sort-groups.md",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "content_markdown",
+          "representation": "markdown",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "discovery_feed": {
+          "hostname": "shift-content-a.example",
+          "path": "/feed.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_feed",
+          "representation": "xml",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "discovery_robots": {
+          "hostname": "shift-content-a.example",
+          "path": "/robots.txt",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_robots",
+          "representation": "text",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "discovery_sitemap": {
+          "hostname": "shift-content-a.example",
+          "path": "/sitemap-index.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_sitemap",
+          "representation": "xml",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        },
+        "evidence_api": {
+          "hostname": "shift-content-a.example",
+          "path": "/api/evidence/site-a-array-sort-groups.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-editorial-v1",
+          "pageId": "site-a-array-sort-groups",
+          "treatmentId": "gateway",
+          "routeClass": "evidence_api",
+          "representation": "json",
+          "contentSnapshotVersion": "editorial-content.v3-alternate",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "archiveSha256": "592c06f7953dbf91de86e209c13440c810fab75a21de07b23b7633608dbf32cc",
+  "independentReview": true,
+  "unpackedManifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+  "changedRelease": {
+    "manifestHash": "35f672fafaf4a91ad1f9020aa5f47f001c44875f2a66c173e2b23262982da00d",
+    "releaseIndexHash": "1505c7827b9a74fba3851e936c526b7efc7379ca7652a8330f6ba9c31e9aed04",
+    "snapshot": "editorial-content.v3-alternate",
+    "sites": 3,
+    "pages": 243,
+    "articles": 216,
+    "treatments": {
+      "base": 72,
+      "gateway": 72,
+      "machine": 72
+    },
+    "artifacts": 675,
+    "inboundLinked": 240,
+    "checks": [
+      "balanced-randomization",
+      "editorial-links",
+      "editorial-records",
+      "gateway-off",
+      "html-contract",
+      "immutable-artifact-hashes",
+      "internal-links",
+      "machine-treatment-boundary",
+      "manifest-hash",
+      "nginx-route-map",
+      "release-index",
+      "robots-sitemap-rss"
+    ]
+  },
+  "passed": true
+}

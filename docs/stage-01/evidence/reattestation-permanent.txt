@@ -1,0 +1,28 @@
+=== RUN   TestImportAndWindowCommitAsOneOperation
+--- PASS: TestImportAndWindowCommitAsOneOperation (1.54s)
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/missing-whole-block
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/same-count-substitution
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/wrong-publication-time
+--- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites (0.90s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/missing-whole-block (0.00s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/same-count-substitution (0.01s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/wrong-publication-time (0.00s)
+=== RUN   TestReplayOnlyChangesItsOwnWindow
+=== RUN   TestReplayOnlyChangesItsOwnWindow/A-B-B
+=== RUN   TestReplayOnlyChangesItsOwnWindow/A-B-A
+=== RUN   TestReplayOnlyChangesItsOwnWindow/sibling-snapshot
+--- PASS: TestReplayOnlyChangesItsOwnWindow (1.62s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/A-B-B (0.23s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/A-B-A (0.21s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/sibling-snapshot (0.23s)
+=== RUN   TestReplayInSeparateFileAndLegacyCountersRemainVisible
+--- PASS: TestReplayInSeparateFileAndLegacyCountersRemainVisible (1.04s)
+=== RUN   TestRegistryRefreshSharesWindowTransaction
+--- PASS: TestRegistryRefreshSharesWindowTransaction (0.97s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	6.105s
+=== RUN   TestMigrateDuplicateLedgerPreservesLegacyReconciliation
+--- PASS: TestMigrateDuplicateLedgerPreservesLegacyReconciliation (0.03s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/store	0.075s

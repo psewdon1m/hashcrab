@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hashcrab.invalid/classification_event.v1.schema.json",
+  "title": "Hashcrab classification event v1",
+  "type": "object",
+  "required": ["schema", "requestId", "classifierVersion", "registryVersion", "automationClass", "verificationMethod", "identityConfidence", "endpointFingerprint", "fingerprintVersion", "keyEpoch", "classifiedAt"],
+  "properties": {
+    "schema": {"const": "classification_event.v1"},
+    "requestId": {"type": "string", "minLength": 1},
+    "classifierVersion": {"type": "string", "minLength": 1},
+    "registryVersion": {"type": "string", "minLength": 1},
+    "claimedAgent": {"type": ["string", "null"]},
+    "providerId": {"type": ["string", "null"]},
+    "agentId": {"type": ["string", "null"]},
+    "automationClass": {"type": "string", "minLength": 1},
+    "verificationMethod": {"type": "string", "minLength": 1},
+    "identityConfidence": {"enum": ["CRYPTOGRAPHIC", "VERIFIED_CIDR", "VERIFIED_DNS", "CLAIMED_ONLY", "BEHAVIORAL", "UNKNOWN", "INTERNAL"]},
+    "endpointFingerprint": {"type": "string", "pattern": "^hmac:"},
+    "fingerprintVersion": {"type": "string", "minLength": 1},
+    "keyEpoch": {"type": "string", "minLength": 1},
+    "classifiedAt": {"type": "string", "format": "date-time", "pattern": "Z$"}
+  },
+  "additionalProperties": true
+}

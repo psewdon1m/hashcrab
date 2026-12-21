@@ -1,0 +1,106 @@
+Локальные проверки, 17 декабря 2026 (Стамбул)
+
+Windows, команды последовательно вернули 0:
+go test -mod=readonly -count=1 ./...
+go vet -mod=readonly ./...
+
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	12.937s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+?   	github.com/hashcrab/hashcrab/cmd/stage04-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.696s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.103s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.138s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.033s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.159s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	6.352s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.032s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.103s
+ok  	github.com/hashcrab/hashcrab/internal/ops	3.346s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.028s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.095s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.184s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.643s
+ok  	github.com/hashcrab/hashcrab/internal/twins	26.396s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Linux amd64, контейнер golang:1.27-bookworm, сеть отключена, завершившийся общий прогон до отдельной редакции:
+go test -race -mod=readonly -count=1 ./...
+
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	73.471s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+?   	github.com/hashcrab/hashcrab/cmd/stage04-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.396s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.083s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.493s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.100s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.621s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	29.683s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.046s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.127s
+ok  	github.com/hashcrab/hashcrab/internal/ops	26.025s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.018s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.579s
+ok  	github.com/hashcrab/hashcrab/internal/store	2.897s
+ok  	github.com/hashcrab/hashcrab/internal/stress	7.422s
+ok  	github.com/hashcrab/hashcrab/internal/twins	209.873s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Дополнительная проверка метаданных, имитации ключа, повторов, тревоги и восстановления:
+go test -mod=readonly -v -count=1 ./internal/twins ./internal/ops -run 'TestSEOPageMetadata|TestIndexNowOwnership|TestIndexNowRetries|TestTwinsRestore|TestTwinAvailability'
+
+=== RUN   TestIndexNowOwnershipRequiresExactHTTPSKey
+--- PASS: TestIndexNowOwnershipRequiresExactHTTPSKey (0.01s)
+=== RUN   TestIndexNowRetriesWithoutReplayingAcceptedRows
+--- PASS: TestIndexNowRetriesWithoutReplayingAcceptedRows (2.94s)
+=== RUN   TestSEOPageMetadataUsesThePublishedInputs
+--- PASS: TestSEOPageMetadataUsesThePublishedInputs (2.54s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/twins	5.510s
+=== RUN   TestTwinAvailabilityDebounceAndRecovery
+--- PASS: TestTwinAvailabilityDebounceAndRecovery (0.02s)
+=== RUN   TestTwinsRestoreKeepsReportAndNotificationQueue
+--- PASS: TestTwinsRestoreKeepsReportAndNotificationQueue (2.74s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/ops	2.782s
+
+M12 c config/lab.editorial.yaml и --root исходного принятого выпуска: 11/11, см. m12-editorial.json.
+Вывод команд стадии 1 и 3 сохранён в stage01-load.json и stage03-regression.json.
+Изолированный тест переключения: activation.txt.
+
+
+Заключительный Linux-прогон после добавления отдельной редакции: go test -race -mod=readonly -count=1 ./... — код 0.
+
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	75.351s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+?   	github.com/hashcrab/hashcrab/cmd/stage04-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.493s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.179s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.648s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.164s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.779s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	30.238s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.051s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.192s
+ok  	github.com/hashcrab/hashcrab/internal/ops	26.670s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.058s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.685s
+ok  	github.com/hashcrab/hashcrab/internal/store	3.057s
+ok  	github.com/hashcrab/hashcrab/internal/stress	7.588s
+ok  	github.com/hashcrab/hashcrab/internal/twins	222.214s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Контрольные ответы IndexNow, тайм-аут, обновление, снятие и восстановление:
+go test -mod=readonly -v -count=1 ./internal/twins -run 'TestIndexNowLifecycleResponsesRemainLocal|TestIndexNowOwnershipRequiresExactHTTPSKey|TestIndexNowRetriesWithoutReplayingAcceptedRows' — код 0.
+
+=== RUN   TestIndexNowOwnershipRequiresExactHTTPSKey
+--- PASS: TestIndexNowOwnershipRequiresExactHTTPSKey (0.00s)
+=== RUN   TestIndexNowLifecycleResponsesRemainLocal
+--- PASS: TestIndexNowLifecycleResponsesRemainLocal (7.59s)
+=== RUN   TestIndexNowRetriesWithoutReplayingAcceptedRows
+--- PASS: TestIndexNowRetriesWithoutReplayingAcceptedRows (2.47s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/twins	10.086s
+
+Заключительный Windows-прогон после интеграции тестов паритета: go test -mod=readonly -count=1 ./... и go vet -mod=readonly ./... — код 0.

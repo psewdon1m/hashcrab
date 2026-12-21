@@ -1,0 +1,34 @@
+{
+  "failedActivationPreservedActive": true,
+  "installation": {
+    "manifestHash": "898e023815b2efcebb95219d3decd3eecf95e99de73370172f90dcf60bfeaaf5",
+    "planSha256": "c35ab06f3189860b8ec635d93eb28b08df622cbd27d239ec64019a6f06759311",
+    "html": 324,
+    "articleInstances": 288,
+    "sourceRecords": 216,
+    "machineRepresentations": 504,
+    "identicalBodies": 81,
+    "identicalArticles": 72,
+    "fragments": 270,
+    "routes": 855
+  },
+  "roles": {
+    "agent": 2,
+    "control": 1,
+    "public": 4
+  },
+  "rollback": true,
+  "sha256": "93d5fdf5f3b0b3d0e3544fde782c2bcf4c7d661c054acf8f17cf7d753d049a00",
+  "verification": {
+    "manifestHash": "898e023815b2efcebb95219d3decd3eecf95e99de73370172f90dcf60bfeaaf5",
+    "planSha256": "c35ab06f3189860b8ec635d93eb28b08df622cbd27d239ec64019a6f06759311",
+    "html": 324,
+    "articleInstances": 288,
+    "sourceRecords": 216,
+    "machineRepresentations": 504,
+    "identicalBodies": 81,
+    "identicalArticles": 72,
+    "fragments": 270,
+    "routes": 855
+  }
+}

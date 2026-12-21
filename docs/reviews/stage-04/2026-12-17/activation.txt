@@ -1,0 +1,3 @@
+release inventory mismatch
+activation=PASS failure_left_active_unchanged=PASS rollback=PASS
+

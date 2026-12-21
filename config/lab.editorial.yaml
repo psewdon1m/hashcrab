@@ -1,0 +1,135 @@
+version: baseline-config.v1
+
+database:
+  path: runtime/hashcrab.db
+  busy_timeout_ms: 5000
+
+paths:
+  raw_log: runtime/edge.jsonl
+  generated: dist
+  backup_dir: runtime/backups
+  safety_state: runtime/safety-state.json
+
+server:
+  listen: 127.0.0.1:8080
+  public_base_url: https://api.hashcrab.example
+  session_ttl_minutes: 60
+
+security:
+  encryption_key_env: HASHCRAB_ENCRYPTION_KEY
+  fingerprint_key_env: HASHCRAB_FINGERPRINT_KEY
+  previous_fingerprint_key_env: HASHCRAB_PREVIOUS_FINGERPRINT_KEY
+  session_key_env: HASHCRAB_SESSION_KEY
+  owner_password_hash_env: HASHCRAB_OWNER_PASSWORD_HASH
+  readonly_password_hash_env: HASHCRAB_READONLY_PASSWORD_HASH
+  internal_token_env: HASHCRAB_INTERNAL_TOKEN
+  key_epoch: "2026-08"
+  previous_key_epoch: ""
+  fingerprint_version: endpoint-fp.v1
+
+experiment:
+  id: machine-packages-editorial-v2
+  protocol_version: baseline-protocol.v2
+  seed: hashcrab-baseline-seed-v1
+  publication_batch: baseline-01
+  snapshot_version: editorial-content.v3-single-domain
+  generator_version: corpus-generator.v4
+  planned_published_at: "2027-01-15T00:00:00Z"
+  llms_txt_enabled: false
+
+retention:
+  raw_days: 7
+  private_days: 30
+  facts_days: 90
+  audit_days: 30
+  audit_count: 10000
+  audit_bytes: 67108864
+
+limits:
+  max_event_bytes: 65536
+  ingestion_batch: 250
+  classification_batch: 250
+  queue_capacity: 10000
+  disk_warning_percent: 70
+  disk_limited_percent: 80
+  disk_safety_percent: 85
+  disk_critical_percent: 90
+  max_backup_bytes: 1073741824
+
+content:
+  mode: editorial
+  directory: ../content/editorial
+
+sites:
+  - id: site-a
+    name: Web Compatibility Guide
+    topic_type: evergreen
+    language: en
+    public_hostname: web.hashcrab.example
+    agent_hostname: agent-web.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: forms-dialogs
+        title: Forms and Dialogs
+      - id: layout-typography
+        title: Layout and Typography
+      - id: media-apis
+        title: Media and Browser APIs
+      - id: javascript
+        title: JavaScript Data and Async Operations
+  - id: site-b
+    name: Language Model Comparisons
+    topic_type: live-data
+    language: en
+    public_hostname: models.hashcrab.example
+    agent_hostname: agent-models.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: context-output
+        title: Context and Output Limits
+      - id: workload-costs
+        title: Workload Costs
+      - id: tools-formats
+        title: Tools and Data Formats
+      - id: batch-cache
+        title: Batch Processing and Caching
+  - id: site-c
+    name: US Monthly Climate Guide
+    topic_type: archive
+    language: en
+    public_hostname: climate.hashcrab.example
+    agent_hostname: agent-climate.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: monthly-temperature
+        title: Monthly Temperatures
+      - id: rain-days
+        title: Precipitation Amount and Frequency
+      - id: seasonal-shifts
+        title: Seasonal Changes
+      - id: city-comparisons
+        title: City Comparisons by Month
+
+registry:
+  version: registry.v1
+  providers:
+    - id: example-search
+      name: Example Search
+      agents:
+        - id: example-search:crawler
+          canonical_name: ExampleSearchBot
+          purpose: classic_search
+          user_agent_pattern: '(?i)\bExampleSearchBot\b'
+      networks:
+        - cidr: 192.0.2.0/24
+          agent_id: example-search:crawler
+    - id: controlled
+      name: Controlled Reference Clients
+      agents:
+        - id: controlled:reference
+          canonical_name: HashCrabReference
+          purpose: internal_test
+          user_agent_pattern: '(?i)\bHashCrabReference\b'
+      networks:
+        - cidr: 127.0.0.0/8
+          agent_id: controlled:reference

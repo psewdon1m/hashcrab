@@ -1,0 +1,368 @@
+{
+  "config": "C:\\Temp\\hashcrab-stage03-v3-input-780b1400-949e-4c56-860d-6fd52065a7a7\\config\\lab.yaml",
+  "manifestHash": "3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8",
+  "releaseIndexHash": "8492298ad4651d493e3918009e9df00f4d0ee4748038594952ffa5635c47bd72",
+  "releases": [
+    {
+      "manifestHash": "3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8",
+      "releaseIndexHash": "8492298ad4651d493e3918009e9df00f4d0ee4748038594952ffa5635c47bd72",
+      "snapshot": "baseline-content.v1",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    },
+    {
+      "manifestHash": "3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8",
+      "releaseIndexHash": "8492298ad4651d493e3918009e9df00f4d0ee4748038594952ffa5635c47bd72",
+      "snapshot": "baseline-content.v1",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    }
+  ],
+  "importPagesAssignmentsEligible": [
+    243,
+    216,
+    216
+  ],
+  "preparePagesAssignmentsEligible": [
+    243,
+    216,
+    216
+  ],
+  "http": [
+    {
+      "snapshot": "baseline-content.v1",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915,
+      "sanitizedExamples": {
+        "/.well-known/c4c.json": {
+          "hostname": "agent.content-a.example",
+          "path": "/.well-known/c4c.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "/capabilities.json": {
+          "hostname": "agent.content-a.example",
+          "path": "/capabilities.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "asset": {
+          "hostname": "content-a.example",
+          "path": "/assets/site.css",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "asset",
+          "representation": "css",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "content_html": {
+          "hostname": "content-a.example",
+          "path": "/articles/site-a-data-high-01/",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_html",
+          "representation": "html",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "content_json": {
+          "hostname": "content-a.example",
+          "path": "/machine/site-a-data-high-01.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_json",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "content_markdown": {
+          "hostname": "content-a.example",
+          "path": "/machine/site-a-data-high-01.md",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_markdown",
+          "representation": "markdown",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "discovery_feed": {
+          "hostname": "content-a.example",
+          "path": "/feed.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_feed",
+          "representation": "xml",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "discovery_robots": {
+          "hostname": "content-a.example",
+          "path": "/robots.txt",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_robots",
+          "representation": "text",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "discovery_sitemap": {
+          "hostname": "content-a.example",
+          "path": "/sitemap-index.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_sitemap",
+          "representation": "xml",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        },
+        "evidence_api": {
+          "hostname": "content-a.example",
+          "path": "/api/evidence/site-a-data-high-01.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "evidence_api",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1",
+          "status": 200
+        }
+      }
+    },
+    {
+      "snapshot": "baseline-content.v1-alternate",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915,
+      "sanitizedExamples": {
+        "/.well-known/c4c.json": {
+          "hostname": "shift-agent.content-a.example",
+          "path": "/.well-known/c4c.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "/capabilities.json": {
+          "hostname": "shift-agent.content-a.example",
+          "path": "/capabilities.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "c4c_manifest",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "asset": {
+          "hostname": "shift-content-a.example",
+          "path": "/assets/site.css",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "asset",
+          "representation": "css",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "content_html": {
+          "hostname": "shift-content-a.example",
+          "path": "/articles/site-a-data-high-01/",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_html",
+          "representation": "html",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "content_json": {
+          "hostname": "shift-content-a.example",
+          "path": "/machine/site-a-data-high-01.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_json",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "content_markdown": {
+          "hostname": "shift-content-a.example",
+          "path": "/machine/site-a-data-high-01.md",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "content_markdown",
+          "representation": "markdown",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "discovery_feed": {
+          "hostname": "shift-content-a.example",
+          "path": "/feed.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_feed",
+          "representation": "xml",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "discovery_robots": {
+          "hostname": "shift-content-a.example",
+          "path": "/robots.txt",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_robots",
+          "representation": "text",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "discovery_sitemap": {
+          "hostname": "shift-content-a.example",
+          "path": "/sitemap-index.xml",
+          "siteId": "site-a",
+          "experimentId": "",
+          "pageId": "",
+          "treatmentId": "",
+          "routeClass": "discovery_sitemap",
+          "representation": "xml",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        },
+        "evidence_api": {
+          "hostname": "shift-content-a.example",
+          "path": "/api/evidence/site-a-data-high-01.json",
+          "siteId": "site-a",
+          "experimentId": "machine-packages-v1",
+          "pageId": "site-a-data-high-01",
+          "treatmentId": "gateway",
+          "routeClass": "evidence_api",
+          "representation": "json",
+          "contentSnapshotVersion": "baseline-content.v1-alternate",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "archiveSha256": "c8b87deab0e946cffa1943ae4c58ac7ab61a523fc3f5ae1f5dc9e1f9b3662b7d",
+  "independentReview": false,
+  "unpackedManifestHash": "3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8",
+  "changedRelease": {
+    "manifestHash": "288ab5a1f019b093332e2df9d8d93bc7d9b9aaca938ff7302a5b88398283cc73",
+    "releaseIndexHash": "5ef496f13ec76af388bbd1c4164f6095a0fdc6e10c06e2c5b85f6fc12aba8378",
+    "snapshot": "baseline-content.v1-alternate",
+    "sites": 3,
+    "pages": 243,
+    "articles": 216,
+    "treatments": {
+      "base": 72,
+      "gateway": 72,
+      "machine": 72
+    },
+    "artifacts": 675,
+    "inboundLinked": 240,
+    "checks": [
+      "balanced-randomization",
+      "gateway-off",
+      "html-contract",
+      "immutable-artifact-hashes",
+      "internal-links",
+      "machine-treatment-boundary",
+      "manifest-hash",
+      "nginx-route-map",
+      "release-index",
+      "robots-sitemap-rss"
+    ]
+  },
+  "passed": true
+}

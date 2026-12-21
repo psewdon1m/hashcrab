@@ -1,0 +1,29 @@
+[Unit]
+Description=HashCrab published climate reader
+After=network.target
+
+[Service]
+Type=simple
+User=hashcrab-reader
+Group=hashcrab-reader
+WorkingDirectory=/srv/hashcrab/twins
+ExecStart=/usr/local/bin/hashcrab twins-reader --config /etc/hashcrab/twins-reader.yaml --root /srv/hashcrab/twins/current
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+InaccessiblePaths=-/var/lib/hashcrab -/var/log/hashcrab -/etc/hashcrab/secrets.env
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+

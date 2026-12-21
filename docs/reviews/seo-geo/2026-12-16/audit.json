@@ -1,0 +1,126 @@
+{
+  "manifest": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+  "counts": {
+    "title": 243,
+    "description": 243,
+    "singleH1": 243,
+    "canonical": 243,
+    "noindex": 0,
+    "ogAll": 243,
+    "rssHead": 0,
+    "feedLink": 0,
+    "jsScripts": 0,
+    "imgTag": 0,
+    "viewport": 243,
+    "jsonLd": 243,
+    "ldId": 0,
+    "articleAnswer": 216,
+    "articleTable": 216,
+    "articleSources": 216,
+    "limitations": 216,
+    "articlePublisherDates": 216,
+    "gatewayLink": 72,
+    "modelsTitleNamed": 1,
+    "modelsH1Named": 1,
+    "modelsDescriptionNamed": 1,
+    "modelsTitleEqualsDescription": 72,
+    "modelsAnswerNamed": 72,
+    "modelsMainTextNamed": 72
+  },
+  "extras": {
+    ".md": 144,
+    ".json": 144,
+    "evidence": 144,
+    "passages": 588,
+    "passagesWithSourceDateAndAnchor": 588
+  },
+  "sites": [
+    {
+      "public": "web.hashcrab.example",
+      "agent": "agent-web.hashcrab.example",
+      "rssByTreatment": {
+        "base": 9,
+        "machine": 5,
+        "gateway": 6
+      },
+      "homeByTreatment": {
+        "base": 0,
+        "machine": 0,
+        "gateway": 0
+      },
+      "sampleTitle": "Cancel a media request when the selection changes: browser version requirements",
+      "distinctTitles": 81,
+      "distinctDescriptions": 81,
+      "linked": 81,
+      "reachable": 81,
+      "types": {
+        "Article": 72,
+        "WebPage": 9
+      },
+      "robotToIndex": true,
+      "indexToShard": true,
+      "sitemap": 81,
+      "rss": 20,
+      "rssArticleURLs": 20,
+      "gateway": 24
+    },
+    {
+      "public": "models.hashcrab.example",
+      "agent": "agent-models.hashcrab.example",
+      "rssByTreatment": {
+        "base": 6,
+        "machine": 7,
+        "gateway": 7
+      },
+      "homeByTreatment": {
+        "base": 0,
+        "machine": 0,
+        "gateway": 0
+      },
+      "sampleTitle": "What fits in one request for a source archive and long provenance map?",
+      "distinctTitles": 81,
+      "distinctDescriptions": 81,
+      "linked": 81,
+      "reachable": 81,
+      "types": {
+        "WebPage": 9,
+        "Article": 72
+      },
+      "robotToIndex": true,
+      "indexToShard": true,
+      "sitemap": 81,
+      "rss": 20,
+      "rssArticleURLs": 20,
+      "gateway": 24
+    },
+    {
+      "public": "climate.hashcrab.example",
+      "agent": "agent-climate.hashcrab.example",
+      "rssByTreatment": {
+        "base": 7,
+        "machine": 6,
+        "gateway": 7
+      },
+      "homeByTreatment": {
+        "base": 0,
+        "machine": 0,
+        "gateway": 0
+      },
+      "sampleTitle": "Albuquerque in July: July and August precipitation change",
+      "distinctTitles": 81,
+      "distinctDescriptions": 81,
+      "linked": 81,
+      "reachable": 81,
+      "types": {
+        "WebPage": 9,
+        "Article": 72
+      },
+      "robotToIndex": true,
+      "indexToShard": true,
+      "sitemap": 81,
+      "rss": 20,
+      "rssArticleURLs": 20,
+      "gateway": 24
+    }
+  ]
+}

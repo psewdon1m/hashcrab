@@ -1,0 +1,21 @@
+{
+  "schema": "seo-geo-twins.metric-cases.v1",
+  "denominator": 72,
+  "cellOrder": ["n11", "n10", "n01", "n00"],
+  "cases": [
+    {"id":"empty","cells":[0,0,0,72],"providers":0,"valid":true,"expected":{"v1":0,"v0":0,"union":0,"deltaPp":0,"ratio":null,"saturated":false,"decision":"INSUFFICIENT_DATA"}},
+    {"id":"v1_only","cells":[0,24,0,48],"providers":2,"valid":true,"expected":{"v1":24,"v0":0,"union":24,"deltaPp":33.33,"ratio":null,"saturated":false,"decision":"V1_HIGHER"}},
+    {"id":"v0_only","cells":[0,0,24,48],"providers":2,"valid":true,"expected":{"v1":0,"v0":24,"union":24,"deltaPp":-33.33,"ratio":0,"saturated":false,"decision":"V0_HIGHER"}},
+    {"id":"both_all","cells":[72,0,0,0],"providers":2,"valid":true,"expected":{"v1":72,"v0":72,"union":72,"deltaPp":0,"ratio":1,"saturated":true,"decision":"INSUFFICIENT_DATA"}},
+    {"id":"one_provider","cells":[24,18,6,24],"providers":1,"valid":true,"expected":{"v1":42,"v0":30,"union":48,"deltaPp":16.67,"ratio":1.4,"saturated":false,"decision":"INSUFFICIENT_DATA"}},
+    {"id":"union23","cells":[3,17,3,49],"providers":2,"valid":true,"expected":{"v1":20,"v0":6,"union":23,"deltaPp":19.44,"ratio":3.3333,"saturated":false,"decision":"INSUFFICIENT_DATA"}},
+    {"id":"discordant7","cells":[29,7,0,36],"providers":2,"valid":true,"expected":{"v1":36,"v0":29,"union":36,"deltaPp":9.72,"ratio":1.2414,"saturated":false,"decision":"INSUFFICIENT_DATA"}},
+    {"id":"union24_discordant8","cells":[16,8,0,48],"providers":2,"valid":true,"expected":{"v1":24,"v0":16,"union":24,"deltaPp":11.11,"ratio":1.5,"saturated":false,"decision":"V1_HIGHER"}},
+    {"id":"difference7","cells":[24,11,4,33],"providers":2,"valid":true,"expected":{"v1":35,"v0":28,"union":39,"deltaPp":9.72,"ratio":1.25,"saturated":false,"decision":"BELOW_THRESHOLD"}},
+    {"id":"difference8","cells":[24,12,4,32],"providers":2,"valid":true,"expected":{"v1":36,"v0":28,"union":40,"deltaPp":11.11,"ratio":1.2857,"saturated":false,"decision":"V1_HIGHER"}},
+    {"id":"equal","cells":[10,12,12,38],"providers":2,"valid":true,"expected":{"v1":22,"v0":22,"union":34,"deltaPp":0,"ratio":1,"saturated":false,"decision":"BELOW_THRESHOLD"}},
+    {"id":"example","cells":[24,18,6,24],"providers":2,"valid":true,"expected":{"v1":42,"v0":30,"union":48,"deltaPp":16.67,"ratio":1.4,"saturated":false,"decision":"V1_HIGHER"}},
+    {"id":"swapped","cells":[24,6,18,24],"providers":2,"valid":true,"expected":{"v1":30,"v0":42,"union":48,"deltaPp":-16.67,"ratio":0.7143,"saturated":false,"decision":"V0_HIGHER"}},
+    {"id":"invalid_overrides","cells":[24,18,6,24],"providers":1,"valid":false,"expected":{"v1":42,"v0":30,"union":48,"deltaPp":16.67,"ratio":1.4,"saturated":false,"decision":"INVALID"}}
+  ]
+}

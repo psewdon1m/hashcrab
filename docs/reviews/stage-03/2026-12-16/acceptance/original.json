@@ -1,0 +1,103 @@
+{
+  "comparisons": 23220,
+  "declaredFlagged": 2,
+  "thresholdPairs": [
+    {
+      "first": "site-c-albuquerque-08-temperature",
+      "second": "site-c-albuquerque-07-shift",
+      "text": 0.2834008097165992,
+      "masked": 0.2600896860986547,
+      "question": 0,
+      "table": 0.9111111111111111
+    },
+    {
+      "first": "site-c-tucson-07-rain-days",
+      "second": "site-c-tucson-06-shift",
+      "text": 0.23920265780730898,
+      "masked": 0.21641791044776118,
+      "question": 0,
+      "table": 0.7543859649122807
+    }
+  ],
+  "modelDeepReviews": 12,
+  "modelFragmentSets": [
+    "claude-limits/claude-limits/claude-pricing/claude-pricing/claude-versions/claude-versions",
+    "claude-batch/claude-limits/claude-limits/claude-versions/claude-versions",
+    "claude-cache/claude-limits/claude-limits/claude-versions/claude-versions",
+    "claude-context/claude-limits/claude-limits/claude-versions/claude-versions",
+    "claude-limits/claude-limits/claude-programmatic/claude-programmatic/claude-versions/claude-versions",
+    "claude-limits/claude-limits/claude-pdf/claude-versions/claude-versions"
+  ],
+  "browserExamples": [
+    {
+      "id": "site-a-flatten-rows",
+      "fallback": "Iterate backward by index to find the last failed row after flatMap. Keep includes to check the list of failure codes. The variant drops findLast.",
+      "retained": [
+        "flatMap",
+        "includes"
+      ],
+      "floors": [
+        "69",
+        "62",
+        "12",
+        "12"
+      ],
+      "listed": [
+        "69",
+        "62",
+        "12",
+        "12"
+      ]
+    },
+    {
+      "id": "site-a-slice-at-end",
+      "fallback": "Copy with slice, remove the range with splice on that private copy and read its final label with at. This variant drops toSpliced.",
+      "retained": [
+        "at",
+        "slice"
+      ],
+      "floors": [
+        "92",
+        "90",
+        "15.4",
+        "15.4"
+      ],
+      "listed": [
+        "92",
+        "90",
+        "15.4",
+        "15.4"
+      ]
+    }
+  ],
+  "control": {
+    "verify": {
+      "exit": 0
+    },
+    "check": {
+      "exit": 0
+    }
+  },
+  "wrongAnswer": {
+    "full": {
+      "exit": 1,
+      "detail": "Error: site-b-ticket-tags: USD totals in the answer — workload A amount or feasibility for Haiku 4.5"
+    }
+  },
+  "changedSource": {
+    "previous": 1,
+    "changed": 2,
+    "verify": {
+      "exit": 1,
+      "detail": "Error: site-b-ticket-tags: USD components and eligibility"
+    },
+    "check": {
+      "exit": 1,
+      "detail": "2026/12/16 18:34:00 ERROR content validation found 18 issues (stale-review site-b-caption-redrafts: independent review missing, review rules changed, or article content or cited facts changed)"
+    },
+    "generate": {
+      "exit": 1,
+      "detail": "2026/12/16 18:34:01 ERROR content validation found 18 issues (stale-review site-b-caption-redrafts: independent review missing, review rules changed, or article content or cited facts changed)"
+    }
+  }
+}

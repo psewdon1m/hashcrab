@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Hashcrab ingestion every five seconds
+
+[Timer]
+OnBootSec=10s
+OnUnitInactiveSec=5s
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

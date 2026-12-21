@@ -1,0 +1,112 @@
+{
+  "comparisons": 23220,
+  "declaredFlagged": 0,
+  "thresholdPairs": [
+    {
+      "first": "site-c-albuquerque-08-temperature",
+      "second": "site-c-albuquerque-07-shift",
+      "text": 0.2834008097165992,
+      "masked": 0.2600896860986547,
+      "question": 0,
+      "table": 0.9111111111111111
+    },
+    {
+      "first": "site-c-tucson-07-rain-days",
+      "second": "site-c-tucson-06-shift",
+      "text": 0.23920265780730898,
+      "masked": 0.21641791044776118,
+      "question": 0,
+      "table": 0.7543859649122807
+    },
+    {
+      "first": "site-c-phoenix-08-rain-days",
+      "second": "site-c-phoenix-08-shift",
+      "text": 0.3411764705882353,
+      "masked": 0.3034188034188034,
+      "question": 0.07692307692307693,
+      "table": 1
+    }
+  ],
+  "modelDeepReviews": 12,
+  "modelFragmentSets": [
+    "claude-limits/claude-versions"
+  ],
+  "browserExamples": [
+    {
+      "id": "site-a-flatten-rows",
+      "fallback": "Iterate backward when searching for the last error. This replaces findLast while keeping flatMap available.",
+      "retained": [
+        "flatMap",
+        "includes"
+      ],
+      "floors": [
+        "69",
+        "62",
+        "12",
+        "12"
+      ],
+      "listed": [
+        "97",
+        "104",
+        "15.4",
+        "15.4"
+      ]
+    },
+    {
+      "id": "site-a-slice-at-end",
+      "fallback": "Copy the list then splice within the private copy. This avoids toSpliced with one explicit allocation.",
+      "retained": [
+        "at",
+        "slice"
+      ],
+      "floors": [
+        "92",
+        "90",
+        "15.4",
+        "15.4"
+      ],
+      "listed": [
+        "110",
+        "115",
+        "16",
+        "16"
+      ]
+    }
+  ],
+  "control": {
+    "verify": {
+      "exit": 0
+    },
+    "check": {
+      "exit": 0
+    }
+  },
+  "wrongAnswer": {
+    "full": {
+      "exit": 0
+    },
+    "answer": "Haiku 4.5 A costs $999.00; Sonnet 4.6 A costs $36.00. Haiku 4.5 B costs $33.00; Sonnet 4.6 B costs $99.00.",
+    "tableTotal": "12.00",
+    "status": "accepted",
+    "verify": {
+      "exit": 0
+    },
+    "check": {
+      "exit": 0
+    }
+  },
+  "changedSource": {
+    "previous": 1,
+    "changed": 2,
+    "verify": {
+      "exit": 1,
+      "detail": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: site-b-ticket-tags token rates\n+ actual - expected\n\n  [\n+   '10.20',\n-   '20.40',\n    '1.80',\n+   '12.00'\n-   '22.20'\n  ]"
+    },
+    "check": {
+      "exit": 0
+    },
+    "generate": {
+      "exit": 0
+    }
+  }
+}

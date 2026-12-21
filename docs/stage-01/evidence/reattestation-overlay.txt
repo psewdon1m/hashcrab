@@ -1,0 +1,10 @@
+=== RUN   TestAttestationIncompleteManifest
+    additional_review_test.go:38: import 237 pages with recomputed hash: err=manifest has 3 sites and 237 pages, want 3 sites and 243 pages snapshots=0
+--- PASS: TestAttestationIncompleteManifest (1.08s)
+=== RUN   TestAttestationForeignDuplicate
+    additional_review_test.go:84: first window run 1 -> 1, freeze=<nil>
+    additional_review_test.go:89: primary lines=1 facts=1 duplicates=0 uncertain=0
+    additional_review_test.go:89: second lines=2 facts=1 duplicates=1 uncertain=0
+--- PASS: TestAttestationForeignDuplicate (1.27s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	2.395s

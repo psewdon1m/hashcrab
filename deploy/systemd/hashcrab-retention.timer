@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply Hashcrab retention daily
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

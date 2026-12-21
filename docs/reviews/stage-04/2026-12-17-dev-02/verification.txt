@@ -1,0 +1,73 @@
+Локальный повтор этапа 4 после замечаний координатора
+17 декабря 2026, 15:02 Стамбул / 12:02 UTC. Профиль seo-geo-twins.v1.
+
+Среда
+Go 1.27.0 Windows amd64 и Go 1.27.0 Linux amd64.
+Node.js 24.14.0, Chrome 159.0.8154.59, Docker nginx:1.28-alpine.
+Nginx SHA-256 a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236.
+
+go test -mod=readonly -count=1 ./...
+ok  	github.com/hashcrab/hashcrab/cmd/hashcrab	0.029s
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	14.594s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage04-check	0.082s
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.777s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.143s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.197s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.034s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.204s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	7.531s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.036s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.151s
+ok  	github.com/hashcrab/hashcrab/internal/ops	10.143s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.036s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.086s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.235s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.748s
+ok  	github.com/hashcrab/hashcrab/internal/twins	54.369s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+go vet and gofmt: OK
+go vet -mod=readonly ./... — код 0.
+gofmt -l cmd internal web — пустой результат.
+
+go test -race -mod=readonly -count=1 ./...
+Результат на изолированной копии в golang:1.27-bookworm, Docker --network none, локальные Go-модули и GOPROXY=off.
+ok  	github.com/hashcrab/hashcrab/cmd/hashcrab	1.028s
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	81.938s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage04-check	1.058s
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.722s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.615s
+ok  	github.com/hashcrab/hashcrab/internal/classify	3.242s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.067s
+ok  	github.com/hashcrab/hashcrab/internal/control	3.386s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	30.487s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.029s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.663s
+ok  	github.com/hashcrab/hashcrab/internal/ops	69.582s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.029s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.875s
+ok  	github.com/hashcrab/hashcrab/internal/store	3.893s
+ok  	github.com/hashcrab/hashcrab/internal/stress	7.736s
+ok  	github.com/hashcrab/hashcrab/internal/twins	415.063s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+bash -n для deploy/install.sh, deploy/preflight.sh, deploy/install-twins.sh, deploy/preflight-twins.sh и deploy/twins-switch.sh — код 0.
+
+go run -mod=readonly ./cmd/stage04-check --config config/lab.twins.yaml --out <новый каталог>
+Код 0. S01–S17 17 PASS, 0 FAIL, 0 BLOCKED.
+Внутри запуска выполнены go run -mod=readonly ./cmd/stage01-check --config config/lab.editorial.yaml --root <свежий baseline> --out <новый каталог> --load и go run -mod=readonly ./cmd/stage03-check --config config/lab.editorial.yaml --out <новый каталог>.
+В stage01 A/B/C и восемь дополнительных сценариев M12 прошли 11/11. Отдельный M11 с --load прошёл.
+Внутри также выполнены реальные тесты Nginx, SDK, Chromium, установки и hashcrab stress --events 1000000.
+
+node --no-warnings docs/reviews/stage-04/2026-12-17-coordinator-01/probe.cjs <полный каталог прогона>
+Код 0. Сравнивать факты в coordinator-probe.json. Реконструированная старая форма запроса панели в публичном файле отклоняется.
+pwsh -NoProfile -File docs/reviews/stage-04/2026-12-17-coordinator-01/supplement.ps1 -Check <полный каталог прогона>
+Код 0. Оба независимых теста прошли. См. coordinator-overlay.txt.
+
+pwsh -NoProfile -File docs/reviews/stage-04/2026-12-17-dev-02/verify-evidence.ps1 -Root <полный каталог прогона>
+SHA-256 OK: 7742 files.
+Тот же скрипт подтвердил 7/7 исходных хешей координатора и 28/28 хешей прежнего комплекта dev.
+TestAcceptanceVerdictCanPassAndRejectsMissingEvidence подтвердил выдачу PASS и отказ после удаления обязательного доказательства.
+
+VPS_PENDING. Проводились локальные испытания на зарезервированных доменах и тестовых данных.
+

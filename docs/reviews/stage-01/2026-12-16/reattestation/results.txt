@@ -1,0 +1,179 @@
+----- overlay -----
+=== RUN   TestReviewReconciliationRecovered
+    independent_review_test.go:38: RunIDs: 1 -> 2 -> 1, report reads run #1, mismatches=0, freeze=<nil>
+--- PASS: TestReviewReconciliationRecovered (0.52s)
+=== RUN   TestReviewRepeatImport
+--- PASS: TestReviewRepeatImport (0.48s)
+=== RUN   TestReviewTrafficQuality
+/api/control/v1/traffic?window=observe&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=window-two&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=observe&range=1h requests 0 available false buckets 0 lastCheck 2026-09-30T00:00:00Z
+--- PASS: TestReviewTrafficQuality (0.51s)
+=== RUN   TestReviewMachineFormatMismatch
+--- PASS: TestReviewMachineFormatMismatch (0.46s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	1.995s
+
+----- permanent -----
+=== RUN   TestReusedRunBecomesCurrentAndFreezes
+--- PASS: TestReusedRunBecomesCurrentAndFreezes (0.53s)
+=== RUN   TestSharedPhysicalFileKeepsWindowScope
+--- PASS: TestSharedPhysicalFileKeepsWindowScope (0.57s)
+=== RUN   TestImportRejectsConflictingConfigBeforeAndAfterSnapshot
+--- PASS: TestImportRejectsConflictingConfigBeforeAndAfterSnapshot (0.48s)
+=== RUN   TestCleanIdleBucketsAndObservationGaps
+--- PASS: TestCleanIdleBucketsAndObservationGaps (0.50s)
+=== RUN   TestRouteAndWireRepresentationMustAgree
+--- PASS: TestRouteAndWireRepresentationMustAgree (0.52s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	2.614s
+
+----- additional-results -----
+=== RUN   TestAttestationIncompleteManifest
+    additional_review_test.go:38: import 237 pages with recomputed hash: err=<nil> snapshots=1
+    additional_review_test.go:43: a release missing one whole block must fail before writing
+    additional_review_test.go:49: open window: err=<nil> eligible=210, retry with valid release: immutable snapshot mismatch for baseline-content.v1
+--- FAIL: TestAttestationIncompleteManifest (0.50s)
+=== RUN   TestAttestationForeignDuplicate
+    additional_review_test.go:84: first window run 1 -> 2, freeze=window input changed after aggregation; aggregate again before freezing
+    additional_review_test.go:89: primary lines=2 facts=1 duplicates=1 uncertain=0
+    additional_review_test.go:95: wrong attribution for primary
+    additional_review_test.go:89: second lines=2 facts=1 duplicates=1 uncertain=0
+    additional_review_test.go:99: an exact replay from a different experiment changed the first window
+--- FAIL: TestAttestationForeignDuplicate (0.55s)
+FAIL
+FAIL	github.com/hashcrab/hashcrab/cmd/stage01-check	1.068s
+FAIL
+
+----- stress -----
+{
+  "schema": "ingestion-stress.v1",
+  "coreEvents": 10000,
+  "inserted": 10003,
+  "duplicates": 10,
+  "deadLetters": 11,
+  "collisions": 1,
+  "ingestionFiles": 14,
+  "reconciliationMismatches": 0,
+  "lockPreservedCursor": true,
+  "copytruncateGeneration": 2,
+  "safetyTransitionRows": 1,
+  "databaseIntegrity": "ok",
+  "databaseBytes": 11702272,
+  "elapsedNanoseconds": 3235401800
+}
+
+----- browser -----
+{"result":"PASS","browser":"159.0.8154.59","widths":[390,1440],"states":["empty","unobserved traffic","normal","stale","recovered","frozen report"],"interactions":["HTTPS login","keyboard","mobile menu","filters","back","forward","reload","30-second refresh","disable refresh","pause hidden tab","session expiry notice","logout"]}
+
+----- nginx -----
+api.c4c-lab.example /overview 502
+content-a.example / 200
+content-a.example /robots.txt 200
+agent.content-a.example /.well-known/c4c.json 200
+content-b.example / 200
+content-b.example /robots.txt 200
+agent.content-b.example /.well-known/c4c.json 200
+content-c.example / 200
+content-c.example /robots.txt 200
+agent.content-c.example /.well-known/c4c.json 200
+content-a.example /nginx_status 404
+Active connections: 1 
+Static public and agent hosts served with Control Plane stopped.
+
+----- tests -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	7.543s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.547s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.065s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.095s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.022s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.122s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	5.454s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.028s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.084s
+ok  	github.com/hashcrab/hashcrab/internal/ops	0.215s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.025s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.059s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.108s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.566s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- race -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	48.611s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.142s
+ok  	github.com/hashcrab/hashcrab/internal/audit	1.945s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.281s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.069s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.348s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	23.188s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.019s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	1.967s
+ok  	github.com/hashcrab/hashcrab/internal/ops	3.742s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.048s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.536s
+ok  	github.com/hashcrab/hashcrab/internal/store	2.295s
+ok  	github.com/hashcrab/hashcrab/internal/stress	6.668s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- M11 -----
+{
+  "status": "PASS",
+  "expected": {
+    "http5xx": 0,
+    "initialFacts": 100000,
+    "lostFacts": 0,
+    "parallelLiveFacts": 200,
+    "refreshesPerPage": 20,
+    "timeouts": 0,
+    "unhandledBusy": 0
+  },
+  "actual": {
+    "elapsedSeconds": 48.4050306,
+    "go": "go1.27.0",
+    "http5xx": 0,
+    "initialFacts": 100000,
+    "logicalCPUs": 16,
+    "lostFacts": 0,
+    "overviewMaxBytes": 7454,
+    "overviewP95Ms": 639,
+    "parallelLiveFacts": 200,
+    "platform": "windows/amd64",
+    "refreshesPerPage": 20,
+    "timeouts": 0,
+    "trafficMaxBytes": 22270,
+    "trafficP95Ms": 1989,
+    "unhandledBusy": 0
+  }
+}
+----- M12 fixture 3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8 -----
+A PASS
+A_only_machine PASS
+A_without_gateway PASS
+B PASS
+B_domain_1 PASS
+B_empty PASS
+B_only_base PASS
+B_pages_29 PASS
+B_pairs_99 PASS
+B_providers_2 PASS
+C PASS
+----- M12 editorial 8fa3ad24db165b32f13c44d9a5b6a4552f167db35e4cd166eb320388b71df4f8 -----
+A PASS
+A_only_machine PASS
+A_without_gateway PASS
+B PASS
+B_domain_1 PASS
+B_empty PASS
+B_only_base PASS
+B_pages_29 PASS
+B_pairs_99 PASS
+B_providers_2 PASS
+C PASS
+
+----- atomic-window.cjs -----
+{"command":"prepare","before":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"conflictExit":1,"after":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"retryExit":0,"retry":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"control":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"unchanged":false}
+{"command":"import","before":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"conflictExit":1,"after":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"retryExit":0,"retry":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"control":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"unchanged":false}

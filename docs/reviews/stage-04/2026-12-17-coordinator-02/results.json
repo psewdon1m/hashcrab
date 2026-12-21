@@ -1,0 +1,144 @@
+{
+  "independent": {
+    "files": 7742,
+    "inventorySha256": "625036ad32edaf559c946e6c97905ebc56f5a40b3af465f4ee5c907768081273"
+  },
+  "developer": {
+    "files": 32,
+    "inventorySha256": "92d87313525ffedc4042853282e24e1e7e461c9af5d9bd004c3762cd4d8d577d"
+  },
+  "linuxArchive": "93d5fdf5f3b0b3d0e3544fde782c2bcf4c7d661c054acf8f17cf7d753d049a00",
+  "verify": {
+    "manifestHash": "898e023815b2efcebb95219d3decd3eecf95e99de73370172f90dcf60bfeaaf5",
+    "planSha256": "c35ab06f3189860b8ec635d93eb28b08df622cbd27d239ec64019a6f06759311",
+    "html": 324,
+    "articleInstances": 288,
+    "sourceRecords": 216,
+    "machineRepresentations": 504,
+    "identicalBodies": 81,
+    "identicalArticles": 72,
+    "fragments": 270,
+    "routes": 855
+  },
+  "status": {
+    "counts": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 17
+    },
+    "schema": "twins-local-acceptance.v1",
+    "vps": "VPS_PENDING"
+  },
+  "baseline": {
+    "manifest": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+    "m12": 11,
+    "stage03": true,
+    "m11Lost": 0
+  },
+  "zones": {
+    "primary": {
+      "public": 4024,
+      "accepted": 4024,
+      "classified": 4024,
+      "rejected": 0,
+      "public404": 445,
+      "control200": 1,
+      "rejectedHost": 1,
+      "scope": "OBSERVED",
+      "decision": "INSUFFICIENT_DATA",
+      "deltaPp": 0,
+      "observerRecovered": true
+    },
+    "alternate": {
+      "public": 2783,
+      "accepted": 2783,
+      "classified": 2783,
+      "rejected": 0,
+      "public404": 444,
+      "control200": 1,
+      "rejectedHost": 1,
+      "scope": "OBSERVED",
+      "decision": "INSUFFICIENT_DATA",
+      "deltaPp": 0,
+      "observerRecovered": true
+    }
+  },
+  "testedCases": [
+    "both_all",
+    "difference7",
+    "difference8",
+    "discordant7",
+    "empty",
+    "equal",
+    "example",
+    "invalid_overrides",
+    "one_provider",
+    "provider_dependency",
+    "swapped",
+    "union23",
+    "union24_discordant8",
+    "v0_only",
+    "v1_only"
+  ],
+  "perf": {
+    "v0": {
+      "firstByte": 35.099999994039536,
+      "html": 8682,
+      "wire": 1779,
+      "load": 95.2999999821186,
+      "lcp": 180,
+      "cls": 0,
+      "headBytes": 234,
+      "headParseMS": 0.15416666741172472,
+      "lcpSamples": 360,
+      "headSamples": 72
+    },
+    "v1": {
+      "firstByte": 35.10000002384186,
+      "html": 12342,
+      "wire": 2464,
+      "load": 97.19999998807907,
+      "lcp": 180,
+      "cls": 0,
+      "headBytes": 3889,
+      "headParseMS": 0.3500000002483527,
+      "lcpSamples": 360,
+      "headSamples": 72
+    }
+  },
+  "stress": {
+    "schema": "ingestion-stress.v1",
+    "coreEvents": 1000000,
+    "inserted": 1000003,
+    "duplicates": 100,
+    "deadLetters": 101,
+    "collisions": 1,
+    "ingestionFiles": 104,
+    "reconciliationMismatches": 0,
+    "lockPreservedCursor": true,
+    "copytruncateGeneration": 2,
+    "safetyTransitionRows": 1,
+    "databaseIntegrity": "ok",
+    "databaseBytes": 1142755328,
+    "elapsedNanoseconds": 405269773300
+  },
+  "panel": {
+    "anonymousApi": 401,
+    "authenticatedRoles": [
+      "Owner",
+      "ReadOnly"
+    ],
+    "rows": 72,
+    "csvRows": 72,
+    "pairNavigation": true,
+    "emptyTraffic": true,
+    "widths": [
+      390,
+      1440
+    ],
+    "keyboardSkip": true,
+    "filteredEmpty": true,
+    "closedWindow": true,
+    "stalePartialSource": true
+  }
+}

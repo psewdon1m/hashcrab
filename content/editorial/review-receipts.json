@@ -1,0 +1,1733 @@
+{
+  "schema": "hashcrab-review-receipts.v3",
+  "reviews": [
+    {
+      "id": "site-a-modal-inert",
+      "contentHash": "328c8d72624ff1246abbc06b5359f88243cd2f4db1a7255599764b356916f017",
+      "inputHash": "09ddd2460b9556bc154013d9fe0159fce4fd13177a8f147a02f40c08420616d9",
+      "method": "independent-calculation.v3",
+      "answer": "Open a native modal while sibling controls remain inert. The BCD floors are Chrome 105, Firefox 121, Safari 15.5, Safari on iOS 15.5. The alternative changes Chrome 105 → 102, Firefox 121 → 112.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-dialog-result",
+      "contentHash": "c8f0a49770e7739d7eb9513190625071f60ad947cf00651e1038f51520288ed7",
+      "inputHash": "5710c1861ac82027d473292f8c938c46e6e9c7f2149d8135ea10c3b8bfd856ae",
+      "method": "independent-calculation.v3",
+      "answer": "Open the dialog as a modal, then close it with a decision value for the caller. The BCD floors are Chrome 37, Firefox 98, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-dialog-escape",
+      "contentHash": "df325c903b4158f9fb82686562ff5bd7fa6501a7b979589bc0b27e24ec1c1004",
+      "inputHash": "71f8984c00c01afe46bfb42c84142e4176a381c46cdbe6e549f006fed9279b5b",
+      "method": "independent-calculation.v3",
+      "answer": "Use native opening and the cancel event to react to Escape before dismissal. The BCD floors are Chrome 37, Firefox 98, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-popover-actions",
+      "contentHash": "fbf6489a9cc24729da28870be19683545fe678a1c34a6e723cbd5c8dd695c2a3",
+      "inputHash": "56e79327e04ac59e2f32d4ae3c0488bf22ba1ec4e54b08743cf520364e21f8cf",
+      "method": "independent-calculation.v3",
+      "answer": "Use a popover so users can dismiss an action menu without a custom overlay. The BCD floors are Chrome 114, Firefox 125, Safari 17, Safari on iOS 17. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-popover-toggle",
+      "contentHash": "1d2cd97a73d9e8d6fc39bf797ffc664dc817303c1932a740c0bc8c8cf1e69de0",
+      "inputHash": "99643ab118ff6e77431c7cf6969c853a3fac8727b9593f703f4f6facdb18a79b",
+      "method": "independent-calculation.v3",
+      "answer": "Let a button target the hint popover and style it in its open state. The BCD floors are Chrome 114, Firefox 125, Safari 17, Safari on iOS 17. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-form-submitter",
+      "contentHash": "5bee8f65b18c16723e98300ab6f24a7f65971a402a0d1b4a48996a323333aa1b",
+      "inputHash": "99255a9dc45ab8ceb77b86cb8aa37711469c3a79d6e7f475ba7f57fd092d75d7",
+      "method": "independent-calculation.v3",
+      "answer": "Set explicit per-button form actions and keep a form-level submit listener. The BCD floors are Chrome 81, Firefox 75, Safari 15, Safari on iOS 15. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-request-submit",
+      "contentHash": "7be89b73e29214396923fa958879b3ac9911ba135e7e9280d221bfed867ec0cb",
+      "inputHash": "46411e71db9fc7f2a5a61ada5b8e561342a0460aa7ac56ac0de3b57101b5561c",
+      "method": "independent-calculation.v3",
+      "answer": "Check form validity and use requestSubmit to run the normal submission path. The BCD floors are Chrome 76, Firefox 75, Safari 16, Safari on iOS 16. The alternative changes Chrome 76 → 40, Firefox 75 → 49, Safari 16 → 10.1, Safari on iOS 16 → 10.3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-entry-list",
+      "contentHash": "3f92832bf53fae330dfb6bd39c2541929cb2eb7ab497aeece19ac0264fd410a8",
+      "inputHash": "65729de89b32b3f8ab310a0a1a8dd82bde3af998c1c5f21d1fdfe1ef377c986b",
+      "method": "independent-calculation.v3",
+      "answer": "Collect form fields and retain all values represented by the same control name. The BCD floors are Chrome 50, Firefox 39, Safari 11.1, Safari on iOS 11.3. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-formdata-event",
+      "contentHash": "a4c73651002a963d1374dc749591cca0ad0e333321e63079fc771e06eccad46e",
+      "inputHash": "886ce3821eb3cc68ab84c1c8ab7e5c9e6b70ea7444efc14221b2d3ad3bf32e24",
+      "method": "independent-calculation.v3",
+      "answer": "Build a FormData payload and attach a listener so native form submission uses the same supplemental values. The BCD floors are Chrome 77, Firefox 72, Safari 15, Safari on iOS 15. The alternative changes Chrome 77 → 5, Firefox 72 → 4, Safari 15 → 5, Safari on iOS 15 → 5.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-validation-state",
+      "contentHash": "79fdcb6171fc073acae6cb53fdd957343f86ce5bb685840332d598f3ed279ad6",
+      "inputHash": "e5162bdbf8d77c6b6b3971c321eb413e281f94e2f7f52945f70f445708acf81f",
+      "method": "independent-calculation.v3",
+      "answer": "Assign a custom validity message and show it when the user advances a form step. The BCD floors are Chrome 40, Firefox 49, Safari 10.1, Safari on iOS 10.3. The alternative changes Chrome 40 → 4, Firefox 49 → 4, Safari 10.1 → 5, Safari on iOS 10.3 → 4.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-date-field",
+      "contentHash": "b116816b89e228c4f58fa16e570587138a6ef0f0033c18cdc95e5124fab7276f",
+      "inputHash": "cae82b94a91dcc3de6ee4b34a4ea734772db33ba3a33bfb44f5b720d3c67464d",
+      "method": "independent-calculation.v3",
+      "answer": "Use native date entry for an effective date and extract the numeric representation for comparison. The BCD floors are Chrome 20, Firefox 57, Safari 14.1, Safari on iOS 5. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-number-step",
+      "contentHash": "c3d536ace45bb40bc1c9176721806945591012dc219783c9249014b382151ba0",
+      "inputHash": "cbefdd68769cf3fee3bbce67c0e8651291179dd6704283536be306094fea36f3",
+      "method": "independent-calculation.v3",
+      "answer": "Use a number field with a minimum and a chosen step. The BCD floors are Chrome 7, Firefox 29, Safari 5.1, Safari on iOS 5. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-progress-count",
+      "contentHash": "775be233f5a37b285bdc16a7ec09cbb70c7328e50aa5fdaf74d855fea84dc426",
+      "inputHash": "ddb6ec4a046457562f391f59c642c52f595437cf6ee480727c7a7177717e6e12",
+      "method": "independent-calculation.v3",
+      "answer": "Use the progress element, setting a total and deriving the completion position for a textual display. The BCD floors are Chrome 6, Firefox 6, Safari 6, Safari on iOS 6. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-details-faq",
+      "contentHash": "80db3784b88e948e434344a02403e8dae9385b587d653e0389376b2e2c89a9b4",
+      "inputHash": "5c899124738f4d60697456bee463a314dcc229162141de4700c636dfaec36a4e",
+      "method": "independent-calculation.v3",
+      "answer": "Use the details disclosure and observe toggle notifications to update the page. The BCD floors are Chrome 36, Firefox 49, Safari 10.1, Safari on iOS 10.3. The alternative changes Chrome 36 → 12, Safari 10.1 → 6, Safari on iOS 10.3 → 6.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-color-value",
+      "contentHash": "571b05272d4188b29ed118e9878384ad14e38fbae39bc65399dab854cc1bf163",
+      "inputHash": "2e52a46dbf93cb33f2934f02011ea9533f0467df7dbb6ef2cb3b51ae566c328f",
+      "method": "independent-calculation.v3",
+      "answer": "Use native color input and write the selected value to a preview chip as it changes. The BCD floors are Chrome 20, Firefox 29, Safari 12.1, Safari on iOS 12.2. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-labels",
+      "contentHash": "e7331297e8b8444e156cd3671ecdf6ebdd046457cdf9aa56625aeeff9b9edd2e",
+      "inputHash": "c471cdb7b188eb904e248957f0a220a569c433ab1d8fd850be3cf068ab07f6f3",
+      "method": "independent-calculation.v3",
+      "answer": "Use a label element with a control association and enumerate the input’s labels when producing a diagnostic. The BCD floors are Chrome 6, Firefox 56, Safari 5.1, Safari on iOS 5. The alternative changes Firefox 56 → 4.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-file-choice",
+      "contentHash": "234a18bb9460933cafbcf0f0fb3c206f505d8eb462d2a30b18c13ba070cd6dc6",
+      "inputHash": "8c8a0bcbeed9cb6d428328de721c0a09dadfe12d1d5465909114684b90b1129a",
+      "method": "independent-calculation.v3",
+      "answer": "Use a native file input and read the selected collection in a local validation step. The BCD floors are Chrome 2, Firefox 3.6, Safari 4, Safari on iOS 3.2. The alternative changes Firefox 3.6 → 3, Safari on iOS 3.2 → 3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-search-clear",
+      "contentHash": "547ce7e97a898cb8560a20f5d47583e76c71b6cefd1b352c5c10c99c8610c990",
+      "inputHash": "ba651d935de57bc68729c4192e3232450dbe5e4d06b736bb0ac35b03d9c73583",
+      "method": "independent-calculation.v3",
+      "answer": "Use the search input within a form and trigger native reset from the clear action. The BCD floors are Chrome 5, Firefox 4, Safari 5, Safari on iOS 4.2. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-container-heading",
+      "contentHash": "5abfa728d1640f7bf40309542b3dba7b373c8201a6dc350831b249c9168523bf",
+      "inputHash": "9a329b2296074cda0927152a9aa03d7fdfa1c463b69465139fce2e95c7e5dccf",
+      "method": "independent-calculation.v3",
+      "answer": "Reuse a card across wide and narrow parent regions while balancing the heading’s lines. The BCD floors are Chrome 114, Firefox 121, Safari 17.5, Safari on iOS 17.5. The alternative changes Chrome 114 → 105, Firefox 121 → 110, Safari 17.5 → 16, Safari on iOS 17.5 → 16.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-logical-inline",
+      "contentHash": "6633350a6173d0cf4031888bcaa31b06a0c6d773964e0567fd606fb8846a8154",
+      "inputHash": "55a18501516cfae7e73982e109c6d652e10496718506cd821b0a3ec8f68d71ad",
+      "method": "independent-calculation.v3",
+      "answer": "Use logical block padding and an inline-start corner radius so the card follows its writing mode. The BCD floors are Chrome 89, Firefox 66, Safari 15, Safari on iOS 15. The alternative changes Chrome 89 → 87, Safari 15 → 14.1, Safari on iOS 15 → 14.5.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-grid-minmax",
+      "contentHash": "6d86434c52b2549d3f5130987ca57359940fbbeed6c1ab99bbad0cdd0c13d854",
+      "inputHash": "7dd71440eb19a840130023dd6be17bd86a377894ecf906d66c31edfa6dcd1598",
+      "method": "independent-calculation.v3",
+      "answer": "Use Grid with bounded tracks and a consistent gap between cards. The BCD floors are Chrome 57, Firefox 52, Safari 10.1, Safari on iOS 10.3. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-grid-subgrid",
+      "contentHash": "6eb023041b79b5dd6c938d64e49323a0fd37f4a747e8a8bf41e48c3b7dd32276",
+      "inputHash": "f4dc59571e4f07c2563f565ee84a2279a783c13aa261b20a45ea81c23fe4bd9b",
+      "method": "independent-calculation.v3",
+      "answer": "Use subgrid so labels, values and buttons share row boundaries across cards. The BCD floors are Chrome 117, Firefox 71, Safari 16, Safari on iOS 16. The alternative changes Chrome 117 → 57, Firefox 71 → 52, Safari 16 → 10.1, Safari on iOS 16 → 10.3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-sticky-heading",
+      "contentHash": "7dd008f1222064d166838221443c9e48920cca8605bffc29e4f5b0b7002ada24",
+      "inputHash": "f66fa30d872574b5bd6b154bf055ab4e910ea11b7b59d9425c6a71e009110b22",
+      "method": "independent-calculation.v3",
+      "answer": "Use table sticky positioning in an overflow area with a top inset. The BCD floors are Chrome 56, Firefox 59, Safari 8, Safari on iOS 8. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-clamped-font",
+      "contentHash": "ad4c4db911e72d86646a75acdfbe3d397e304638a1bd15b0191c29e74e01eb7a",
+      "inputHash": "25a7550eae8703e1647fa5e2b970e5956cb1161cfaf96402fe10ac9dc3f598e4",
+      "method": "independent-calculation.v3",
+      "answer": "Set a fluid size with a lower and upper bound and maintain a proportional line height. The BCD floors are Chrome 79, Firefox 75, Safari 13.1, Safari on iOS 13.4. The alternative changes Chrome 79 → 1, Firefox 75 → 2, Safari 13.1 → 3, Safari on iOS 13.4 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-responsive-aspect",
+      "contentHash": "bf4c10c1d3f0a39516cff362702821db43cdfb48ebf748b6915c63d6fb73c281",
+      "inputHash": "9ecb03a9b024605a32cd59bbc197c2846f0a8cbd1986e74d7a70b0e56e4b206d",
+      "method": "independent-calculation.v3",
+      "answer": "Apply aspect-ratio to the media frame and crop the image to its content box. The BCD floors are Chrome 88, Firefox 89, Safari 15, Safari on iOS 15. The alternative changes Chrome 88 → 32, Firefox 89 → 36, Safari 15 → 10, Safari on iOS 15 → 10.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-has-caption",
+      "contentHash": "ccd55a947de8dd0c1346767d74a78271cdb350a0813e27f5a78a2ee9e9d97b95",
+      "inputHash": "1c3e3d9a0f8dada5b2bcce6b048af75291fd584919cd3b3ce12fbfb950221c7d",
+      "method": "independent-calculation.v3",
+      "answer": "Style a component when it contains a caption while retaining the default layout for uncaptained media. The BCD floors are Chrome 105, Firefox 121, Safari 15.4, Safari on iOS 15.4. The alternative changes Chrome 105 → 8, Firefox 121 → 4, Safari 15.4 → 5.1, Safari on iOS 15.4 → 5.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-is-hover-focus",
+      "contentHash": "46b5e8388247874dc0e8c92790ab3d17979e1a27f78a3c9eef129016b85deb2e",
+      "inputHash": "fc7acacf6bb4a069c63dba54de956dc11e2558865408b5ba193c5e7444f15e0b",
+      "method": "independent-calculation.v3",
+      "answer": "Give the link a hover-linked outline and leave space between the mark and letters. The BCD floors are Chrome 1, Firefox 1.5, Safari 2, Safari on iOS 1. The alternative changes Firefox 1.5 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-scroll-snap",
+      "contentHash": "f0e17c475c7ff7e5fb91b1e2b027a30512c8d4860a2466129cebad3d56b7fd4c",
+      "inputHash": "e59511de1c112764ed2852c244f1ace69f7c6d96eaaa4349c3787a1f5b2a6094",
+      "method": "independent-calculation.v3",
+      "answer": "Enable horizontal overflow, constrain overscroll and use a narrow scrollbar where supported. The BCD floors are Chrome 121, Firefox 64, Safari 18.2, Safari on iOS 18.2. The alternative changes Chrome 121 → 63, Firefox 64 → 59, Safari 18.2 → 16, Safari on iOS 18.2 → 16.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-reduced-motion",
+      "contentHash": "bd763ff64bb8cf63935875b9bbb70dcb3ab3cdd5ccffb944283beec96a43c9e7",
+      "inputHash": "e9aff70b181f9b4d34a1c66c3075f26ff3be0188ea2cb266a090381c409974f6",
+      "method": "independent-calculation.v3",
+      "answer": "Use separate translate and rotate properties with a rule based on the motion preference. The BCD floors are Chrome 104, Firefox 72, Safari 14.1, Safari on iOS 14.5. The alternative changes Chrome 104 → 1, Firefox 72 → 1, Safari 14.1 → 1, Safari on iOS 14.5 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-dark-controls",
+      "contentHash": "e5cdb79c64b3ca136313196b53efec838b9aebb8e0b6d6e68815878c049ea598",
+      "inputHash": "d7e6e48fc4f060122bb417b0cf6f166f18a922b2e9e763b2dc93c0d111dcb8a6",
+      "method": "independent-calculation.v3",
+      "answer": "Pair a system scheme query with the declared scheme and a focused outline offset. The BCD floors are Chrome 81, Firefox 96, Safari 13, Safari on iOS 13. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-multiline-breaks",
+      "contentHash": "495b72fe2da69a6a5ea51822eaf2ab568150b7301b5ad2ea33da904443cd4248",
+      "inputHash": "f357e1ba9fbe53f8323d1b4bbb9941d38495da8f392e24c4c1cc1b257f390efc",
+      "method": "independent-calculation.v3",
+      "answer": "Use whitespace handling, a maximum width and custom letter spacing in monospaced snippets. The BCD floors are Chrome 1, Firefox 1, Safari 1, Safari on iOS 1. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-line-wrap",
+      "contentHash": "bd9bbc9a33eed4aca35d3d52b296e9a854521ef64a9997686305cbb9ca6eea2b",
+      "inputHash": "720cad1590158e0d5a18b7a683d664a0e60c9e480bc59936b2fb39a23ab033f3",
+      "method": "independent-calculation.v3",
+      "answer": "Keep wrapping within the available width and use the balanced line-break mode for short headings. The BCD floors are Chrome 114, Firefox 121, Safari 17.5, Safari on iOS 17.5. The alternative changes Chrome 114 → 1, Firefox 121 → 1, Safari 17.5 → 1, Safari on iOS 17.5 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-flex-actions",
+      "contentHash": "1771cc3444643737c4344fc5e1198c5893868a0b6caad42342d391b569ab1dc5",
+      "inputHash": "5f6f72c4be83f13bb103fb47563adfc907b6cfd86d3feaf8349a85bcc4f01bde",
+      "method": "independent-calculation.v3",
+      "answer": "Use Grid for track placement with a gap between controls. The BCD floors are Chrome 57, Firefox 52, Safari 10.1, Safari on iOS 10.3. The alternative changes Chrome 57 → 87, Firefox 52 → 66, Safari 10.1 → 14.1, Safari on iOS 10.3 → 14.5.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-letter-emphasis",
+      "contentHash": "19ea62b73ee6c169dfa4276f374255bf3ed82449f0a5c9eb47371d8e93d134e0",
+      "inputHash": "1fd9c1d5becc039a9c3664828b7e9b12d4c99bda7b2f806645b3a5edbc34a199",
+      "method": "independent-calculation.v3",
+      "answer": "Draw a solid outline for a focused link and set the gap from the marks to the reference text. The BCD floors are Chrome 1, Firefox 1.5, Safari 1.2, Safari on iOS 1. The alternative changes Firefox 1.5 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-backdrop",
+      "contentHash": "b0e61721808c67476adf06789437e6b8429f7d2b2bebac025a049ff1fd4f1fea",
+      "inputHash": "a9c263fa0a06da0e9f296beaaa26c9b7e18d59ec8c90d9a8cdfb6b519e8f447a",
+      "method": "independent-calculation.v3",
+      "answer": "Show the modal within an inert page and apply the backdrop selector for dialogs. The BCD floors are Chrome 102, Firefox 112, Safari 15.5, Safari on iOS 15.5. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-sticky-table",
+      "contentHash": "06af7975b67aff622e5765fe4d828aa5bdb82733b82cbcba282126982ebda0d8",
+      "inputHash": "0f7e2a0e71cab00e06d50ee156929ca15d8231d6f0ecd3d9361311ec13b7a5e6",
+      "method": "independent-calculation.v3",
+      "answer": "Set a sticky heading, and keep the scroll area separate from page flow. The BCD floors are Chrome 56, Firefox 59, Safari 8, Safari on iOS 8. The alternative changes Chrome 56 → 1, Firefox 59 → 3.5, Safari 8 → 3, Safari on iOS 8 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-image-loading",
+      "contentHash": "be540ee8a0f8a6159277ffd5f524ae8068ed9e7e08a8ca8126783f0a5389db4c",
+      "inputHash": "0f2d9110064eeacf5dba5a64ea2a0508d4f89e8bafb38c6a4ee1d1e0d38e8a36",
+      "method": "independent-calculation.v3",
+      "answer": "Choose a responsive image candidate, defer offscreen fetches, and await decoding before a local transition. The BCD floors are Chrome 77, Firefox 75, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-hero-picture",
+      "contentHash": "a636bc454e146e41c11ba93c8f3944d759c98102961d12b6e88447ae35ea384f",
+      "inputHash": "3aa52ac650f9abb53bbfadd778ca76573a18b522378394b3a67b5d031b70490c",
+      "method": "independent-calculation.v3",
+      "answer": "Use picture and source type to choose an image format while keeping a default candidate. The BCD floors are Chrome 38, Firefox 38, Safari 9.1, Safari on iOS 9.3. The alternative changes Chrome 38 → 34, Safari 9.1 → 8, Safari on iOS 9.3 → 8.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-intrinsic-reserve",
+      "contentHash": "1f703ad9c55f85fa5aa8bd53b76918806fa7c10298ba868e824abc5cd5a514e1",
+      "inputHash": "aca91ebc93468756a7a7c8d0ba9d6d85c3b16e2d739089bcc2d32a120368f881",
+      "method": "independent-calculation.v3",
+      "answer": "Provide a ratio for an offscreen thumbnail and crop it to the reserved frame. The BCD floors are Chrome 88, Firefox 89, Safari 15.4, Safari on iOS 15.4. The alternative changes Chrome 88 → 77, Firefox 89 → 75.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-video-captions",
+      "contentHash": "31de69b24e31e32f78690cc707999f5b63123f137a4295a5108b236b33f3fa4d",
+      "inputHash": "5b97c99c5b84437ecee659246a67b3368f50949df01eb6107807d5f955461001",
+      "method": "independent-calculation.v3",
+      "answer": "Use native video, a poster and a captions track to provide a static preview and caption options. The BCD floors are Chrome 23, Firefox 31, Safari 6, Safari on iOS 6. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-video-inline",
+      "contentHash": "01b9e47a3bc9aa3df58340ee26c2e6c7476bd0d766a1effb7c3a1b0bb5344fa0",
+      "inputHash": "b90a6c2e01efec71e2fbd2a047015cfc4532a068b228548e696f23bc5a7abe98",
+      "method": "independent-calculation.v3",
+      "answer": "Choose a poster and a conservative preload hint, then request playback on user activation. The BCD floors are Chrome 5, Firefox 4, Safari 5, Safari on iOS 5. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-audio-position",
+      "contentHash": "4f8a4dd1c8e205e86351e8d50a16b7aa3b226404efb7e70499dc000e11cbe58c",
+      "inputHash": "e6641bd2330515801af8a503d7c632de63b5c369058880706bdc5bd09a278cf4",
+      "method": "independent-calculation.v3",
+      "answer": "Read duration and current position from the native audio object before storing a resume point. The BCD floors are Chrome 3, Firefox 3.5, Safari 3.1, Safari on iOS 3. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-canvas-thumbnail",
+      "contentHash": "2e5d25b19216684574bc5cb36e156d1e7e17d7b02e8b7b52ddbcb5df14338349",
+      "inputHash": "b61d2d8dcb30ef88933324d8f7d5e4ebda5a271e3c316794056ecb66a47eb7a0",
+      "method": "independent-calculation.v3",
+      "answer": "Draw the image into a 2D canvas and create a blob for the export. The BCD floors are Chrome 50, Firefox 18, Safari 11, Safari on iOS 11. The alternative changes Chrome 50 → 1, Firefox 18 → 1.5, Safari 11 → 2, Safari on iOS 11 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-canvas-state",
+      "contentHash": "fdb56c182524800bef8bbcf4ce821e769925973b95ae9f8d93bd8ea94e7dae48",
+      "inputHash": "70a02afbe1c10e1ff4356ef943ae00f895a892791e65f73c95529d11855f47dc",
+      "method": "independent-calculation.v3",
+      "answer": "Limit the drawing to a region, then restore the canvas state before the next item. The BCD floors are Chrome 1, Firefox 1.5, Safari 2, Safari on iOS 1. The alternative changes Firefox 1.5 → 3.5, Safari 2 → 3, Safari on iOS 1 → 2.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-blob-preview",
+      "contentHash": "0c7a66c3889ac6c53d1117a4c16771c23f261a82ed37059e000b0712df5ab4a5",
+      "inputHash": "3603860231a10a4cb26d32dea4653a7697a1cd5c17d0e342b2efe2098b85137a",
+      "method": "independent-calculation.v3",
+      "answer": "Construct a Blob and create a local URL for display. Release that URL after replacement. The BCD floors are Chrome 20, Firefox 19, Safari 6, Safari on iOS 6. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-observe-visibility",
+      "contentHash": "8df78015a3e7f438183593b09b0c47556a4d813b13b3af3563896433608dd181",
+      "inputHash": "9f700410da6c063e2dd4b99f43b926b39055a820c0af43d8e089ad855187c7a0",
+      "method": "independent-calculation.v3",
+      "answer": "Watch thumbnail visibility before fetching an image and stop observing when it becomes ready. The BCD floors are Chrome 51, Firefox 55, Safari 12.1, Safari on iOS 12.2. The alternative changes Chrome 51 → 77, Firefox 55 → 75, Safari 12.1 → 15.4, Safari on iOS 12.2 → 15.4.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-responsive-player",
+      "contentHash": "abdb99a76ad47ff5b7dbcd3fe53d9370fd79e6856fc759a208251702421b7bbf",
+      "inputHash": "5f4f0a1c903b1ccc099a3909d55104ab9668b6911a261cdba9b94c5a54b0ee6e",
+      "method": "independent-calculation.v3",
+      "answer": "Watch the wrapper size and adapt the controls independently of viewport width. The BCD floors are Chrome 64, Firefox 69, Safari 13.1, Safari on iOS 13.4. The alternative changes Chrome 64 → 57, Firefox 69 → 52, Safari 13.1 → 10.1, Safari on iOS 13.4 → 10.3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-abort-media-fetch",
+      "contentHash": "7a02e36070f2511f650ba3ac10bc02f220a97fa008bda7f7e24aac2be7e33e61",
+      "inputHash": "95b43dc9e735df3bc49c4299f633b8ad60310591a869bc38fc82eeb4bf6b54d5",
+      "method": "independent-calculation.v3",
+      "answer": "Allow a fetch signal to combine a deadline signal with user cancellation. The BCD floors are Chrome 116, Firefox 124, Safari 17.4, Safari on iOS 17.4. The alternative changes Chrome 116 → 93, Firefox 124 → 88, Safari 17.4 → 15, Safari on iOS 17.4 → 15.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-url-search-filter",
+      "contentHash": "d90361f461d2ed20af4d7b24ed8c3c2689297117ce9532bdd80352f24137a10e",
+      "inputHash": "fa51c0790e4f6c2aeb2b26743ef8b208eff1a1f0215db85d244f4c1458168b13",
+      "method": "independent-calculation.v3",
+      "answer": "Read and update query parameters using a documented URL parsing entry point. The BCD floors are Chrome 126, Firefox 126, Safari 18, Safari on iOS 18. The alternative changes Chrome 126 → 51, Firefox 126 → 29, Safari 18 → 10.1, Safari on iOS 18 → 10.3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-seek-events",
+      "contentHash": "d3a161eba36519df378332ad44d324db1b9482ee0239b79cccf4100640020130",
+      "inputHash": "77336a09c97486b5f6e971f735a2388d1fe607f28ceb25888545457e005c2c3e",
+      "method": "independent-calculation.v3",
+      "answer": "Use the player’s time offset and a completed seek event to synchronize the transcript. The BCD floors are Chrome 3, Firefox 3.5, Safari 3.1, Safari on iOS 3. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-muted-preview",
+      "contentHash": "b40cfbb8943dd5aaa8d5c93eafb5e377a819e620c1abcc6a16089e298acee95a",
+      "inputHash": "50a6a3e4a93489626adc0b86af1beb0d7e1d623cef6f6b9198cc0b2b3ddd87bc",
+      "method": "independent-calculation.v3",
+      "answer": "Set the player mute state and request playback after loading the preview control. The BCD floors are Chrome 3, Firefox 3.5, Safari 3.1, Safari on iOS 3. The alternative changes Firefox 3.5 → 3.6.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-notification-channel",
+      "contentHash": "055cb21e4e067754d3c18eb6d11559613cafba0dade7517b4100845560957c5d",
+      "inputHash": "0277522cd3a8200edf356653aeea7758cecc948b0c684afaae74e3deba52cfcd",
+      "method": "independent-calculation.v3",
+      "answer": "Dispatch a custom event to refresh an independent playlist view after a local action. The BCD floors are Chrome 5, Firefox 6, Safari 5, Safari on iOS 5. The alternative changes Chrome 5 → 1, Firefox 6 → 1, Safari 5 → 3, Safari on iOS 5 → 1.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-webshare-link",
+      "contentHash": "0da05cb7cdd7aa617873adf4eb40655550f285757e42b3ae92257f995e025ccb",
+      "inputHash": "4ac64beef5f778ab557878e0126162f237e8f41a9f6583f46dabc4665fa28068",
+      "method": "independent-calculation.v3",
+      "answer": "Read the URL with the selected filter and offer a clipboard action for the completed link. The BCD floors are Chrome 66, Firefox 63, Safari 13.1, Safari on iOS 13.4. The alternative changes Chrome 66 → 49, Firefox 63 → 29, Safari 13.1 → 10.1, Safari on iOS 13.4 → 10.3.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-remember-choice",
+      "contentHash": "63a3aa61acd06b9f4829b7a893d46e51d2bbc29fdd284c252827f0bf8ae1d353",
+      "inputHash": "5a4dd7e7033780cdab8d81cb0e26e22dd1722096305aa29c26c8e1c789bee313",
+      "method": "independent-calculation.v3",
+      "answer": "Use Web Storage to remember a quality selection and clear it when the user resets preferences. The BCD floors are Chrome 4, Firefox 3.5, Safari 4, Safari on iOS 3.2. The alternative changes Chrome 4 → 38, Firefox 3.5 → 13, Safari 4 → 8, Safari on iOS 3.2 → 8.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-immutable-array",
+      "contentHash": "02985280e76881f97e66ae2a5c7f4970783610915e5b7308186dc388a9767f3c",
+      "inputHash": "096b6ea0981a18c1d987b6a03035ff39fefa613bd5a4688570de7b930fd793ab",
+      "method": "independent-calculation.v3",
+      "answer": "Sort, reverse and override one display row through copying array methods. The BCD floors are Chrome 110, Firefox 115, Safari 16, Safari on iOS 16. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-promise-availability",
+      "contentHash": "9e77d3b951e10d7a994e574f8e1428b2747fe90829550eabbaa2a4b068825beb",
+      "inputHash": "34e848bea42e4ded8d44dc5f835e5ae4be3d47d4639b3e6c9e00183cfd5b8443",
+      "method": "independent-calculation.v3",
+      "answer": "Use Promise.any for the first fulfillment and collect final statuses for diagnosis. The BCD floors are Chrome 85, Firefox 79, Safari 14, Safari on iOS 14. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-object-index",
+      "contentHash": "fe54814c33f9b31796ea918602e8e6da54d23c8e3aad798fc205f3f0cc649ecf",
+      "inputHash": "42dab356810b115ba70bef41880ffb0cdb7f0f30ab359048abd6aec4d3d8e777",
+      "method": "independent-calculation.v3",
+      "answer": "Convert entries in both directions and check whether a key belongs to the object itself. The BCD floors are Chrome 93, Firefox 92, Safari 15.4, Safari on iOS 15.4. The alternative changes Chrome 93 → 73, Firefox 92 → 63, Safari 15.4 → 12.1, Safari on iOS 15.4 → 12.2.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-unique-tags",
+      "contentHash": "c888bc57fc992683fd5cf328eff92f1aa6228aa5d5e22b4035e06701c3630743",
+      "inputHash": "42078a21f212ab6f8afeb17318c838564ac1acb83daaabfc5d508c540567173a",
+      "method": "independent-calculation.v3",
+      "answer": "Use native set operations to find distinct tags and remove selected exclusions. The BCD floors are Chrome 122, Firefox 127, Safari 17, Safari on iOS 17. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-intersection-permissions",
+      "contentHash": "53a4b2668495784b4d9cbbdcf9d7def67ea6c4465f2459fa6038f9b629847ec0",
+      "inputHash": "42738605fe2a5f512cba391660d321645394d39e87e4a02d2fac3a1bb2112d56",
+      "method": "independent-calculation.v3",
+      "answer": "Use the intersection to render valid labels and check subset eligibility before submitting. The BCD floors are Chrome 122, Firefox 127, Safari 17, Safari on iOS 17. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-flatten-rows",
+      "contentHash": "fc8b6eb0fc986b1e48be04a61a14d9a7cf691bc03ee1230d98282555fe87ecb1",
+      "inputHash": "5492b38b5285355c69c8a3a60c340a1e86de61d92fa7eb19679f16138a4a0f7c",
+      "method": "independent-calculation.v3",
+      "answer": "Flatten the nested records and select the last matching entry for a compact status report. The BCD floors are Chrome 97, Firefox 104, Safari 15.4, Safari on iOS 15.4. The alternative changes Chrome 97 → 69, Firefox 104 → 62, Safari 15.4 → 12, Safari on iOS 15.4 → 12.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-slice-at-end",
+      "contentHash": "a708062b138e553b81bff259e83a5920df514a8c5cde14b225d46b5e945b1d0e",
+      "inputHash": "8f909b56611e228edd6d40b26b9bc853aad450377a3dce6b374500cced067787",
+      "method": "independent-calculation.v3",
+      "answer": "Build a replacement list without mutating the original and read its last index. The BCD floors are Chrome 110, Firefox 115, Safari 16, Safari on iOS 16. The alternative changes Chrome 110 → 92, Firefox 115 → 90, Safari 16 → 15.4, Safari on iOS 16 → 15.4.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-locale-numbers",
+      "contentHash": "dbca8f17cba2ec254e8d5817fe9307792b03fd44b51d05a79cb7c9084b85cd60",
+      "inputHash": "89f5f8737220af670faabd024f06ec946a8aaabdef0c0c89fc232ac648cf30d0",
+      "method": "independent-calculation.v3",
+      "answer": "Use locale-sensitive number formatting and a collator to order the visible rows. The BCD floors are Chrome 24, Firefox 29, Safari 10, Safari on iOS 10. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-date-ranges",
+      "contentHash": "9919d3fb68912fe01213d69ebf3b487957c74dad8001b8b1508d91ea52e7de39",
+      "inputHash": "8f9f6afc458d0b2d4525603236efef6e8d5f51afae17d11a06bf9bce9e3f8706",
+      "method": "independent-calculation.v3",
+      "answer": "Display a start and end date with shared pieces collapsed when the locale allows it. The BCD floors are Chrome 76, Firefox 91, Safari 14.1, Safari on iOS 14.5. The alternative changes Chrome 76 → 24, Firefox 91 → 29, Safari 14.1 → 10, Safari on iOS 14.5 → 10.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-display-names",
+      "contentHash": "c9caf7a9bdcc17b620ba77eef18261ab218c9a5fd67e9c7002bfc0b6780c37a1",
+      "inputHash": "8287afaca54640b7845b9afae920af5e103105649dc96c091f97a4f0d576bd2a",
+      "method": "independent-calculation.v3",
+      "answer": "Read the locale’s language and use a localized display name for the option. The BCD floors are Chrome 81, Firefox 86, Safari 14.1, Safari on iOS 14.5. The alternative changes Chrome 81 → 74, Firefox 86 → 75, Safari 14.1 → 14, Safari on iOS 14.5 → 14.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-unicode-replace",
+      "contentHash": "5b4c3055cf9b5f805dac8d8de920d409f0d71db1d2b165279bab98f08eefb24c",
+      "inputHash": "8e1380592b2ba7ce901b8d184e99035f9e4bb02351114f27b715f3144368f337",
+      "method": "independent-calculation.v3",
+      "answer": "Normalize source text and replace all exact occurrences of a value in a local processing pass. The BCD floors are Chrome 85, Firefox 77, Safari 13.1, Safari on iOS 13.4. The alternative changes Chrome 85 → 34, Firefox 77 → 31, Safari 13.1 → 10, Safari on iOS 13.4 → 10.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-trim-and-pad",
+      "contentHash": "a413bfbedee73efd68adc5922d1f4bbc105e1ec61b863513c186b8bdd9b075b7",
+      "inputHash": "0593d563f3311be1dfc1f2cfd5e978a0e147ba248b9d86bbeb09224b3f89345c",
+      "method": "independent-calculation.v3",
+      "answer": "Trim end whitespace according to the import rule and pad the result for a fixed-width display. The BCD floors are Chrome 66, Firefox 61, Safari 12, Safari on iOS 12. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-optional-properties",
+      "contentHash": "b76326454632f0ce1bfcb0e4072c7ab920fd5dfbdd599540a67ee655d65b5f60",
+      "inputHash": "e93603e4792631ba6fde6444fa7fa056f02ec2952eab581fbcef5638d258dab3",
+      "method": "independent-calculation.v3",
+      "answer": "Use optional chaining for absent fields, then apply a default only for null or undefined. The BCD floors are Chrome 93, Firefox 92, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-bigint-total",
+      "contentHash": "beff27b73e670f29d5afc71a4e564342c8b0263fe2a26603e2b2c0b0744dbb38",
+      "inputHash": "239438db70dd05a75d05a33088707275dfb98218740864d95a28e01e70871d22",
+      "method": "independent-calculation.v3",
+      "answer": "Use BigInt to add counts too large for ordinary safe integer arithmetic. Convert to display text for a summary. The BCD floors are Chrome 67, Firefox 68, Safari 14, Safari on iOS 14. The alternative leaves the four version floors unchanged.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-microtask-finally",
+      "contentHash": "ad5cb5bea2d4d601dcbcba0bd3b3976f2f2199853de25c0abdf0197cd61a0565",
+      "inputHash": "ae7bfac8917a171c6a43c202d02426b394d4d2eaff1e306b14112e566077c316",
+      "method": "independent-calculation.v3",
+      "answer": "Handle a rejected promise and run the same cleanup after either outcome. The BCD floors are Chrome 63, Firefox 58, Safari 11.1, Safari on iOS 11.3. The alternative changes Chrome 63 → 32, Firefox 58 → 29, Safari 11.1 → 8, Safari on iOS 11.3 → 8.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-typed-binary-reads",
+      "contentHash": "90b0a4888eaff8601d4b214e3ca367cc129f41c8fbdfd85f553d35039680ad73",
+      "inputHash": "0b4417672cac1faf8b8d6c00471cdb1fae03577d95565de12b4d3fe3b98471a8",
+      "method": "independent-calculation.v3",
+      "answer": "Read unsigned fields through a DataView and keep a copied byte range for subsequent comparison. The BCD floors are Chrome 45, Firefox 38, Safari 10, Safari on iOS 10. The alternative changes Chrome 45 → 9, Firefox 38 → 15, Safari 10 → 5.1, Safari on iOS 10 → 5.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-json-source-context",
+      "contentHash": "3bb156efde2703faf8a41a0e733ad7a3d2258465b1fc542d318cc6933830a65a",
+      "inputHash": "be0e9d92c976952fc680419a318ce2da423e776ed31a243b625699c89356f84a",
+      "method": "independent-calculation.v3",
+      "answer": "Parse a JSON document and distinguish the original spelling of a numeric value from its converted number. The BCD floors are Chrome 114, Firefox 135, Safari 18.4, Safari on iOS 18.4. The alternative changes Chrome 114 → 3, Firefox 135 → 3.5, Safari 18.4 → 4, Safari on iOS 18.4 → 4.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-a-array-sort-groups",
+      "contentHash": "7ebcab0f18b1087aa1ffdddcf68f55dfe769e3266d9f0e2050933c476e8d08bc",
+      "inputHash": "00bf90c098652e65ee3f7cba8f2c18041599d9d49d3230290827ad6325a0dbbf",
+      "method": "independent-calculation.v3",
+      "answer": "Store groups in a Map, read a named group and produce a sorted copy. The BCD floors are Chrome 110, Firefox 115, Safari 16, Safari on iOS 16. The alternative changes Chrome 110 → 38, Firefox 115 → 13, Safari 16 → 8, Safari on iOS 16 → 8.",
+      "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support."
+    },
+    {
+      "id": "site-b-transcript-appendix",
+      "contentHash": "74bc05b9d506c16848eb1ed11de747156c6ff4b9742adcce2c66ea77bd3e2dbc",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 118500 input tokens, 70000 output tokens fit on Sonnet 4.6. Under the changed reservation, 48000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-incident-timeline",
+      "contentHash": "34d7b3de9028add7b9e8a2676e33caa77cddb4b4f644f6c70d02141ce8749899",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 191800 input tokens, 14000 output tokens fit on Sonnet 4.6. Under the changed reservation, 7000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-legal-clauses",
+      "contentHash": "4580dd538e33f7d5bba3cb5cb331061a04035b4e79f40fd8258d71ece6f67f76",
+      "inputHash": "b92054bf883ef98882f6e03a3d922899d8c3e1fdf42dc169974bb415ef7b193d",
+      "method": "independent-calculation.v3",
+      "answer": "With 222200 input tokens, 16000 output tokens fit on Sonnet 5.5. Under the changed reservation, 13000 output tokens fit on Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-style-glossary",
+      "contentHash": "1452c5de7fbe0401fa506b6eab54e2a0c339749704ddb2df6d3a1b2a7b5d319a",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 150500 input tokens, 43000 output tokens fit on Haiku 4.5 and Sonnet 4.6. Under the changed reservation, 53000 output tokens fit on Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-migration-diffs",
+      "contentHash": "6557d6db687ce8094cea2dbc67383d4caabd8bb7a215b809eff5ab143d691540",
+      "inputHash": "bd6b62807c48f2d62a8fceb8a27812acac861c9765e2476c69fce8f8fdc08870",
+      "method": "independent-calculation.v3",
+      "answer": "With 47000 input tokens, 65500 output tokens fit on Opus 4.8. Under the changed reservation, 42000 output tokens fit on Haiku 4.5 and Opus 4.8.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-contract-retrieval",
+      "contentHash": "3b5feaf6e200a861aa913fce78986bdfff75cd918729fcf7f317967267f9b040",
+      "inputHash": "b92054bf883ef98882f6e03a3d922899d8c3e1fdf42dc169974bb415ef7b193d",
+      "method": "independent-calculation.v3",
+      "answer": "With 190500 input tokens, 12500 output tokens fit on Sonnet 5.5. Under the changed reservation, 8500 output tokens fit on Haiku 4.5 and Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-field-manual",
+      "contentHash": "17ac2cf7afea3c99b47e8753d6a72e27ec55d22a719743873394cefd29cb00fe",
+      "inputHash": "bd6b62807c48f2d62a8fceb8a27812acac861c9765e2476c69fce8f8fdc08870",
+      "method": "independent-calculation.v3",
+      "answer": "With 200800 input tokens, 1000 output tokens fit on Opus 4.8. Under the changed reservation, 500 output tokens fit on Opus 4.8.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-ontology",
+      "contentHash": "f10d7e95da0676fd14ecafa97b05313ce0778b003de34a14d14c00c93f4177f2",
+      "inputHash": "001a781371e6cedad7289a339895c35cc91bba82cf90a82d3c1975209298ef43",
+      "method": "independent-calculation.v3",
+      "answer": "With 904000 input tokens, 105000 output tokens exceed a limit on both models. Under the changed reservation, 90000 output tokens fit on Sonnet 4.6 and Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-ticket-history",
+      "contentHash": "cdca59a5c9b51382100a5259d3bab7586e7efd34f85ef667456a1c66bdd608f3",
+      "inputHash": "b92054bf883ef98882f6e03a3d922899d8c3e1fdf42dc169974bb415ef7b193d",
+      "method": "independent-calculation.v3",
+      "answer": "With 198200 input tokens, 1600 output tokens fit on Haiku 4.5 and Sonnet 5.5. Under the changed reservation, 2100 output tokens fit on Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-reviewer-annotations",
+      "contentHash": "0a92490c5674236db5ae99d59ce7245e895046fdc30a0a55f488d32e3cdb2043",
+      "inputHash": "bd6b62807c48f2d62a8fceb8a27812acac861c9765e2476c69fce8f8fdc08870",
+      "method": "independent-calculation.v3",
+      "answer": "With 73000 input tokens, 129000 output tokens exceed a limit on both models. Under the changed reservation, 126000 output tokens fit on Opus 4.8.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-labeled-examples",
+      "contentHash": "70ef71129db94c556e15a1adb82a2f6ad4fb79333813fd2eb73739a369f67f48",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 198000 input tokens, 4000 output tokens fit on Sonnet 4.6. Under the changed reservation, 2000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-catalog-reconciliation",
+      "contentHash": "5e5017318bdb47789b6ec61d2fff8d5093ffba7ce141417291e1753d5c61d786",
+      "inputHash": "b92054bf883ef98882f6e03a3d922899d8c3e1fdf42dc169974bb415ef7b193d",
+      "method": "independent-calculation.v3",
+      "answer": "With 260000 input tokens, 63000 output tokens fit on Sonnet 5.5. Under the changed reservation, 71000 output tokens fit on Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-long-form-storyboard",
+      "contentHash": "bfeb04a7ff8a5f18ee42dc3252a24c4f9eb46c22f2c6bf7677a8f2e98dec6566",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 23000 input tokens, 100000 output tokens fit on Sonnet 4.6. Under the changed reservation, 64000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-parallel-briefs",
+      "contentHash": "9c47f204a46b6d47c2c62181c05bd1c3425e40b73d7672483478a83b913da996",
+      "inputHash": "8de57301258dc8d50e5a250c531df646c2db8303a2182d06f1175a37ef9ec76c",
+      "method": "independent-calculation.v3",
+      "answer": "With 969000 input tokens, 30000 output tokens fit on Sonnet 4.6 and Opus 4.8. Under the changed reservation, 35000 output tokens exceed a limit on both models.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-release-diagnostics",
+      "contentHash": "3c98a591dde9e71ab013175632635d893a5f0420b8518611cbdc7ac93c54a770",
+      "inputHash": "b92054bf883ef98882f6e03a3d922899d8c3e1fdf42dc169974bb415ef7b193d",
+      "method": "independent-calculation.v3",
+      "answer": "With 954000 input tokens, 64000 output tokens exceed a limit on both models. Under the changed reservation, 45000 output tokens fit on Sonnet 5.5.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-chapter-index",
+      "contentHash": "fce380db91fd96b4bc19232015c00db074f114d405be5245a291b92b0154a24b",
+      "inputHash": "bd6b62807c48f2d62a8fceb8a27812acac861c9765e2476c69fce8f8fdc08870",
+      "method": "independent-calculation.v3",
+      "answer": "With 136000 input tokens, 64000 output tokens fit on Haiku 4.5 and Opus 4.8. Under the changed reservation, 64001 output tokens fit on Opus 4.8.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-validation-notes",
+      "contentHash": "fa4892aee7943a93080f94bde9bc0dc1ff051f1e6d7d3e8c45bb083899231e50",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+      "method": "independent-calculation.v3",
+      "answer": "With 88700 input tokens, 59000 output tokens fit on Haiku 4.5 and Sonnet 4.6. Under the changed reservation, 73500 output tokens fit on Sonnet 4.6.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-archive-provenance",
+      "contentHash": "7a2826bce68613ded806334bf510d69f48358aeea56fd43aa4b6767fb69f4f12",
+      "inputHash": "001a781371e6cedad7289a339895c35cc91bba82cf90a82d3c1975209298ef43",
+      "method": "independent-calculation.v3",
+      "answer": "With 877500 input tokens, 120000 output tokens fit on Sonnet 4.6 and Sonnet 5.5. Under the changed reservation, 125000 output tokens exceed a limit on both models.",
+      "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit."
+    },
+    {
+      "id": "site-b-ticket-tags",
+      "contentHash": "a235dd693e42ab9986ac9ed4957ad6f32fb805bfad0e852efaaf393f2ea904d8",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-summaries",
+      "contentHash": "08ca2e268ab96ca136552c106368e5700017437727fd8aa1b2cc402bdc434a39",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $45.32; Sonnet 4.6 costs $135.96. Workload B — Haiku 4.5 costs $66.00; Sonnet 4.6 costs $198.00.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-contract-cards",
+      "contentHash": "47073f88f63c91a511b9341058d3ba7d236c5f1417aa43bbb93741d3793ee1e9",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $49.17; Sonnet 5.5 costs $98.33. Workload B — Haiku 4.5 exceeds a token limit; Sonnet 5.5 costs $392.04.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-caption-redrafts",
+      "contentHash": "3ad2191dfc9d017cda67d8dae77a2e0c5346c07420e26ced3613fe52376d5900",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $47.50; Sonnet 5.5 costs $95.00. Workload B — Haiku 4.5 costs $230.00; Sonnet 5.5 costs $460.00.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-data-dictionary",
+      "contentHash": "e830ca7e8f97acd8268975f443be1230fad5fb0d0634e245c932c77606908eb9",
+      "inputHash": "bcf61b002b4e37a2bf08926c25d19f0d0c979a05a61856cc651195291166ad27",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Sonnet 4.6 costs $45.84; Opus 4.8 costs $76.40. Workload B — Sonnet 4.6 costs $15.00; Opus 4.8 costs $25.00.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-policy-extract",
+      "contentHash": "4eff4e340466d58588d7055f3a58b0de2592bb412c0a7a3013e91e122ac5c720",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $44.78; Sonnet 5.5 costs $89.55. Workload B — Haiku 4.5 exceeds a token limit; Sonnet 5.5 costs $671.40.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-image-alt-budget",
+      "contentHash": "a98095006bc6eebded566fa4226bc0647eb2b4867d62effdfe62bdb0ff88eae8",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $101.66; Sonnet 4.6 costs $304.98. Workload B — Haiku 4.5 costs $115.70; Sonnet 4.6 costs $347.10.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-localized-ui",
+      "contentHash": "4b2d4a3e7e586e60d72e7fb84aa83cbf71f44dc34a6d66f75c2a81615959edfe",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $0.84; Sonnet 5.5 costs $1.67. Workload B — Haiku 4.5 costs $5.85; Sonnet 5.5 costs $11.69.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-grants",
+      "contentHash": "1fc1187e5674377e5361cf3bc39b506b44fdb405112b0add959caf5ff7318171",
+      "inputHash": "065f9906054800305ca744e57290b886f56bdaa8a7eaf4e23cc3417fed9a2253",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Sonnet 5.5 costs $115.08; Opus 4.8 costs $287.70. Workload B — Sonnet 5.5 costs $418.32; Opus 4.8 costs $1045.80.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-transcript-index",
+      "contentHash": "2ad5051d70893716311a22c346b5251d486c85dbbeadd4f028c73ab537f51353",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $12.18; Sonnet 5.5 costs $24.36. Workload B — Haiku 4.5 exceeds a token limit; Sonnet 5.5 costs $48.51.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-cli-examples",
+      "contentHash": "08837fb615507f380a8a4d983bbf4b4a9e5569b28a6dac44caef291516f0321e",
+      "inputHash": "bcf61b002b4e37a2bf08926c25d19f0d0c979a05a61856cc651195291166ad27",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Sonnet 4.6 costs $6.05; Opus 4.8 costs $10.08. Workload B — Sonnet 4.6 costs $24.11; Opus 4.8 costs $40.18.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-metadata-reruns",
+      "contentHash": "1725d6a81388761dc55c968e212174dd6bd83deb25935ad7a11141370fb566d0",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $3.95; Sonnet 4.6 costs $11.85. Workload B — Haiku 4.5 costs $67.15; Sonnet 4.6 costs $201.45.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-record-linkage",
+      "contentHash": "526352daa81cd1342be05f8d84190bf9fda9e6dd2cef2c2b2ed641b4a33e0652",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $342.40; Sonnet 5.5 costs $684.80. Workload B — Haiku 4.5 costs $38.61; Sonnet 5.5 costs $77.22.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-doc-tables",
+      "contentHash": "a3b5d5c5faca660004642f9afd7d9f52fc8c382881746a7051e313b595c4e2b2",
+      "inputHash": "e8a02ee7a8dcc808e9b8d2066857b74d59371f00c69038a8799345f3b4acbe6f",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $7.75; Opus 4.8 costs $38.76. Workload B — Haiku 4.5 exceeds a token limit; Opus 4.8 costs $923.10.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-meeting-followup",
+      "contentHash": "e2a7c7c2d57fe7c88644c5e0762690a29abd73d5c50351d07a21d68598c77e1f",
+      "inputHash": "796d65ee78c05f154c72ad24327d956c5e89739fa9c62c3b34ee066403c5023e",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $43.24; Sonnet 5.5 costs $86.48. Workload B — Haiku 4.5 costs $27.90; Sonnet 5.5 costs $55.80.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-incident-reports",
+      "contentHash": "b28e47c55f037d79e257fe77b9e1d23c46e70ccdc961258a07d184a75e3bad32",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $110.40; Sonnet 4.6 costs $331.20. Workload B — Haiku 4.5 exceeds a token limit; Sonnet 4.6 costs $9.63.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-glossary-refresh",
+      "contentHash": "737d7da534b5a4f8a9661d5756051292813619c12b898390bc6b15629868ae1b",
+      "inputHash": "065f9906054800305ca744e57290b886f56bdaa8a7eaf4e23cc3417fed9a2253",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Sonnet 5.5 costs $14.17; Opus 4.8 costs $35.43. Workload B — Sonnet 5.5 costs $13.91; Opus 4.8 costs $34.76.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-catalog-qa",
+      "contentHash": "22af80c2b34df1af2ac429edc7631a3cb0f976e5cc7eb0a5977cfbf9f952f5be",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+      "method": "independent-calculation.v3",
+      "answer": "Workload A — Haiku 4.5 costs $152.35; Sonnet 4.6 costs $457.05. Workload B — Haiku 4.5 costs $849.20; Sonnet 4.6 costs $2547.60.",
+      "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates."
+    },
+    {
+      "id": "site-b-strict-inventory",
+      "contentHash": "963c8ec525faf71f1898e0b4934fabb8bcf773a65a165ca5582ab8830ab16b8a",
+      "inputHash": "cbbf53ef71fde21164c85489b193d6aca191295a445101fb447da93f236fd419",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-cited-evidence",
+      "contentHash": "835aa306e04f8b90df62b6e3f0fec0d82dd0ca0bf380a3cc6493906b0637bbab",
+      "inputHash": "1cd05dc6259779b3a0ad2d9c80d76de245f6f148bf48f4fbafd44e098ef8421a",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Citations on): Neither model supports this configuration. Changed condition (Citations off): Haiku 4.5 and Sonnet 5.5 support this configuration. Native citation blocks conflict with the JSON response constraint.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-prefix-rewrite",
+      "contentHash": "d6c63c24db7e3bbcddbd34ddce5e67c18b1d4e3c121c6e0564881bc53a2ab71e",
+      "inputHash": "ff6b8c17d4624f47da100f683f3f5622d33055546fd997bf6fae3ee3cc38211f",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Prefill on): Neither model supports this configuration. Changed condition (Prefill off): Sonnet 4.6 and Opus 4.8 support this configuration. The JSON output mode does not accept an assistant prefill.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-manual-appendix",
+      "contentHash": "3a3b6bfa149ca72a3d809be64476db940be029e26e3d7fad6069a5b521808a7a",
+      "inputHash": "130c526cfb8c5a8956946d2055bdc33c92a2dbc8956e931f33f2ce24f17800b4",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (146 PDF pages): Sonnet 4.6 supports this configuration. Changed condition (85 PDF pages): Haiku 4.5 and Sonnet 4.6 support this configuration. The page limit depends on the model’s context class.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-board-packet",
+      "contentHash": "a1bee5f23eb04bb58ad05786eac58ffa652a27b96d4923a287ab29243d301302",
+      "inputHash": "9510ed677d1be5b8d5ba758677ca9a3520ba96aa6b6cde9680557719522f85aa",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (580 PDF pages): Sonnet 5.5 supports this configuration. Changed condition (644 PDF pages): Neither model supports this configuration. The page limit depends on the model’s context class.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-drawings-request",
+      "contentHash": "dc58ed1a5b3c8a4b4e026d161a3f1afd0a2296ec29f0cd16c32301f582dca7e4",
+      "inputHash": "d2a11d0bc7048426878db505ce364e5e1b4b45f2d92d1b7554bc581280a4a3f2",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (135 MB): Neither model supports this configuration. Changed condition (110 MB): Haiku 4.5 and Opus 4.8 support this configuration. The first-party ceiling applies to the complete request.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-nested-client-lookup",
+      "contentHash": "e9e4f8dd2eb246c4137d817beb28513dc884d5c216fd5c98f1882b60b72e3577",
+      "inputHash": "1d048f4075fdc1b868f6bac73054a09fb87fc3ecb69a23609b40475842b9a041",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Programmatic calls): Sonnet 4.6 supports this configuration. Changed condition (Ordinary client dispatch): Haiku 4.5 and Sonnet 4.6 support this configuration. The ordinary mode dispatches in the client application. Calling a client tool from inside a program requires model support and code_execution_20260120 or a later tool version.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-regional-audit",
+      "contentHash": "60388a3431b3ef034eb24f6aba9b80801e911987b7608f4ebe2f8ff207d49689",
+      "inputHash": "0002f7cd0be7a36f5e2309eca32b317e59124f7d31f2d78daabc20eeffccc208",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Programmatic calls): Opus 4.8 supports this configuration. Changed condition (Ordinary client dispatch): Haiku 4.5 and Opus 4.8 support this configuration. The ordinary mode dispatches in the client application. Calling a client tool from inside a program requires model support and code_execution_20260120 or a later tool version.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-daily-structured-stream",
+      "contentHash": "866695e8621af3e5740ce7aa82f397dbd3b897051614ad68d5504de45aee23e2",
+      "inputHash": "1cd05dc6259779b3a0ad2d9c80d76de245f6f148bf48f4fbafd44e098ef8421a",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Synchronous with streaming): Haiku 4.5 and Sonnet 5.5 support this configuration. Changed condition (Synchronous without streaming): Haiku 4.5 and Sonnet 5.5 support this configuration. Synchronous streaming can deliver partial data. With streaming disabled, the caller receives the completed response and no partial chunks.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-overnight-format",
+      "contentHash": "0f8a8d8d9c09531f2d9031ccbc1f2dd809b73741f4c33d06d8573e6090022d67",
+      "inputHash": "1dd17416ba9bd9fa253057a2771b29cccb14cfe67801fa20ced84586ab25457f",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Message Batch): Sonnet 4.6 and Sonnet 5.5 support this configuration. Changed condition (Synchronous request): Sonnet 4.6 and Sonnet 5.5 support this configuration. A structured response schema is compatible with Message Batches. A synchronous fallback returns directly and bypasses the asynchronous batch job.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-schema-unions",
+      "contentHash": "a2ae7d51bc85283ccff01a056d687d883ebd02ac0d627fd51a064f6d51405a9b",
+      "inputHash": "63a474ad846e6d8783ba744ab7e68adf317f4cd479feb0d69624034b88d07aaf",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (19 union-type parameters): Neither model supports this configuration. Changed condition (12 union-type parameters): Haiku 4.5 and Sonnet 4.6 support this configuration. The ceiling applies across strict schemas in the same request.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-strict-tool-payload",
+      "contentHash": "473045fdd362dfcc94ec2c3202c520926fa3d0a087f935495887bf17f654abe8",
+      "inputHash": "9be26066418d1f7f79c47a01cecc5fb77168d63db4399b46bbbbbf80373f4604",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (21 strict tools): Neither model supports this configuration. Changed condition (16 strict tools): Haiku 4.5 and Sonnet 5.5 support this configuration. The cap applies to strict tools in one request. Grammar complexity may impose additional limits.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-asset-citations",
+      "contentHash": "cdcf8bb7fefe9aa4f041927d591a61ff56b69d93ce10b66219a363e3dbe7e770",
+      "inputHash": "c2f4dba7933777588e7e46f2e3cdf00321c9902909c88ebe959605162b343484",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Citations on): Neither model supports this configuration. Changed condition (Citations off): Haiku 4.5 and Opus 4.8 support this configuration. Native citation blocks conflict with the JSON response constraint.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-oversize-legal-pdf",
+      "contentHash": "190a4181b9b6fbc09acbf47cba61d2a402f6f850d2301d4af5c83402067b9214",
+      "inputHash": "130c526cfb8c5a8956946d2055bdc33c92a2dbc8956e931f33f2ce24f17800b4",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (603 PDF pages): Neither model supports this configuration. Changed condition (599 PDF pages): Sonnet 4.6 supports this configuration. The page limit depends on the model’s context class.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-transcript-schema-prefix",
+      "contentHash": "00e79f50dc76e2e1d9aa45731d8224732948ff639258f743b6873989e08bb535",
+      "inputHash": "1cd05dc6259779b3a0ad2d9c80d76de245f6f148bf48f4fbafd44e098ef8421a",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Prefill on): Neither model supports this configuration. Changed condition (Prefill off): Haiku 4.5 and Sonnet 5.5 support this configuration. The JSON output mode does not accept an assistant prefill.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-museum-scan-size",
+      "contentHash": "28865b6ea8345fb44c6e20b94fd2cae6381ed8a3f69fb215aea93150d77bc7ae",
+      "inputHash": "d42eecfce835fcbaee034fba2da099ef8f8c7e40b5b874e04ac3dafd82af6fc9",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (124 MB): Sonnet 4.6 and Sonnet 5.5 support this configuration. Changed condition (132 MB): Neither model supports this configuration. The first-party ceiling applies to the complete request.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-vendor-schema",
+      "contentHash": "3be096382c575b8fddf63309a3eb398ec2df6d339ca6db110d41e0d8f9ca12bc",
+      "inputHash": "336185f487323d42015dbe6afe98ad6f0213c2425cca67257dab0ccb8921a98f",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (16 union-type parameters): Sonnet 4.6 and Opus 4.8 support this configuration. Changed condition (17 union-type parameters): Neither model supports this configuration. The ceiling applies across strict schemas in the same request.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-queued-stream",
+      "contentHash": "5e32edc6fbc3b10d528f79fb1216fc5764bc189b299a46c36b4c19c0ec4160f9",
+      "inputHash": "fd03591923e2bdc41b054ffe631012e744d27e9f95bee3c5c761fe3015deedbc",
+      "method": "independent-calculation.v3",
+      "answer": "Message Batches cannot stream partial output on either Haiku 4.5 or Sonnet 5.5. Turning streaming off permits file delivery after batch processing. It never provides partial output as the request runs.",
+      "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks."
+    },
+    {
+      "id": "site-b-review-deadline",
+      "contentHash": "e68e0e4c2840e00e40f19c697906462033bdf65c3f6ea2b0a2a01102b4552c64",
+      "inputHash": "55dc40010d1ac2072a5c051d517b801fa26f2c0ee840667fe66069da0e98de2e",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (3 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 4.6 — Shorter than the 24-hour expiry window. Changed condition (30 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 4.6 — Covers the 24-hour expiry window.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-reused-glossary",
+      "contentHash": "0b27b2b88b0d58afd5da3686328cd9dddf10719f5f0ee3a42aebbb90d48dbe63",
+      "inputHash": "cfb60fa7f22d5c72fe942bed0f4ecf6fd8b0b9ba28bd88797dcaaea2b045f848",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (2000 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum. Changed condition (4300 prefix tokens): Haiku 4.5 — Eligible at 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-one-hour-workflow",
+      "contentHash": "a10eb537622189ef3cadf5f9370b667fc86d7ad9d25f69fefa3738a34fb0475f",
+      "inputHash": "ad5b85ff907240f5e0d076885801c3b6bb6cc1b4e1ab394060ad2b1b7c30707a",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (25 minutes since the eligible use): Haiku 4.5 — Only the 60-minute retention window covers this interval; Sonnet 5.5 — Only the 60-minute retention window covers this interval. Changed condition (4 minutes since the eligible use): Haiku 4.5 — Both retention windows cover this interval; Sonnet 5.5 — Both retention windows cover this interval.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-triage-break-even",
+      "contentHash": "82040dafa011447567dcb47876010e5ba87c2bb263952be0dfb8d27cf121c8f8",
+      "inputHash": "9de43a1eb72235a6d0390dcf8db1765782a9e551573befc14a03c542298e817a",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 4.6 — $0.0375 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.0135 cached versus $0.02 regular input; Sonnet 4.6 — $0.0405 cached versus $0.06 regular input.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-large-import-batch",
+      "contentHash": "be43e194c7f252b10cebaf3895bd3c6ad7bc3e2ed4c8553646df2ec2cfd1a571",
+      "inputHash": "d60d7e31d2237a3913790c94a0dec762140f50f4f9e2f4a2893bde79206bf2c5",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (103000 message requests): Sonnet 4.6 — At least 2 files by request count; Sonnet 5.5 — At least 2 files by request count. Changed condition (83000 message requests): Sonnet 4.6 — At least 1 file by request count; Sonnet 5.5 — At least 1 file by request count.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-archive-upload-limit",
+      "contentHash": "d6b60fcf03cfc7f367cb85b8a199d569655fa8149e0d4a235c02aba49bdb22ce",
+      "inputHash": "1adbaea76e02abf82ff3236e84173c361dd4efbb812e9f0c48a5fdc3258d75ec",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (275 MB): Haiku 4.5 — At least 2 files by size; Opus 4.8 — At least 2 files by size. Changed condition (191 MB): Haiku 4.5 — At least 1 file by size; Opus 4.8 — At least 1 file by size.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-shared-policy-cache",
+      "contentHash": "51b7bcf7a340eca0e6e8555785b4b33c67e467c50b629ccb3f377a978a49c794",
+      "inputHash": "821dd22f1db532620f50da4668bde41177c8ffd8b276deebf2d676f0ff839945",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (8000 billed prefix tokens): Haiku 4.5 — $0.008 standard / $0.004 batch / $0.0004 batch cache read if hit; Sonnet 4.6 — $0.024 standard / $0.012 batch / $0.0012 batch cache read if hit. Changed condition (2300 billed prefix tokens): Haiku 4.5 — $0.0023 standard / $0.00115 batch / cache read ineligible; Sonnet 4.6 — $0.0069 standard / $0.00345 batch / $0.000345 batch cache read if hit.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-prewarm-offline",
+      "contentHash": "3ead6e5137f6892c09715009b46ca687fee43f433158515f2a1b4c81f4ead02e",
+      "inputHash": "d60d7e31d2237a3913790c94a0dec762140f50f4f9e2f4a2893bde79206bf2c5",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (0 output tokens): Sonnet 4.6 — Rejected in batch; Sonnet 5.5 — Rejected in batch. Changed condition (1 output token): Sonnet 4.6 — Meets batch output minimum; Sonnet 5.5 — Meets batch output minimum.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-catalog-first-hit",
+      "contentHash": "f8d8df2ef424a4271c3e81ade5f971be86f80d2855a3ab90eed31b94b956986b",
+      "inputHash": "712aed63f1f8eb7daa04c2009089b61634858292d8ff5a27b4b47f6fb9521704",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (Before the first response starts): Haiku 4.5 — Cache availability not established; Opus 4.8 — Cache availability not established. Changed condition (After the first response starts): Haiku 4.5 — Cache entry may be read; Opus 4.8 — Cache entry may be read.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-short-static-instructions",
+      "contentHash": "e08fc0a7211b5fb0f478fb41d9001e9c3fdde7cf0d244a191536a3e0d3d2839d",
+      "inputHash": "52e43ef72dae566b3f9349b4a91876adb8d351cacd4b316d16ae73127e625f7e",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (650 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 5.5 — Eligible at 512-token minimum. Changed condition (510 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 5.5 — Below the 512-token minimum.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-recheck-spacing",
+      "contentHash": "07de0f5aab6c1d92defd744bcc68666a0b87510085b498a92396026a80d05e6c",
+      "inputHash": "2783e20b8a26770663972d13ecd6830065ae929d4105976cd26b4ea0dfa277cc",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (61 minutes since the eligible use): Sonnet 4.6 — Both retention windows expire; Opus 4.8 — Both retention windows expire. Changed condition (15 minutes since the eligible use): Sonnet 4.6 — Only the 60-minute retention window covers this interval; Opus 4.8 — Only the 60-minute retention window covers this interval.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-during-shift",
+      "contentHash": "f93274b0a017e1ea1a9c38e8cb702a601011caa7ac76ac0ac1dd64f3896753d7",
+      "inputHash": "408169e87923ea731802e470e27d511e1e624a74b3dbc8853fdce7cc5cc29e64",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (2 requests): Haiku 4.5 — $0.021 cached versus $0.02 regular input; Opus 4.8 — $0.105 cached versus $0.10 regular input. Changed condition (4 requests): Haiku 4.5 — $0.023 cached versus $0.04 regular input; Opus 4.8 — $0.115 cached versus $0.20 regular input.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-completed-file",
+      "contentHash": "433aaa2c4343a4201481250c94e2ca6d7e8583c2e60d137370d3c2f40ec3948f",
+      "inputHash": "fd03591923e2bdc41b054ffe631012e744d27e9f95bee3c5c761fe3015deedbc",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (24 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 5.5 — Covers the 24-hour expiry window. Changed condition (23 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 5.5 — Shorter than the 24-hour expiry window.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-cache-price-controls",
+      "contentHash": "2ee0efdc9d4b1b67ce852fa841de617af3452fefbad4826422d6206b0ee5be05",
+      "inputHash": "6f0fa3f29640c311776db5d477d57998521b530f768c93a3d6454b035ed885e1",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (4300 billed prefix tokens): Sonnet 4.6 — $0.0129 standard / $0.00645 batch / $0.000645 batch cache read if hit; Sonnet 5.5 — $0.0086 standard / $0.0043 batch / $0.000215 batch cache read if hit. Changed condition (7000 billed prefix tokens): Sonnet 4.6 — $0.021 standard / $0.0105 batch / $0.00105 batch cache read if hit; Sonnet 5.5 — $0.014 standard / $0.007 batch / $0.00035 batch cache read if hit.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-minimum-exact-edge",
+      "contentHash": "8eb51a3508d36a7725f3d1a3ec21edcb802ff05a6e6a4e06e4d9e6a172129c4d",
+      "inputHash": "cfb60fa7f22d5c72fe942bed0f4ecf6fd8b0b9ba28bd88797dcaaea2b045f848",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (1023 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 4.6 — Below the 1024-token minimum. Changed condition (1024 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-two-day-backfill",
+      "contentHash": "07fe94d37dc0822d062a7f6957c98babd3c0cd91771b160a7001ab03285057fa",
+      "inputHash": "1adbaea76e02abf82ff3236e84173c361dd4efbb812e9f0c48a5fdc3258d75ec",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (245000 message requests): Haiku 4.5 — At least 3 files by request count; Opus 4.8 — At least 3 files by request count. Changed condition (101000 message requests): Haiku 4.5 — At least 2 files by request count; Opus 4.8 — At least 2 files by request count.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-daily-schema-batch",
+      "contentHash": "f2d3037eca00d27f4631c76bb15fff985cf80e9bb2251b19f799c9e8a0926e4e",
+      "inputHash": "55dc40010d1ac2072a5c051d517b801fa26f2c0ee840667fe66069da0e98de2e",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (251 MB): Haiku 4.5 — At least 1 file by size; Sonnet 4.6 — At least 1 file by size. Changed condition (300 MB): Haiku 4.5 — At least 2 files by size; Sonnet 4.6 — At least 2 files by size.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-b-reuse-window-lost",
+      "contentHash": "c1e00a0d057036395efbe607b999159bf0c490ab5c18e0aeda333a3edbeeced0",
+      "inputHash": "c81a3f2ea99adcca188c8aaec9fe7dfc676dab183a25ca34eaedb66110e472bb",
+      "method": "independent-calculation.v3",
+      "answer": "Original condition (5 requests): Haiku 4.5 — $0.0165 cached versus $0.05 regular input; Sonnet 5.5 — $0.029 cached versus $0.10 regular input. Changed condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 5.5 — $0.025 cached versus $0.02 regular input.",
+      "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service."
+    },
+    {
+      "id": "site-c-anchorage-04-temperature",
+      "contentHash": "35a3bb6f09c48685d07d593bab4d7cfc65cf85c23d04bf2576c0c7204f177a90",
+      "inputHash": "3a8c2ef41244ea4601b22d3d63e7336471dbeaf7a036980867ce86aa6314e126",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00026451, the mean is 37.5 °F (3.1 °C). The difference from April to May is 10.6 °F (5.9 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-minneapolis-10-temperature",
+      "contentHash": "a6237c38b0adc41abe22c776cbd686d2ead514b3473addd3684f7e0ca408ee40",
+      "inputHash": "5262c9f7957da961c1351158bee7aae368fae63fc8d9bbf46c2f58013e6de293",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014922, the mean is 49.5 °F (9.7 °C). The difference from October to November is -14.7 °F (-8.2 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-honolulu-01-temperature",
+      "contentHash": "ce434819bba4b806011e4ff529bb0ca41647220ccfb2c7705ea56a5d63e3b664",
+      "inputHash": "b055f1eb8180841bf2c1e467baabf9e2cf00eebb62b0c555571fd7e2c24b6cac",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00022521, the mean is 73.6 °F (23.1 °C). The annual mean-temperature span is 8.6 °F between January and August.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-fairbanks-09-temperature",
+      "contentHash": "bb168da2eedfae58038c5beb87059afe5c99eb88695ed6f814be4a77034dac74",
+      "inputHash": "e3f54f16813602ed5c2be4ee6d4d49a0455281b4b3805dbfa0722733884eae78",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00026411, the mean is 45.8 °F (7.7 °C). The difference from September to August is 11.2 °F (6.2 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-phoenix-07-temperature",
+      "contentHash": "6529e6355b21d9b1c29edf3e95b7c44fd4c78a224cfe4d7c00a04fcd7f9be27f",
+      "inputHash": "8f4cee8e10e0195c703d479ed4e88aeb8fecb65279d09c214e00b0cd3c6d99b1",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023183, the mean is 95.5 °F (35.3 °C). The station peak is 95.5 °F in July; this month is 0.0 °F below that peak.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-seattle-05-temperature",
+      "contentHash": "7cb1e170c3e0005e7365466826141ffb8afe9c820bab1fc5f8aa35a9c08150d1",
+      "inputHash": "eb34fcf516fe993961082b94daf9fc104cabd455c9489a44bb3dbee2bb558e52",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00024233, the mean is 57.5 °F (14.2 °C). That is 3.8 °F relative to the equal-weight mean across the 12 monthly values (53.7 °F).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-boston-03-temperature",
+      "contentHash": "72a23b4c2f8167bd0750910a05813dad3fc9446cd4078c48e7430a04ee21d1b0",
+      "inputHash": "99a911f36d01129183502fac1a7ac20679c2fe9089cd08b087030d43a0adf6d3",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014739, the mean is 38.3 °F (3.5 °C). This ranks 4 of 12 from coolest to warmest, sharing its rank if any month has the same normal.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-dallas-11-temperature",
+      "contentHash": "4f19298b23ccd6219a0a640f578943160d4f7899aaef8160ba9ad6d3cbcac38d",
+      "inputHash": "eee65aff963f26a102fdb5b1cdad54fc6f22ab39503750782e78e4d1ae052b2a",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00003927, the mean is 56.4 °F (13.6 °C). The difference from November to October is 11.3 °F (6.3 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-chicago-02-temperature",
+      "contentHash": "f911085630b5d373e6b67b0d337de4a66873782725d47cee7c3b31e0e6ebe54e",
+      "inputHash": "574338693a9a2972395beb888cb82c3e11af3f5cbe182f45a72ff22eb3fc470b",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00094846, the mean is 28.8 °F (-1.8 °C). The annual mean-temperature span is 50.2 °F between January and July.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-tucson-10-temperature",
+      "contentHash": "a468cd944113a5d1cc3693eb1e91b72b5dc54198ba3d3f3805b10922882cb059",
+      "inputHash": "1f0fbfc0d1a6c37d7146813e53cab0b9895a028764739c92d3ed85c9788e7ae1",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023160, the mean is 72.6 °F (22.6 °C). The difference from October to November is -11.1 °F (-6.2 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-new-york-12-temperature",
+      "contentHash": "14ccbb0ca2f2e0cd35a61d39925952cf6b919175f2a8ed32b52fa734e3a0c51f",
+      "inputHash": "3fa495780bdbaf19f97827a4cd5409abac433eff094b4b66c1c10a5f095d7708",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00094728, the mean is 39.1 °F (3.9 °C). That is -16.7 °F relative to the equal-weight mean across the 12 monthly values (55.8 °F).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-salt-lake-city-06-temperature",
+      "contentHash": "76d750a670af6df9ef16bc6bf7268536486d79d5026532b4d99fb28187c01a37",
+      "inputHash": "f0f70a9054096baade8f788ce6cfba86e02cdab33c7299d968c7f490e7303dab",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00024127, the mean is 71.6 °F (22.0 °C). The station peak is 81.1 °F in July; this month is 9.5 °F below that peak.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-detroit-05-temperature",
+      "contentHash": "f7f3d434938307cef319066174b2c2502f2e48dfcad6d290516ac8c0ae7c46d5",
+      "inputHash": "05293aa58fcff49b7b4dcd8116bf71363569be8d1ff98b669fbf29329c497f55",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00094847, the mean is 60.3 °F (15.7 °C). This ranks 8 of 12 from coolest to warmest, sharing its rank if any month has the same normal.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-reno-09-temperature",
+      "contentHash": "51b077fa464f2418a97a7aa4606cab3ce40519b0ab83cefca6f154236ecdc108",
+      "inputHash": "80d157a03ce443187ddbae4d2903f5295df3e17cd2b4389ec4d1e2083866130e",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023185, the mean is 67.0 °F (19.4 °C). The difference from September to October is -11.9 °F (-6.6 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-buffalo-01-temperature",
+      "contentHash": "05abaee192e783f869d8c2e5ef18e97f41eb88eb6b302cabab0f6ac6d831a4e3",
+      "inputHash": "843e1e5014dcf1416b866f8ea1bc401a9a1e6bdddb1cf50aa710a06303709a7a",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014733, the mean is 25.5 °F (-3.6 °C). The difference from January to December is 5.9 °F (3.3 °C as a difference).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-albuquerque-08-temperature",
+      "contentHash": "5440a72361dd1143d98b3dde8b3791babdffb2b854d3a96f7ac825523704fe51",
+      "inputHash": "ebc6753f4c062cf9b173520ed73eb200300baaab1095b6b9cf36240e392893f3",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023050, the mean is 76.9 °F (24.9 °C). The station peak is 78.9 °F in July; this month is 2.0 °F below that peak.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-orlando-02-temperature",
+      "contentHash": "370c5da4bac6fa06b61e306f207cb2016ea5d734be71d8d84f4255d51bd8435a",
+      "inputHash": "4acdfbc05aef53b760d71bc440730b8bb8095eab32fe023929a27df81337a806",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00012815, the mean is 63.6 °F (17.6 °C). That is -9.4 °F relative to the equal-weight mean across the 12 monthly values (73.0 °F).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-cleveland-08-temperature",
+      "contentHash": "57215fbc1caa110b3e6174220e03e50cbfba3e96574fb7e9ca194b9d2ef85322",
+      "inputHash": "5967e7c42811d0ff8fea7d9d0bf4211efb1ae5f15ac2e873758da20d1fdedca7",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014820, the mean is 73.0 °F (22.8 °C). This ranks 11 of 12 from coolest to warmest, sharing its rank if any month has the same normal.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-seattle-11-rain-days",
+      "contentHash": "2523fcd89a394efbd77839417d0aaeb3adf094af988b4465720c5110fe98d2ca",
+      "inputHash": "eceac53d2156601947f2b1c23cbd2b0dc92f3c47015bf8540c26f3b2ae36446c",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00024233 reports 6.31 inches and 18.4 days with at least 0.01 inches. Relative to a 30-day calendar month this is 61.3% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-tampa-07-rain-days",
+      "contentHash": "ac2ce661898af0cbb88a0f534bd89d1325caf17342c320ac43eb386f43725fa8",
+      "inputHash": "b5ba5d3a1e9bd06630d7bfb9f2ced072225736869e53390b3374cda9345a1204",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00012842 reports 7.75 inches and 16.6 days with at least 0.01 inches. The ratio of the two monthly normals is 0.467 inches per threshold day.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-tucson-07-rain-days",
+      "contentHash": "12e30e511bd965f0698edfbc5465db8b6014671d0580a24a7d4278af209a0503",
+      "inputHash": "06b3496a4dfb93caee9871acfcd849a3504a7a0939c7832d00bd72f7ecfb7cc5",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00023160 reports 2.21 inches and 8.8 days with at least 0.01 inches. From July to August, the normal changes by -0.23 inches and -0.3 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-boston-10-rain-days",
+      "contentHash": "316adc40ec9aa52295a82994951e33e8894e59022b95814e0428ab4ffb62ee72",
+      "inputHash": "99a911f36d01129183502fac1a7ac20679c2fe9089cd08b087030d43a0adf6d3",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00014739 reports 4.03 inches and 10.5 days with at least 0.01 inches. The station ranks 3 by monthly precipitation amount and 8 by wet-day frequency, with rank 1 the highest.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-las-vegas-06-rain-days",
+      "contentHash": "df6705b5f14be8ebf7f40671ce8730a397e257e0416c630aba87dceb0d47c51a",
+      "inputHash": "9dbe2176f54428bb6b2190f7e012b4a55985d305cd946d63eb4e83f16463c1c3",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00023169 reports 0.04 inches and 0.4 days with at least 0.01 inches. The difference between the calendar length and the count reaching the threshold is 29.6 days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-los-angeles-08-rain-days",
+      "contentHash": "4b664a23bea7865ba700f04374f5fb994fb4a9f53259fcc2352486aed039d908",
+      "inputHash": "124ece94258108d86ab193565cb3754ce4d4386f7298adf8a6ef90e489cdf678",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00023174 reports 0.00 inches and 0.1 days with at least 0.01 inches. The difference between the calendar length and the count reaching the threshold is 30.9 days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-orlando-06-rain-days",
+      "contentHash": "d0faad05a53de8ba4ab528c40055a55227a118608660b415f0d442845b37d4f9",
+      "inputHash": "22eb233dc9e36f7b1bcab8b3b96f1158700dfc44966e900e3b4835704ea90730",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00012815 reports 8.05 inches and 16.2 days with at least 0.01 inches. From June to July, the normal changes by -0.59 inches and 0.9 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-dallas-05-rain-days",
+      "contentHash": "e99be108cdc5d956b20e45f407ba0141475403b5d65411aef9e705ae7943ebeb",
+      "inputHash": "d86274fc6d1f934106061667ccaa577e790a50c1faee01834aff564dc5763cb7",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00003927 reports 4.78 inches and 9.1 days with at least 0.01 inches. The ratio of the two monthly normals is 0.525 inches per threshold day.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-houston-09-rain-days",
+      "contentHash": "68c2c10f53ba6a47b9bbff8ae0731faab1bf491b5cf782fc043e3040b3fa4016",
+      "inputHash": "103e1c860aaa989f48f5a2fddeaaf7289450164d5cde282a7a3a04a15fb8c084",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00012960 reports 4.71 inches and 8.4 days with at least 0.01 inches. The station ranks 5 by monthly precipitation amount and 9 by wet-day frequency, with rank 1 the highest.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-portland-12-rain-days",
+      "contentHash": "830c2b0a4227a1852720c28ddc6777be91055502dcbb2260ad0addd00a31209f",
+      "inputHash": "e4535f13e3617d4c8c198658fc541b2d5a5268bddce89e9ab66041b032f1bb15",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00024229 reports 5.77 inches and 19.2 days with at least 0.01 inches. Relative to a 31-day calendar month this is 61.9% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-fairbanks-03-rain-days",
+      "contentHash": "c25140e2daf37cbb0fd6502c8799d6670bd5f4cd14ea91cad9648e2c892775cf",
+      "inputHash": "1839b01425dea0e670bcd612fc7b936dde732a79eb3c876e7a33dcdd3c8fa580",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00026411 reports 0.40 inches and 5.7 days with at least 0.01 inches. Relative to a 31-day calendar month this is 18.4% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-phoenix-08-rain-days",
+      "contentHash": "8c7d792bb8ede88f336726bfad1af1d8109cd4b3d243569b158951144846cdd8",
+      "inputHash": "a97e6d0e59b8ee89a4f5280d5aa427cb362ce4a74e2075ead9b04bec7fe6aa37",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00023183 reports 0.93 inches and 4.6 days with at least 0.01 inches. August accounts for 50.5% of the July–August precipitation total and 54.1% of the two-month qualifying-day count.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-kansas-city-04-rain-days",
+      "contentHash": "62a658fe40af409b70ea59610f08344ca7713336b00ff9231c03059e593dae11",
+      "inputHash": "0665497366e70ba059320f491535f0d8504a5dc87c457edde3f5d7cb13a600ad",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00003947 reports 4.05 inches and 11.3 days with at least 0.01 inches. Relative to a 30-day calendar month this is 37.7% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-honolulu-12-rain-days",
+      "contentHash": "1608609a0a0bebba4ef6bdbdc5adecf39a3717356cd9685189f8be2cbbb8bf47",
+      "inputHash": "b055f1eb8180841bf2c1e467baabf9e2cf00eebb62b0c555571fd7e2c24b6cac",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00022521 reports 2.18 inches and 8.9 days with at least 0.01 inches. The station ranks 3 by monthly precipitation amount and 1 by wet-day frequency, with rank 1 the highest.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-washington-05-rain-days",
+      "contentHash": "8a8f045eefb43118a0bd3004705b2aee12ee237f990447af66d809e9d9060f38",
+      "inputHash": "d5b6700bb767ebd44625f12d3547766e6a9a058f11624fb5dbe4da2e562f9ad4",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00013743 reports 3.94 inches and 11.6 days with at least 0.01 inches. Relative to a 31-day calendar month this is 37.4% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-chicago-01-rain-days",
+      "contentHash": "b118c3a4e2488d3f64f1b66819decd7daa85ba83ecd1a8e3c7e11b48c6ee1111",
+      "inputHash": "8ee942b8a24e6832a9b80ebd711b3ad349398931373fbd352db8e7bf10352cd3",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00094846 reports 1.99 inches and 11.0 days with at least 0.01 inches. Relative to a 31-day calendar month this is 35.5% of days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-atlanta-03-rain-days",
+      "contentHash": "ed080167adb070b1fec453bd134e4d09182e5e124682f056ca0efa7f18b2ba1c",
+      "inputHash": "8e1d6933de49fa19f9761d799cb76c23a919a564b4223b4929b18002950aadc7",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00013874 reports 4.68 inches and 10.5 days with at least 0.01 inches. The ratio of the two monthly normals is 0.446 inches per threshold day.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-nashville-10-rain-days",
+      "contentHash": "62e63513b2af3fc5a9460e21e9218c9fcac7721abf53c43c2ffd542702917603",
+      "inputHash": "202a4c6edff13da31baa3ccf68b7acc789cc9517c03af3f6770b77786bbe33e7",
+      "method": "independent-calculation.v3",
+      "answer": "Station USW00013897 reports 3.36 inches and 8.4 days with at least 0.01 inches. The station ranks 12 by monthly precipitation amount and 11 by wet-day frequency, with rank 1 the highest.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event."
+    },
+    {
+      "id": "site-c-tucson-06-shift",
+      "contentHash": "a8345d687cb0255ed1e3dea370b64a470c6e6282252a400608489a841a6f8833",
+      "inputHash": "c73bb9716ab4fa4b09350b57d2c8abb6b31c73cab233f57a2ee0021a52d90fad",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023160, June has 86.1 °F mean and 0.23 inches. The June–July–August normals sum to 4.42 inches, or 41.7% of the 10.61-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-phoenix-08-shift",
+      "contentHash": "edb1b63c30851023fa51710c3c410a74be7c35e7ffb76f121d4f4c380f55383d",
+      "inputHash": "442af73fb573e0bf313bb1bf121b4180dd1b8c7f12414741d296d75e8a2b1f9b",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023183, August has 94.4 °F mean and 0.93 inches. By September, the normal changes by -0.36 inches and -2.1 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-los-angeles-12-shift",
+      "contentHash": "3027efe582fc570da16e6aafd9c08bcc88eeace752ad9b03502f14b7eac3dc20",
+      "inputHash": "f28fa4a4e96714f512b8bfbb4074f081a2b80aacd35942cd42ff98da2c81e7fc",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023174, December has 57.6 °F mean and 2.23 inches. The December–January–February normals sum to 8.08 inches, or 66.1% of the 12.23-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-fairbanks-07-shift",
+      "contentHash": "6434bb5e049d6d29b53617744a7ccec971e3697891b70262ab2321043623320e",
+      "inputHash": "bb399490b8dd1b309bf944171548809c35a6799fc987f73e5cba8c8cc507de00",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00026411, July has 62.9 °F mean and 2.26 inches. The June–July–August normals sum to 5.84 inches, or 50.0% of the 11.67-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-portland-03-shift",
+      "contentHash": "9785f88fd479d642bf6be8cd135353930e49764430e3fe2a091606b9d384c815",
+      "inputHash": "47f04f3d6ba673ecb021bf0c0cd3fe7cf7f9969fac95f35132b93253193f7f07",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00024229, March has 48.3 °F mean and 3.97 inches. By April, the normal changes by -1.08 inches and -0.4 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-seattle-09-shift",
+      "contentHash": "a326d3a503554dae99bee2bec4824b7e1f4bffa7fe456a7d72308c0b18b1f265",
+      "inputHash": "567e67bdf03d4efe22510c330efa92191f218d847930df5a0aa500583d5ef117",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00024233, September has 62.6 °F mean and 1.61 inches. By October, the normal changes by 2.30 inches and 6.0 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-chicago-11-shift",
+      "contentHash": "6054d9b25a733257566a771bb54e284b9a83942032d07bfd5c163c85b703b19d",
+      "inputHash": "574338693a9a2972395beb888cb82c3e11af3f5cbe182f45a72ff22eb3fc470b",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00094846, November has 41.3 °F mean and 2.42 inches. The normal crosses a 50 °F threshold between April and May and between October and November.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-minneapolis-04-shift",
+      "contentHash": "66f0da3a566e811fc271cd578c80aa729a22e697e1f80b1df7d330032b6970c3",
+      "inputHash": "31090bdb47386fa0f7ab2fbd8278ef74e9c62768ff4791b0697ea1ac52dce7d7",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014922, April has 47.1 °F mean and 2.91 inches. The normal crosses a 50 °F threshold between April and May and between September and October.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-honolulu-08-shift",
+      "contentHash": "ce238680b55885701666e5c13ee6e947a48e0cae9caf152873812da44be8efa6",
+      "inputHash": "3b76c85199ec9125ff5f0630dc8f3486ec3398d89966f6aaf2644c64c77c8144",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00022521, August has 82.2 °F mean and 0.84 inches. Across July–August–September, the station’s means span 0.6 °F.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-boston-02-shift",
+      "contentHash": "9abe8ad30f911342a3af59c2c8993ba1416ccbb836c9865e6674c579cf455315",
+      "inputHash": "c82e556c9535113d667568c45e62e4dbc442c6bae440791fc5d24e4e6a0e67f9",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014739, February has 31.8 °F mean and 3.21 inches. By March, the normal changes by 0.96 inches and 1.0 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-albuquerque-07-shift",
+      "contentHash": "5b27fa6a9e4c124f075a9da5cdc4159e8c8ee737b2a89c6ec520c74262f68b41",
+      "inputHash": "2e4a85a94f3f222990e1e32e9e74e91734320873b70a71a7ea2b940f904a62f2",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023050, July has 78.9 °F mean and 1.64 inches. By August, the normal changes by -0.33 inches and -0.4 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-orlando-09-shift",
+      "contentHash": "9e1c59cb312b8032f1e57ef18ada4c6b9658feb0c0be1c5200117288bd751854",
+      "inputHash": "5eee8abc2b00efda53005c8b47eeeb45042ab64e2ff45ba1ceeaed892470fd6b",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00012815, September has 81.0 °F mean and 6.37 inches. By October, the normal changes by -2.91 inches and -5.8 threshold days.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-detroit-03-shift",
+      "contentHash": "3cd24e57fcd95a6a49caf1ee3499a3affbf88991bda1e48f167582b941fc7438",
+      "inputHash": "05293aa58fcff49b7b4dcd8116bf71363569be8d1ff98b669fbf29329c497f55",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00094847, March has 37.2 °F mean and 2.43 inches. The normal crosses a 50 °F threshold between April and May and between October and November.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-atlanta-05-shift",
+      "contentHash": "240412620cdd7972c23327c86e98552d7976aeed1012d54749d4efe162d086c7",
+      "inputHash": "6e33d9c8e2f48bd69adf439eec494e2103fed6a4f12cc2a9ccdc824a74609af9",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00013874, May has 71.2 °F mean and 3.56 inches. Across April–May–June, the station’s means span 14.7 °F.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-dallas-10-shift",
+      "contentHash": "5ab3908473dff466e3c5b771621b069caf495279c00150b3c0f6ecdffe3a23f1",
+      "inputHash": "d26a72146b9053306fbcb7cbf4f261821539eb22cd924b93549b89a4ac6eaf76",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00003927, October has 67.7 °F mean and 4.37 inches. The December–January–February normals sum to 8.13 inches, or 22.0% of the 37.01-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-reno-01-shift",
+      "contentHash": "4dfc48c3a6d27da0879322f889367ae7c7120406a99be1bd9210951c6002f9a4",
+      "inputHash": "fc6f6984431f8c210997bbb7502299900e38aa523b6a01c0d04d09975646d0ca",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00023185, January has 36.9 °F mean and 1.25 inches. The December–January–February normals sum to 3.38 inches, or 46.0% of the 7.35-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-cleveland-12-shift",
+      "contentHash": "7df1a0210fab48f5cf796036308316512554a580a901ebdd6d0159d698e08e30",
+      "inputHash": "91a91b470c767b924fc351e8656b8ebbc763fa02a499fa4412cdc769ac5aaad6",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00014820, December has 34.3 °F mean and 2.99 inches. Across November–December–January, the station’s means span 14.9 °F.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-tampa-05-shift",
+      "contentHash": "105a25bd9d52ce26d22ce5b8d0d0963a3f60ee521cc79805f3f58d4282538fb5",
+      "inputHash": "7816584db2f0668a260c5947c005ed0a6c67ffe70ab8b99f1682d90bc417e7d6",
+      "method": "independent-calculation.v3",
+      "answer": "At station USW00012842, May has 79.5 °F mean and 2.60 inches. The June–July–August normals sum to 24.15 inches, or 48.8% of the 49.48-inch sum of all monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-seattle-new-york-11",
+      "contentHash": "0c81308903922e3aea4aa0199818a812dd71b0b08e6368fe5fd6a0d3bc5b60f9",
+      "inputHash": "c7064da7d6e8f9bb4d8f08da873791f42071cf26a70d0345b7ba9aa02007f0dd",
+      "method": "independent-calculation.v3",
+      "answer": "For Seattle (USW00024233) and New York (USW00094728), Seattle minus New York is 9.2 wet days and 2.73 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-chicago-dallas-05",
+      "contentHash": "28a8ce3d169f5d988553104ff9654b4ced6733706be286898e18a1ef719696f3",
+      "inputHash": "6ace56993a6f2fdb558992a5ea5d9c7c8454e68801e82f5e7eec8aa3bd02d22f",
+      "method": "independent-calculation.v3",
+      "answer": "For Chicago (USW00094846) and Dallas (USW00003927), Chicago minus Dallas is 3.4 wet days and -0.29 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-seattle-dallas-07",
+      "contentHash": "73bae6b4f2319225579e7248cf37af979580201cbd20b39cac4af0854288fef2",
+      "inputHash": "aac44a81355e162ff538b574956c3f829c39a7e29e2992b1f31c96f7307ed612",
+      "method": "independent-calculation.v3",
+      "answer": "For Seattle (USW00024233) and Dallas (USW00003927), Seattle minus Dallas is -1.48 inches this month and 2.33 inches for the sum of the 12 monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-tucson-phoenix-08",
+      "contentHash": "c2a4e5dd92c0c7dcfa49ee884359350f67d5f74f9f4074afdb83a4f8f6f045a3",
+      "inputHash": "d552c975a171e5f65e669d1b8ab902c096a8f25c712d0e4b07b30417199fd6bb",
+      "method": "independent-calculation.v3",
+      "answer": "For Tucson (USW00023160) and Phoenix (USW00023183), Tucson minus Phoenix is 1.05 inches (26.7 mm).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-boston-washington-03",
+      "contentHash": "86b68690cc1a5bd8f4362bacd39b419669b0a53433c04feaa1f299e87fec5397",
+      "inputHash": "f200ce0b54b46f945bb7c1c6d5643893c5809d54061f8141472ef7f739040d9b",
+      "method": "independent-calculation.v3",
+      "answer": "For Boston (USW00014739) and Washington (USW00013743), Boston minus Washington is -9.3 °F (-5.2 °C).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-orlando-tampa-09",
+      "contentHash": "8471350a4913f272e23d005af7092bd871e80083dcb18ec0dbe920236bd59f95",
+      "inputHash": "3a8204e598e83226806d0f3697781f8d47e0c5cb4294bf75ca4ede213106f7a1",
+      "method": "independent-calculation.v3",
+      "answer": "For Orlando (USW00012815) and Tampa (USW00012842), Orlando minus Tampa is 1.4 wet days and 0.28 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-minneapolis-detroit-01",
+      "contentHash": "90c1c04c2101a024666ef2a8b86f7f64a2324ee6b65ff648bc3f3acb1a02beac",
+      "inputHash": "e415a66ddeda705ada1222e1a802819bf59cad516195ba647e13b6e65569c095",
+      "method": "independent-calculation.v3",
+      "answer": "For Minneapolis (USW00014922) and Detroit (USW00094847), Minneapolis minus Detroit is -9.6 °F (-5.3 °C).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-los-angeles-fairbanks-06",
+      "contentHash": "26b040a76f78b8a0f7dffc82241b52885e606fd4c1db180eb451f4229b55901e",
+      "inputHash": "38e1e91695ac558592710290d5146c35914e2f6f4107cd204210321f8cfd0c66",
+      "method": "independent-calculation.v3",
+      "answer": "For Los Angeles (USW00023174) and Fairbanks (USW00026411), Los Angeles minus Fairbanks is -10.3 wet days and -1.40 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-portland-seattle-10",
+      "contentHash": "5b45e4ec1ec8686e0eafb3f8933c8a864e88283d45af8375ab7d8ab9a98e2b75",
+      "inputHash": "d50486dcb3ad2c86471a1d72b19e2fb8c35fd77078cabf1a6ff4000c80fb7aa1",
+      "method": "independent-calculation.v3",
+      "answer": "For Portland (USW00024229) and Seattle (USW00024233), Portland minus Seattle is -0.49 inches in October and -0.86 inches in November.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-honolulu-los-angeles-04",
+      "contentHash": "85d6d23296ad461f7d8075c14033e2ffa7dae07256c5d6959d3675be6141b038",
+      "inputHash": "e587a1e7e984b91d20b3933f3e19992804bec16048a9454af8aa0eacb7df692c",
+      "method": "independent-calculation.v3",
+      "answer": "For Honolulu (USW00022521) and Los Angeles (USW00023174), Honolulu minus Los Angeles is 15.5 °F (8.6 °C).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-atlanta-charlotte-02",
+      "contentHash": "89452e10d6ff093b7907d1704d9b0c6396616d91198134f628c12a44603daabb",
+      "inputHash": "6878e49c2438af6d003d59ca12b543e30a8f404401e876552d1fcd2663646c66",
+      "method": "independent-calculation.v3",
+      "answer": "For Atlanta (USW00013874) and Charlotte (USW00013881), Atlanta minus Charlotte is 0.7 wet days and 1.42 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-memphis-nashville-11",
+      "contentHash": "1152bcdfcbc071e83ae300dec3cf185bf9ad7a45abfdb10ad793828ee7e5504a",
+      "inputHash": "20e3f909b2c9230fa2ee3bd2fffde04ec4d6646702f4eedd7af5310ad71a7b79",
+      "method": "independent-calculation.v3",
+      "answer": "For Memphis (USW00013893) and Nashville (USW00013897), Memphis minus Nashville is 0.83 inches in November and 1.06 inches in December.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-kansas-city-st-louis-07",
+      "contentHash": "d7a6b9f9b3fd0876eb9c418c998d95dbc4435bb64aa9ca86e19140cda8a37950",
+      "inputHash": "e9694be5edaf64f4a849b833cb3ed3c6030ddcb66323c1ed9d0587fe843a041a",
+      "method": "independent-calculation.v3",
+      "answer": "For Kansas City (USW00003947) and St. Louis (USW00013994), Kansas City minus St. Louis is 0.65 inches (16.5 mm).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-cleveland-buffalo-12",
+      "contentHash": "b270623ac04fdc3b9805e0c174db6ec44599db439f102b3414ed0674a9f7b339",
+      "inputHash": "7e502e9cf1f39b15ff385896194c36a3f67fe3889337ca6017851d96b20b1fc8",
+      "method": "independent-calculation.v3",
+      "answer": "For Cleveland (USW00014820) and Buffalo (USW00014733), Cleveland minus Buffalo is -0.76 inches in December and -0.36 inches in January.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-reno-salt-lake-city-04",
+      "contentHash": "b0a849d75be0e8245643753994aede277ace748d16561f6150e05e2713d6be73",
+      "inputHash": "541f3cac8e64462d5ed0e6bd0dd76e43c8636c1007cbbb1e0f6bf14130ceee2f",
+      "method": "independent-calculation.v3",
+      "answer": "For Reno (USW00023185) and Salt Lake City (USW00024127), Reno minus Salt Lake City is -0.2 °F (-0.1 °C).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-anchorage-fairbanks-09",
+      "contentHash": "618d96a30bf5874833960d58aee3c9180f2dd5a418b0da044dbf4d2b3a359f3c",
+      "inputHash": "9ee4a77c1a695ceb651fe0409238ead25d332c3c4514bcab9b15d7d631fad939",
+      "method": "independent-calculation.v3",
+      "answer": "For Anchorage (USW00026451) and Fairbanks (USW00026411), Anchorage minus Fairbanks is 4.2 wet days and 1.75 inches.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-houston-dallas-06",
+      "contentHash": "4efa97ee63284be8c5aeb5ddc1cb825e0dd7566f9a3af428031083c75b94e9ab",
+      "inputHash": "46dbe15ffa1252800c4ab66df1cd2ba767dfb1e4c3f1ccf93d9e4bb830dd0430",
+      "method": "independent-calculation.v3",
+      "answer": "For Houston (USW00012960) and Dallas (USW00003927), Houston minus Dallas is 2.30 inches this month and 14.83 inches for the sum of the 12 monthly normals.",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    },
+    {
+      "id": "site-c-las-vegas-albuquerque-08",
+      "contentHash": "caeebf2f395b6acfeb5f5f39ab256de6bcc785ac542149f1177eb84d38066933",
+      "inputHash": "ba9649b7f351a0e7e94b9798eac4aa9d760c71831e65b045a164a9067c002ff8",
+      "method": "independent-calculation.v3",
+      "answer": "For Las Vegas (USW00023169) and Albuquerque (USW00023050), Las Vegas minus Albuquerque is -0.99 inches (-25.1 mm).",
+      "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city."
+    }
+  ]
+}

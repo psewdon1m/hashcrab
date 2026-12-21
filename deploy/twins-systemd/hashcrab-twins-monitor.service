@@ -1,0 +1,14 @@
+[Unit]
+Description=HashCrab twins local health checks
+After=hashcrab-twins-edge.service
+
+[Service]
+Type=oneshot
+User=hashcrab-twins
+Group=hashcrab-published
+EnvironmentFile=/etc/hashcrab/twins-secrets.env
+ExecStart=/srv/hashcrab/twins/bin/hashcrab monitor --config /srv/hashcrab/twins/config.yaml
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/hashcrab/twins/private

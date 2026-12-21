@@ -1,0 +1,4 @@
+# Keep the original bytes of the files covered by SHA256SUMS.
+docs/reviews/stage-04/** -text
+
+*.sh text eol=lf

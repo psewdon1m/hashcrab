@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "browser": "159.0.8154.59",
+  "widths": [
+    390,
+    1440
+  ],
+  "states": [
+    "empty",
+    "unobserved traffic",
+    "normal",
+    "stale",
+    "recovered",
+    "frozen report"
+  ],
+  "interactions": [
+    "HTTPS login",
+    "keyboard",
+    "mobile menu",
+    "filters",
+    "back",
+    "forward",
+    "reload",
+    "30-second refresh",
+    "disable refresh",
+    "pause hidden tab",
+    "session expiry notice",
+    "logout"
+  ]
+}

@@ -1,0 +1,46 @@
+HashCrab · точечная доработка R3.1, R3.2 и R2.1
+16 декабря 2026 года, Стамбул. Go 1.27.0.
+
+Windows amd64
+  go test -mod=readonly -count=1 ./...                     PASS
+  go vet -mod=readonly ./...                               PASS
+  go run -mod=readonly ./cmd/hashcrab stress --events 10000 --chunk 1000
+    inserted=10003, duplicates=10, deadLetters=11, collisions=1
+    reconciliationMismatches=0, lockPreservedCursor=true, copytruncateGeneration=2
+    databaseIntegrity=ok
+  Подробности: windows-reattestation.txt.
+
+Linux amd64, golang:1.27-bookworm, Docker с отключённой сетью
+  go test -mod=readonly -race -count=1 ./...               PASS
+  Подробности: linux-reattestation-race.txt.
+  Прогон официальных реестров с сетью не входит в локальную проверку.
+
+Независимые сценарии и атомарность CLI
+  На исходной версии дополнительный overlay и сценарий CLI вернули 1.
+  После правок первая независимая проверка 4/4, вторая 2/2.
+  atomic-window.cjs на свежем бинарнике завершился с кодом 0.
+  prepare и import: unchanged=true, конфликт 1, точный повтор 0, отдельное окно успешно.
+  Постоянные регрессии каталога, двух снимков, реестра, дублей и миграции прошли.
+  Подробности: review-overlay.txt, reattestation-overlay.txt, reattestation-cli.txt, reattestation-permanent.txt.
+
+M06, M09 и M10
+  Штатный CLI report --persist и авторизованный HTTPS API дали одинаковый снимок окна A.
+  Chrome 159.0.8154.59, 390 и 1440 px, девять снимков.
+  Nginx 1.28.3 отдаёт статические public и agent routes при остановленной панели.
+  Подробности: cli-review.txt, browser/browser.json, nginx-smoke.txt.
+
+M12
+  Тестовый выпуск с lab.yaml, собственная генерация и внешний --root: 11/11.
+  Хеш манифеста 3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8.
+  Все 704 SHA-256 файлов совпали до и после. Подробности: scenarios-and-load.json.
+  Текущая копия редакционного выпуска с lab.editorial.yaml и --root: 11/11.
+  Хеш манифеста e451cb8162cb45ff21e73c6bef7aaa31e2da0df007dc7dc13f7f3f0e318d6e2d.
+  Все 705 SHA-256 файлов совпали до и после. Подробности: reattestation-editorial.json.
+
+M11, Windows amd64, AMD Ryzen 7 5700X, 16 логических CPU, 63,9 ГиБ RAM
+  100000 исторических HTTP-фактов и 200 принятых через JSONL во время измерения.
+  20 обновлений обзора и 20 обновлений трафика, параллельно с другими локальными проверками.
+  p95 обзора 1151 мс, максимум 7481 байт.
+  p95 трафика 3685 мс, максимум 22270 байт.
+  Время 73,240 с. Ноль потерь, 5xx, таймаутов и необработанных SQLite BUSY.
+  Точные значения: scenarios-and-load.json.

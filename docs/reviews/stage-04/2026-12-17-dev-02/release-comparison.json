@@ -1,0 +1,1403 @@
+{
+  "schema": "twins-release-comparison.v1",
+  "previousManifest": "898e023815b2efcebb95219d3decd3eecf95e99de73370172f90dcf60bfeaaf5",
+  "candidateManifest": "c45eff56f044fde12b9de368afdf217f7269deca249ee28bab22f0b614ae2e43",
+  "mcpProtocol": "2026-07-28",
+  "hosts": [
+    {
+      "host": "agent-models.hashcrab.example",
+      "changes": []
+    },
+    {
+      "host": "agent-web.hashcrab.example",
+      "changes": []
+    },
+    {
+      "host": "api.hashcrab.example",
+      "changes": []
+    },
+    {
+      "host": "climate-a.hashcrab.example",
+      "changes": [
+        {
+          "path": "/api/evidence/withdrawn-activation-fixture.json",
+          "after": {
+            "status": 410,
+            "visibility": "noindex",
+            "representation": "json"
+          }
+        },
+        {
+          "path": "/articles/withdrawn-activation-fixture",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        },
+        {
+          "path": "/articles/withdrawn-activation-fixture/",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        },
+        {
+          "path": "/articles/withdrawn-activation-fixture/index.html",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        },
+        {
+          "path": "/machine/withdrawn-activation-fixture.json",
+          "after": {
+            "status": 410,
+            "visibility": "noindex",
+            "representation": "json"
+          }
+        },
+        {
+          "path": "/machine/withdrawn-activation-fixture.md",
+          "after": {
+            "status": 410,
+            "visibility": "noindex",
+            "representation": "json"
+          }
+        }
+      ]
+    },
+    {
+      "host": "climate-b.hashcrab.example",
+      "changes": [
+        {
+          "path": "/articles/withdrawn-activation-fixture",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        },
+        {
+          "path": "/articles/withdrawn-activation-fixture/",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        },
+        {
+          "path": "/articles/withdrawn-activation-fixture/index.html",
+          "after": {
+            "status": 410,
+            "visibility": "public"
+          }
+        }
+      ]
+    },
+    {
+      "host": "models.hashcrab.example",
+      "changes": []
+    },
+    {
+      "host": "web.hashcrab.example",
+      "changes": []
+    }
+  ],
+  "allowedTwinDifferences": [
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-albuquerque-07-shift/",
+      "sourceId": "site-c-albuquerque-07-shift",
+      "v0": "site-d-albuquerque-07-shift",
+      "v1": "site-c-albuquerque-07-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-albuquerque-08-temperature/",
+      "sourceId": "site-c-albuquerque-08-temperature",
+      "v0": "site-d-albuquerque-08-temperature",
+      "v1": "site-c-albuquerque-08-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-anchorage-04-temperature/",
+      "sourceId": "site-c-anchorage-04-temperature",
+      "v0": "site-d-anchorage-04-temperature",
+      "v1": "site-c-anchorage-04-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-anchorage-fairbanks-09/",
+      "sourceId": "site-c-anchorage-fairbanks-09",
+      "v0": "site-d-anchorage-fairbanks-09",
+      "v1": "site-c-anchorage-fairbanks-09",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-atlanta-03-rain-days/",
+      "sourceId": "site-c-atlanta-03-rain-days",
+      "v0": "site-d-atlanta-03-rain-days",
+      "v1": "site-c-atlanta-03-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-atlanta-05-shift/",
+      "sourceId": "site-c-atlanta-05-shift",
+      "v0": "site-d-atlanta-05-shift",
+      "v1": "site-c-atlanta-05-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-atlanta-charlotte-02/",
+      "sourceId": "site-c-atlanta-charlotte-02",
+      "v0": "site-d-atlanta-charlotte-02",
+      "v1": "site-c-atlanta-charlotte-02",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-boston-02-shift/",
+      "sourceId": "site-c-boston-02-shift",
+      "v0": "site-d-boston-02-shift",
+      "v1": "site-c-boston-02-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-boston-03-temperature/",
+      "sourceId": "site-c-boston-03-temperature",
+      "v0": "site-d-boston-03-temperature",
+      "v1": "site-c-boston-03-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-boston-10-rain-days/",
+      "sourceId": "site-c-boston-10-rain-days",
+      "v0": "site-d-boston-10-rain-days",
+      "v1": "site-c-boston-10-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-boston-washington-03/",
+      "sourceId": "site-c-boston-washington-03",
+      "v0": "site-d-boston-washington-03",
+      "v1": "site-c-boston-washington-03",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-buffalo-01-temperature/",
+      "sourceId": "site-c-buffalo-01-temperature",
+      "v0": "site-d-buffalo-01-temperature",
+      "v1": "site-c-buffalo-01-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-chicago-01-rain-days/",
+      "sourceId": "site-c-chicago-01-rain-days",
+      "v0": "site-d-chicago-01-rain-days",
+      "v1": "site-c-chicago-01-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-chicago-02-temperature/",
+      "sourceId": "site-c-chicago-02-temperature",
+      "v0": "site-d-chicago-02-temperature",
+      "v1": "site-c-chicago-02-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-chicago-11-shift/",
+      "sourceId": "site-c-chicago-11-shift",
+      "v0": "site-d-chicago-11-shift",
+      "v1": "site-c-chicago-11-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-chicago-dallas-05/",
+      "sourceId": "site-c-chicago-dallas-05",
+      "v0": "site-d-chicago-dallas-05",
+      "v1": "site-c-chicago-dallas-05",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-cleveland-08-temperature/",
+      "sourceId": "site-c-cleveland-08-temperature",
+      "v0": "site-d-cleveland-08-temperature",
+      "v1": "site-c-cleveland-08-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-cleveland-12-shift/",
+      "sourceId": "site-c-cleveland-12-shift",
+      "v0": "site-d-cleveland-12-shift",
+      "v1": "site-c-cleveland-12-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-cleveland-buffalo-12/",
+      "sourceId": "site-c-cleveland-buffalo-12",
+      "v0": "site-d-cleveland-buffalo-12",
+      "v1": "site-c-cleveland-buffalo-12",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-dallas-05-rain-days/",
+      "sourceId": "site-c-dallas-05-rain-days",
+      "v0": "site-d-dallas-05-rain-days",
+      "v1": "site-c-dallas-05-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-dallas-10-shift/",
+      "sourceId": "site-c-dallas-10-shift",
+      "v0": "site-d-dallas-10-shift",
+      "v1": "site-c-dallas-10-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-dallas-11-temperature/",
+      "sourceId": "site-c-dallas-11-temperature",
+      "v0": "site-d-dallas-11-temperature",
+      "v1": "site-c-dallas-11-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-detroit-03-shift/",
+      "sourceId": "site-c-detroit-03-shift",
+      "v0": "site-d-detroit-03-shift",
+      "v1": "site-c-detroit-03-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-detroit-05-temperature/",
+      "sourceId": "site-c-detroit-05-temperature",
+      "v0": "site-d-detroit-05-temperature",
+      "v1": "site-c-detroit-05-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-fairbanks-03-rain-days/",
+      "sourceId": "site-c-fairbanks-03-rain-days",
+      "v0": "site-d-fairbanks-03-rain-days",
+      "v1": "site-c-fairbanks-03-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-fairbanks-07-shift/",
+      "sourceId": "site-c-fairbanks-07-shift",
+      "v0": "site-d-fairbanks-07-shift",
+      "v1": "site-c-fairbanks-07-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-fairbanks-09-temperature/",
+      "sourceId": "site-c-fairbanks-09-temperature",
+      "v0": "site-d-fairbanks-09-temperature",
+      "v1": "site-c-fairbanks-09-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-honolulu-01-temperature/",
+      "sourceId": "site-c-honolulu-01-temperature",
+      "v0": "site-d-honolulu-01-temperature",
+      "v1": "site-c-honolulu-01-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-honolulu-08-shift/",
+      "sourceId": "site-c-honolulu-08-shift",
+      "v0": "site-d-honolulu-08-shift",
+      "v1": "site-c-honolulu-08-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-honolulu-12-rain-days/",
+      "sourceId": "site-c-honolulu-12-rain-days",
+      "v0": "site-d-honolulu-12-rain-days",
+      "v1": "site-c-honolulu-12-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-honolulu-los-angeles-04/",
+      "sourceId": "site-c-honolulu-los-angeles-04",
+      "v0": "site-d-honolulu-los-angeles-04",
+      "v1": "site-c-honolulu-los-angeles-04",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-houston-09-rain-days/",
+      "sourceId": "site-c-houston-09-rain-days",
+      "v0": "site-d-houston-09-rain-days",
+      "v1": "site-c-houston-09-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-houston-dallas-06/",
+      "sourceId": "site-c-houston-dallas-06",
+      "v0": "site-d-houston-dallas-06",
+      "v1": "site-c-houston-dallas-06",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-kansas-city-04-rain-days/",
+      "sourceId": "site-c-kansas-city-04-rain-days",
+      "v0": "site-d-kansas-city-04-rain-days",
+      "v1": "site-c-kansas-city-04-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-kansas-city-st-louis-07/",
+      "sourceId": "site-c-kansas-city-st-louis-07",
+      "v0": "site-d-kansas-city-st-louis-07",
+      "v1": "site-c-kansas-city-st-louis-07",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-las-vegas-06-rain-days/",
+      "sourceId": "site-c-las-vegas-06-rain-days",
+      "v0": "site-d-las-vegas-06-rain-days",
+      "v1": "site-c-las-vegas-06-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-las-vegas-albuquerque-08/",
+      "sourceId": "site-c-las-vegas-albuquerque-08",
+      "v0": "site-d-las-vegas-albuquerque-08",
+      "v1": "site-c-las-vegas-albuquerque-08",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-los-angeles-08-rain-days/",
+      "sourceId": "site-c-los-angeles-08-rain-days",
+      "v0": "site-d-los-angeles-08-rain-days",
+      "v1": "site-c-los-angeles-08-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-los-angeles-12-shift/",
+      "sourceId": "site-c-los-angeles-12-shift",
+      "v0": "site-d-los-angeles-12-shift",
+      "v1": "site-c-los-angeles-12-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-los-angeles-fairbanks-06/",
+      "sourceId": "site-c-los-angeles-fairbanks-06",
+      "v0": "site-d-los-angeles-fairbanks-06",
+      "v1": "site-c-los-angeles-fairbanks-06",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-memphis-nashville-11/",
+      "sourceId": "site-c-memphis-nashville-11",
+      "v0": "site-d-memphis-nashville-11",
+      "v1": "site-c-memphis-nashville-11",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-minneapolis-04-shift/",
+      "sourceId": "site-c-minneapolis-04-shift",
+      "v0": "site-d-minneapolis-04-shift",
+      "v1": "site-c-minneapolis-04-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-minneapolis-10-temperature/",
+      "sourceId": "site-c-minneapolis-10-temperature",
+      "v0": "site-d-minneapolis-10-temperature",
+      "v1": "site-c-minneapolis-10-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-minneapolis-detroit-01/",
+      "sourceId": "site-c-minneapolis-detroit-01",
+      "v0": "site-d-minneapolis-detroit-01",
+      "v1": "site-c-minneapolis-detroit-01",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-nashville-10-rain-days/",
+      "sourceId": "site-c-nashville-10-rain-days",
+      "v0": "site-d-nashville-10-rain-days",
+      "v1": "site-c-nashville-10-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-new-york-12-temperature/",
+      "sourceId": "site-c-new-york-12-temperature",
+      "v0": "site-d-new-york-12-temperature",
+      "v1": "site-c-new-york-12-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-orlando-02-temperature/",
+      "sourceId": "site-c-orlando-02-temperature",
+      "v0": "site-d-orlando-02-temperature",
+      "v1": "site-c-orlando-02-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-orlando-06-rain-days/",
+      "sourceId": "site-c-orlando-06-rain-days",
+      "v0": "site-d-orlando-06-rain-days",
+      "v1": "site-c-orlando-06-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-orlando-09-shift/",
+      "sourceId": "site-c-orlando-09-shift",
+      "v0": "site-d-orlando-09-shift",
+      "v1": "site-c-orlando-09-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-orlando-tampa-09/",
+      "sourceId": "site-c-orlando-tampa-09",
+      "v0": "site-d-orlando-tampa-09",
+      "v1": "site-c-orlando-tampa-09",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-phoenix-07-temperature/",
+      "sourceId": "site-c-phoenix-07-temperature",
+      "v0": "site-d-phoenix-07-temperature",
+      "v1": "site-c-phoenix-07-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-phoenix-08-rain-days/",
+      "sourceId": "site-c-phoenix-08-rain-days",
+      "v0": "site-d-phoenix-08-rain-days",
+      "v1": "site-c-phoenix-08-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-phoenix-08-shift/",
+      "sourceId": "site-c-phoenix-08-shift",
+      "v0": "site-d-phoenix-08-shift",
+      "v1": "site-c-phoenix-08-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-portland-03-shift/",
+      "sourceId": "site-c-portland-03-shift",
+      "v0": "site-d-portland-03-shift",
+      "v1": "site-c-portland-03-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-portland-12-rain-days/",
+      "sourceId": "site-c-portland-12-rain-days",
+      "v0": "site-d-portland-12-rain-days",
+      "v1": "site-c-portland-12-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-portland-seattle-10/",
+      "sourceId": "site-c-portland-seattle-10",
+      "v0": "site-d-portland-seattle-10",
+      "v1": "site-c-portland-seattle-10",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-reno-01-shift/",
+      "sourceId": "site-c-reno-01-shift",
+      "v0": "site-d-reno-01-shift",
+      "v1": "site-c-reno-01-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-reno-09-temperature/",
+      "sourceId": "site-c-reno-09-temperature",
+      "v0": "site-d-reno-09-temperature",
+      "v1": "site-c-reno-09-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-reno-salt-lake-city-04/",
+      "sourceId": "site-c-reno-salt-lake-city-04",
+      "v0": "site-d-reno-salt-lake-city-04",
+      "v1": "site-c-reno-salt-lake-city-04",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-salt-lake-city-06-temperature/",
+      "sourceId": "site-c-salt-lake-city-06-temperature",
+      "v0": "site-d-salt-lake-city-06-temperature",
+      "v1": "site-c-salt-lake-city-06-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-seattle-05-temperature/",
+      "sourceId": "site-c-seattle-05-temperature",
+      "v0": "site-d-seattle-05-temperature",
+      "v1": "site-c-seattle-05-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-seattle-09-shift/",
+      "sourceId": "site-c-seattle-09-shift",
+      "v0": "site-d-seattle-09-shift",
+      "v1": "site-c-seattle-09-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-seattle-11-rain-days/",
+      "sourceId": "site-c-seattle-11-rain-days",
+      "v0": "site-d-seattle-11-rain-days",
+      "v1": "site-c-seattle-11-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-seattle-dallas-07/",
+      "sourceId": "site-c-seattle-dallas-07",
+      "v0": "site-d-seattle-dallas-07",
+      "v1": "site-c-seattle-dallas-07",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-seattle-new-york-11/",
+      "sourceId": "site-c-seattle-new-york-11",
+      "v0": "site-d-seattle-new-york-11",
+      "v1": "site-c-seattle-new-york-11",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tampa-05-shift/",
+      "sourceId": "site-c-tampa-05-shift",
+      "v0": "site-d-tampa-05-shift",
+      "v1": "site-c-tampa-05-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tampa-07-rain-days/",
+      "sourceId": "site-c-tampa-07-rain-days",
+      "v0": "site-d-tampa-07-rain-days",
+      "v1": "site-c-tampa-07-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tucson-06-shift/",
+      "sourceId": "site-c-tucson-06-shift",
+      "v0": "site-d-tucson-06-shift",
+      "v1": "site-c-tucson-06-shift",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tucson-07-rain-days/",
+      "sourceId": "site-c-tucson-07-rain-days",
+      "v0": "site-d-tucson-07-rain-days",
+      "v1": "site-c-tucson-07-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tucson-10-temperature/",
+      "sourceId": "site-c-tucson-10-temperature",
+      "v0": "site-d-tucson-10-temperature",
+      "v1": "site-c-tucson-10-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-tucson-phoenix-08/",
+      "sourceId": "site-c-tucson-phoenix-08",
+      "v0": "site-d-tucson-phoenix-08",
+      "v1": "site-c-tucson-phoenix-08",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": true,
+      "bodyEqual": true,
+      "path": "/articles/site-c-washington-05-rain-days/",
+      "sourceId": "site-c-washington-05-rain-days",
+      "v0": "site-d-washington-05-rain-days",
+      "v1": "site-c-washington-05-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/about/",
+      "sourceId": "site-c-about",
+      "v0": "site-d-about",
+      "v1": "site-c-about",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/automation-policy/",
+      "sourceId": "site-c-automation-policy",
+      "v0": "site-d-automation-policy",
+      "v1": "site-c-automation-policy",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/",
+      "sourceId": "site-c-home",
+      "v0": "site-d-home",
+      "v1": "site-c-home",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/topics/city-comparisons/",
+      "sourceId": "site-c-hub-city-comparisons",
+      "v0": "site-d-hub-city-comparisons",
+      "v1": "site-c-hub-city-comparisons",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/topics/monthly-temperature/",
+      "sourceId": "site-c-hub-monthly-temperature",
+      "v0": "site-d-hub-monthly-temperature",
+      "v1": "site-c-hub-monthly-temperature",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/topics/rain-days/",
+      "sourceId": "site-c-hub-rain-days",
+      "v0": "site-d-hub-rain-days",
+      "v1": "site-c-hub-rain-days",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/topics/seasonal-shifts/",
+      "sourceId": "site-c-hub-seasonal-shifts",
+      "v0": "site-d-hub-seasonal-shifts",
+      "v1": "site-c-hub-seasonal-shifts",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/methodology/",
+      "sourceId": "site-c-methodology",
+      "v0": "site-d-methodology",
+      "v1": "site-c-methodology",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    },
+    {
+      "articleEqual": false,
+      "bodyEqual": true,
+      "path": "/sources/",
+      "sourceId": "site-c-sources",
+      "v0": "site-d-sources",
+      "v1": "site-c-sources",
+      "v1HeadAdditions": [
+        "description",
+        "canonical",
+        "social preview",
+        "RSS",
+        "llms.txt",
+        "JSON-LD"
+      ]
+    }
+  ],
+  "approvalSha256": "8d89b6924c6511706516a44218238e48c63f0e015e4a422624c489e926ae700a"
+}

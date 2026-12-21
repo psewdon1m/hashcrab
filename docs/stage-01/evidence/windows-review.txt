@@ -1,0 +1,34 @@
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	7.816s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.626s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.103s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.140s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.032s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.156s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	5.629s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.029s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.122s
+ok  	github.com/hashcrab/hashcrab/internal/ops	0.258s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.029s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.080s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.142s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.599s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+go vet: PASS
+{
+  "schema": "ingestion-stress.v1",
+  "coreEvents": 10000,
+  "inserted": 10003,
+  "duplicates": 10,
+  "deadLetters": 11,
+  "collisions": 1,
+  "ingestionFiles": 14,
+  "reconciliationMismatches": 0,
+  "lockPreservedCursor": true,
+  "copytruncateGeneration": 2,
+  "safetyTransitionRows": 1,
+  "databaseIntegrity": "ok",
+  "databaseBytes": 11706368,
+  "elapsedNanoseconds": 3377622700
+}

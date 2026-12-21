@@ -1,0 +1,107 @@
+{
+  "schema": "hashcrab-directions.v1",
+  "decisionId": "directions-2026-12-16-v1",
+  "status": "APPROVED",
+  "approvedOn": "2026-12-16",
+  "experiment": {
+    "publicationBatches": 1,
+    "observationDays": 28,
+    "articlesPerHub": 18,
+    "tiersPerHub": 3,
+    "articlesPerTier": 6,
+    "treatmentsPerBlock": {
+      "base": 2,
+      "machine": 2,
+      "gateway": 2
+    },
+    "indexablePagesPerSite": 81,
+    "editorialPilotPerSite": 6,
+    "c4cMode": "OFF"
+  },
+  "sites": [
+    {
+      "siteId": "site-a",
+      "name": "Web Compatibility Guide",
+      "topicType": "evergreen",
+      "language": "en",
+      "reader": "Frontend developers",
+      "agentTask": "Find the limiting web feature per browser and recompute the minimum version after a change.",
+      "result": "Browser version matrix, limiting features, fallback and limitations.",
+      "sourcePolicy": "Pin MDN Browser Compatibility Data. Cite field paths and qualify partial or conditional support.",
+      "hubs": [
+        {
+          "id": "forms-dialogs",
+          "title": "Forms and Dialogs"
+        },
+        {
+          "id": "layout-typography",
+          "title": "Layout and Typography"
+        },
+        {
+          "id": "media-apis",
+          "title": "Media and Browser APIs"
+        },
+        {
+          "id": "javascript",
+          "title": "JavaScript Data and Async Operations"
+        }
+      ]
+    },
+    {
+      "siteId": "site-b",
+      "name": "Language Model Comparisons",
+      "topicType": "live-data",
+      "language": "en",
+      "reader": "Developers and teams choosing a model for a specific workload",
+      "agentTask": "Compare versioned models under explicit workload, limits, capabilities and pricing assumptions.",
+      "result": "Feasible options, binding constraint, conditional costs and sensitivity to the workload.",
+      "sourcePolicy": "Use official model documentation and provider prices at a fixed date. Models.dev is a discovery aid. Do not infer quality from price or limits.",
+      "hubs": [
+        {
+          "id": "context-output",
+          "title": "Context and Output Limits"
+        },
+        {
+          "id": "workload-costs",
+          "title": "Workload Costs"
+        },
+        {
+          "id": "tools-formats",
+          "title": "Tools and Data Formats"
+        },
+        {
+          "id": "batch-cache",
+          "title": "Batch Processing and Caching"
+        }
+      ]
+    },
+    {
+      "siteId": "site-c",
+      "name": "US Monthly Climate Guide",
+      "topicType": "archive",
+      "language": "en",
+      "reader": "Travelers, local guide writers and climate data analysts",
+      "agentTask": "Retrieve US city and month normals by station and compare seasonal patterns.",
+      "result": "Station ID, period, units, normal values, derived difference and interpretation limits.",
+      "sourcePolicy": "Use NOAA NCEI 1991–2020 US monthly climate normals. Preserve station IDs, flags, units, source rows and attribution.",
+      "hubs": [
+        {
+          "id": "monthly-temperature",
+          "title": "Monthly Temperatures"
+        },
+        {
+          "id": "rain-days",
+          "title": "Precipitation Amount and Frequency"
+        },
+        {
+          "id": "seasonal-shifts",
+          "title": "Seasonal Changes"
+        },
+        {
+          "id": "city-comparisons",
+          "title": "City Comparisons by Month"
+        }
+      ]
+    }
+  ]
+}

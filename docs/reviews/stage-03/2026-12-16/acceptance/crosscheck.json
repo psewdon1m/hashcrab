@@ -1,0 +1,91 @@
+{
+  "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+  "releaseIndexHash": "766067441975b2c5f155df4447d81c2fd67a581216c0f7a09b53eef997cf420f",
+  "snapshot": "editorial-content.v3",
+  "files": 705,
+  "sortedFileListSHA256": "9b7602a000cc688e06c6984caa21969eb699d40c1fb5bc23362e8d9f843ccc26",
+  "comparedCopies": [
+    "normal",
+    "repeat",
+    "offlineA",
+    "offlineB",
+    "submitted",
+    "unpacked",
+    "submittedUnpacked"
+  ],
+  "submittedArchive": "592c06f7953dbf91de86e209c13440c810fab75a21de07b23b7633608dbf32cc",
+  "rebuiltArchive": "40b22ff446f5fefb824c76c509391f4b8f366129568a00ac93a9a05ab7d57f21",
+  "sameArchiveMembers": 7,
+  "articleChecks": 72,
+  "mutationsRejected": [
+    "wrong USD total",
+    "wrong cost owner",
+    "joint cost owner",
+    "swapped capacity scenarios",
+    "wrong tool verdict",
+    "false batch streaming",
+    "wrong tool table verdict",
+    "swapped batch outcomes",
+    "wrong cache price",
+    "incorrect request unit in answer and table"
+  ],
+  "checkedCorrections": [
+    "articles/site-b-triage-break-even/index.html",
+    "machine/site-b-triage-break-even.md",
+    "machine/site-b-triage-break-even.json",
+    "api/evidence/site-b-triage-break-even.json",
+    "articles/site-b-reuse-window-lost/index.html"
+  ],
+  "tests": {
+    "m12": [
+      "A",
+      "A_only_machine",
+      "A_without_gateway",
+      "B",
+      "B_domain_1",
+      "B_empty",
+      "B_only_base",
+      "B_pages_29",
+      "B_pairs_99",
+      "B_providers_2",
+      "C"
+    ],
+    "m12-submitted": [
+      "A",
+      "A_only_machine",
+      "A_without_gateway",
+      "B",
+      "B_domain_1",
+      "B_empty",
+      "B_only_base",
+      "B_pages_29",
+      "B_pairs_99",
+      "B_providers_2",
+      "C"
+    ]
+  },
+  "coverage": [
+    {
+      "snapshot": "editorial-content.v3",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915
+    },
+    {
+      "snapshot": "editorial-content.v3-alternate",
+      "nginx": "nginx version: nginx/1.28.3",
+      "pagesAndFormats": 675,
+      "forbiddenBase": 216,
+      "agentFiles": 6,
+      "supportFiles": 18,
+      "canonicalRedirects": 3,
+      "matchedEdgeRecords": 915
+    }
+  ],
+  "browser": "159.0.4402.55",
+  "screens": 18
+}

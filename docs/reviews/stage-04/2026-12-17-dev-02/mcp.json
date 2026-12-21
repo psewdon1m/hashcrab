@@ -1,0 +1,37 @@
+{
+  "sdk": "@modelcontextprotocol/client@2.5.0",
+  "version": "2026-07-28",
+  "publications": 72,
+  "fragments": 270,
+  "resources": 345,
+  "toolCount": 4,
+  "pagination": 7,
+  "negativeChecks": 9,
+  "withdrawnIds": 0,
+  "throttled": 80,
+  "recovered": true,
+  "extraction": {
+    "v1HTML": {
+      "passed": 72,
+      "reads": 72,
+      "bytes": 682664
+    },
+    "v0HTML": {
+      "passed": 72,
+      "reads": 72,
+      "bytes": 422898
+    },
+    "evidence": {
+      "passed": 72,
+      "reads": 72,
+      "bytes": 2218664
+    },
+    "mcp": {
+      "passed": 72,
+      "reads": 342,
+      "bytes": 3151618
+    }
+  },
+  "requests": 1189,
+  "responseBytes": 8336977
+}

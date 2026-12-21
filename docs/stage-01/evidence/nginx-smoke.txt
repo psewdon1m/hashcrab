@@ -1,0 +1,15 @@
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+api.c4c-lab.example /overview 502
+content-a.example / 200
+content-a.example /robots.txt 200
+agent.content-a.example /.well-known/c4c.json 200
+content-b.example / 200
+content-b.example /robots.txt 200
+agent.content-b.example /.well-known/c4c.json 200
+content-c.example / 200
+content-c.example /robots.txt 200
+agent.content-c.example /.well-known/c4c.json 200
+content-a.example /nginx_status 404
+Active connections: 1 
+Static public and agent hosts served with Control Plane stopped.

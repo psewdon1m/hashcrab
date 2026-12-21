@@ -1,0 +1,71 @@
+{
+  "schema": "hashcrab-review-regressions.v2",
+  "synthetic": true,
+  "checks": {
+    "control": {
+      "exit": 0,
+      "diagnosis": "",
+      "issues": []
+    },
+    "changedAnswer": {
+      "quality": {
+        "exit": 1,
+        "diagnosis": "2026/12/16 18:27:49 ERROR content validation found 1 issues (stale-review-receipt site-b-ticket-tags: independent review receipt differs from this answer, limitation, or reviewed hash)",
+        "issues": [
+          {
+            "code": "stale-review-receipt",
+            "id": "site-b-ticket-tags",
+            "detail": "independent review receipt differs from this answer, limitation, or reviewed hash"
+          }
+        ]
+      },
+      "generate": {
+        "exit": 1,
+        "diagnosis": "2026/12/16 18:27:49 ERROR content validation found 1 issues (stale-review-receipt site-b-ticket-tags: independent review receipt differs from this answer, limitation, or reviewed hash)",
+        "releaseExists": false
+      },
+      "tableAmount": "12.00"
+    },
+    "poisonedDraft": {
+      "exit": 1,
+      "diagnosis": "Error: site-b-ticket-tags: USD totals in the answer — workload A amount or feasibility for Haiku 4.5"
+    },
+    "changedRate": {
+      "qualityExit": 1,
+      "generate": {
+        "exit": 1,
+        "diagnosis": "2026/12/16 18:27:50 ERROR content validation found 18 issues (stale-review site-b-caption-redrafts: independent review missing, review rules changed, or article content or cited facts changed)",
+        "releaseExists": false
+      },
+      "affected": [
+        "site-b-caption-redrafts",
+        "site-b-catalog-qa",
+        "site-b-contract-cards",
+        "site-b-doc-tables",
+        "site-b-during-shift",
+        "site-b-image-alt-budget",
+        "site-b-incident-reports",
+        "site-b-localized-ui",
+        "site-b-meeting-followup",
+        "site-b-metadata-reruns",
+        "site-b-policy-extract",
+        "site-b-record-linkage",
+        "site-b-reuse-window-lost",
+        "site-b-shared-policy-cache",
+        "site-b-summaries",
+        "site-b-ticket-tags",
+        "site-b-transcript-index",
+        "site-b-triage-break-even"
+      ]
+    },
+    "recheckedRate": {
+      "qualityExit": 0,
+      "generate": {
+        "exit": 0,
+        "diagnosis": "",
+        "releaseExists": true
+      },
+      "newAnswer": "Workload A — Haiku 4.5 costs $22.20; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $58.20; Sonnet 4.6 costs $99.00."
+    }
+  }
+}

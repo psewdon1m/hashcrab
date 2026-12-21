@@ -1,0 +1,8 @@
+=== RUN   TestSEOReview
+    seo_audit_test.go:11: CCBot CLAIMED_ONLY user_agent
+    seo_audit_test.go:11: ClaudeBot CLAIMED_ONLY user_agent
+    seo_audit_test.go:11: Claude-SearchBot CLAIMED_ONLY user_agent
+    seo_audit_test.go:11: Claude-User CLAIMED_ONLY user_agent
+--- PASS: TestSEOReview (0.00s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.019s

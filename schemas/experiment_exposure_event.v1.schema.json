@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hashcrab.invalid/experiment_exposure_event.v1.schema.json",
+  "title": "Hashcrab experiment exposure event v1",
+  "type": "object",
+  "required": ["schema", "requestId", "experimentId", "pageId", "treatmentId", "exposureKind", "exposedAt"],
+  "properties": {
+    "schema": {"const": "experiment_exposure_event.v1"},
+    "requestId": {"type": "string", "minLength": 1},
+    "experimentId": {"type": "string", "minLength": 1},
+    "pageId": {"type": "string", "minLength": 1},
+    "treatmentId": {"enum": ["base", "machine", "gateway"]},
+    "exposureKind": {"enum": ["content_response", "manifest_response", "capability_response", "offer_response"]},
+    "exposedAt": {"type": "string", "format": "date-time", "pattern": "Z$"}
+  },
+  "additionalProperties": true
+}

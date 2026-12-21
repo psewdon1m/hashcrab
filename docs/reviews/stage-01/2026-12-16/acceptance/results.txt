@@ -1,0 +1,163 @@
+----- additional-results -----
+=== RUN   TestAttestationIncompleteManifest
+    additional_review_test.go:38: import 237 pages with recomputed hash: err=manifest has 3 sites and 237 pages, want 3 sites and 243 pages snapshots=0
+--- PASS: TestAttestationIncompleteManifest (0.57s)
+=== RUN   TestAttestationForeignDuplicate
+    additional_review_test.go:84: first window run 1 -> 1, freeze=<nil>
+    additional_review_test.go:89: primary lines=1 facts=1 duplicates=0 uncertain=0
+    additional_review_test.go:89: second lines=2 facts=1 duplicates=1 uncertain=0
+--- PASS: TestAttestationForeignDuplicate (0.60s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	1.193s
+
+----- cli -----
+{"command":"prepare","before":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"conflictExit":1,"after":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"retryExit":0,"retry":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"control":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"unchanged":true}
+{"command":"import","before":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"conflictExit":1,"after":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"retryExit":0,"retry":{"snapshots":1,"pages":243,"host":"content-a.example","pinned":"baseline-content.v1"},"control":{"snapshots":2,"pages":486,"host":"alternative-a.example","pinned":"baseline-content.v1"},"unchanged":true}
+
+----- validation-results -----
+=== RUN   TestRepeatAuditBoundaryReplays
+    validation_test.go:60: runs=1/1/2 global duplicates=6 in-window lines=5 facts=2 duplicates=3 deliveries=2
+--- PASS: TestRepeatAuditBoundaryReplays (0.57s)
+=== RUN   TestRepeatAuditRollbackAtLastArticle
+    validation_test.go:98: rollback on 216th row: catalog unchanged, retry eligible=216
+--- PASS: TestRepeatAuditRollbackAtLastArticle (0.98s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	1.575s
+
+----- overlay -----
+=== RUN   TestReviewReconciliationRecovered
+    independent_review_test.go:38: RunIDs: 1 -> 2 -> 1, report reads run #1, mismatches=0, freeze=<nil>
+--- PASS: TestReviewReconciliationRecovered (0.53s)
+=== RUN   TestReviewRepeatImport
+--- PASS: TestReviewRepeatImport (0.54s)
+=== RUN   TestReviewTrafficQuality
+/api/control/v1/traffic?window=observe&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=window-two&range=window&site=site-a&purpose=ai_search requests 1 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+/api/control/v1/traffic?window=observe&range=1h requests 0 available false buckets 0 lastCheck 2026-09-30T00:00:00Z
+--- PASS: TestReviewTrafficQuality (0.60s)
+=== RUN   TestReviewMachineFormatMismatch
+--- PASS: TestReviewMachineFormatMismatch (0.54s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	2.231s
+
+----- permanent -----
+=== RUN   TestReusedRunBecomesCurrentAndFreezes
+--- PASS: TestReusedRunBecomesCurrentAndFreezes (0.56s)
+=== RUN   TestSharedPhysicalFileKeepsWindowScope
+--- PASS: TestSharedPhysicalFileKeepsWindowScope (0.62s)
+=== RUN   TestImportRejectsConflictingConfigBeforeAndAfterSnapshot
+--- PASS: TestImportRejectsConflictingConfigBeforeAndAfterSnapshot (0.54s)
+=== RUN   TestCleanIdleBucketsAndObservationGaps
+--- PASS: TestCleanIdleBucketsAndObservationGaps (0.56s)
+=== RUN   TestRouteAndWireRepresentationMustAgree
+--- PASS: TestRouteAndWireRepresentationMustAgree (0.53s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	2.834s
+
+----- regressions -----
+=== RUN   TestImportAndWindowCommitAsOneOperation
+--- PASS: TestImportAndWindowCommitAsOneOperation (1.37s)
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/missing-whole-block
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/same-count-substitution
+=== RUN   TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/wrong-publication-time
+--- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites (0.89s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/missing-whole-block (0.00s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/same-count-substitution (0.00s)
+    --- PASS: TestIncompleteOrSubstitutedCorpusRejectedBeforeWrites/wrong-publication-time (0.00s)
+=== RUN   TestReplayOnlyChangesItsOwnWindow
+=== RUN   TestReplayOnlyChangesItsOwnWindow/A-B-B
+=== RUN   TestReplayOnlyChangesItsOwnWindow/A-B-A
+=== RUN   TestReplayOnlyChangesItsOwnWindow/sibling-snapshot
+--- PASS: TestReplayOnlyChangesItsOwnWindow (1.01s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/A-B-B (0.14s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/A-B-A (0.12s)
+    --- PASS: TestReplayOnlyChangesItsOwnWindow/sibling-snapshot (0.10s)
+=== RUN   TestReplayInSeparateFileAndLegacyCountersRemainVisible
+--- PASS: TestReplayInSeparateFileAndLegacyCountersRemainVisible (0.65s)
+=== RUN   TestRegistryRefreshSharesWindowTransaction
+--- PASS: TestRegistryRefreshSharesWindowTransaction (0.64s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	4.590s
+=== RUN   TestMigrateDuplicateLedgerPreservesLegacyReconciliation
+--- PASS: TestMigrateDuplicateLedgerPreservesLegacyReconciliation (0.02s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/store	0.044s
+
+----- tests -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	14.882s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.634s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.083s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.121s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.029s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.153s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	8.921s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.030s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.109s
+ok  	github.com/hashcrab/hashcrab/internal/ops	0.265s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.029s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.069s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.168s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.621s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- race -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	71.084s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	4.057s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.382s
+ok  	github.com/hashcrab/hashcrab/internal/classify	3.092s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.064s
+ok  	github.com/hashcrab/hashcrab/internal/control	3.301s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	31.472s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.048s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.577s
+ok  	github.com/hashcrab/hashcrab/internal/ops	5.018s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.027s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.695s
+ok  	github.com/hashcrab/hashcrab/internal/store	3.618s
+ok  	github.com/hashcrab/hashcrab/internal/stress	8.523s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- stress -----
+{
+  "schema": "ingestion-stress.v1",
+  "coreEvents": 10000,
+  "inserted": 10003,
+  "duplicates": 10,
+  "deadLetters": 11,
+  "collisions": 1,
+  "ingestionFiles": 14,
+  "reconciliationMismatches": 0,
+  "lockPreservedCursor": true,
+  "copytruncateGeneration": 2,
+  "safetyTransitionRows": 1,
+  "databaseIntegrity": "ok",
+  "databaseBytes": 11718656,
+  "elapsedNanoseconds": 3643303500
+}
+
+----- browser -----
+{"result":"PASS","browser":"159.0.8154.59","widths":[390,1440],"states":["empty","unobserved traffic","normal","stale","recovered","frozen report"],"interactions":["HTTPS login","keyboard","mobile menu","filters","back","forward","reload","30-second refresh","disable refresh","pause hidden tab","session expiry notice","logout"]}
+
+----- cli-vs-api -----
+CLI and HTTPS API agree for window A, run 1, SHA-256 a36aa7046d8087b5e19bf79d0f692600a7cdbd097eacf567e3bff4fdf42b7111
+
+----- nginx -----
+api.c4c-lab.example /overview 502
+content-a.example / 200
+content-a.example /robots.txt 200
+agent.content-a.example /.well-known/c4c.json 200
+content-b.example / 200
+content-b.example /robots.txt 200
+agent.content-b.example /.well-known/c4c.json 200
+content-c.example / 200
+content-c.example /robots.txt 200
+agent.content-c.example /.well-known/c4c.json 200
+content-a.example /nginx_status 404
+Active connections: 1 
+Static public and agent hosts served with Control Plane stopped.
+

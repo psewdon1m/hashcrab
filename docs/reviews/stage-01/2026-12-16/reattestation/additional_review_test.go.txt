@@ -1,0 +1,101 @@
+package main
+
+import (
+	"context"
+	"path/filepath"
+	"testing"
+
+	"github.com/hashcrab/hashcrab/internal/aggregate"
+	"github.com/hashcrab/hashcrab/internal/classify"
+	"github.com/hashcrab/hashcrab/internal/corpus"
+	"github.com/hashcrab/hashcrab/internal/events"
+	"github.com/hashcrab/hashcrab/internal/report"
+	"github.com/hashcrab/hashcrab/internal/store"
+)
+
+func TestAttestationIncompleteManifest(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	db, err := store.Open(filepath.Join(t.TempDir(), "empty.sqlite"), 1000)
+	must(t, err)
+	defer db.Close()
+	must(t, db.Migrate(ctx))
+	m := s.manifest
+	block := s.pages("site-a", "machine")[0].StratumID
+	m.Pages = nil
+	for _, p := range s.manifest.Pages {
+		if p.StratumID != block {
+			m.Pages = append(m.Pages, p)
+		}
+	}
+	if len(m.Pages) != 237 {
+		t.Fatalf("bad control: %d", len(m.Pages))
+	}
+	must(t, rehashManifest(&m))
+	err = corpus.Import(ctx, db.DB, s.cfg, m)
+	var snapshots int
+	must(t, db.DB.QueryRow("SELECT COUNT(*) FROM content_snapshots").Scan(&snapshots))
+	t.Logf("import 237 pages with recomputed hash: err=%v snapshots=%d", err, snapshots)
+	if err != nil && snapshots == 0 {
+		must(t, corpus.Import(ctx, db.DB, s.cfg, s.manifest))
+		return
+	}
+	t.Error("a release missing one whole block must fail before writing")
+	if err == nil {
+		must(t, classify.SeedRegistry(ctx, db.DB, s.cfg.Registry))
+		err = corpus.PrepareWindow(ctx, db.DB, s.cfg, "partial", classify.Version, aggregate.Version)
+		var count int
+		must(t, db.DB.QueryRow("SELECT COUNT(*) FROM observation_window_pages WHERE eligible=1").Scan(&count))
+		t.Logf("open window: err=%v eligible=%d, retry with valid release: %v", err, count, corpus.Import(ctx, db.DB, s.cfg, s.manifest))
+	}
+}
+
+func TestAttestationForeignDuplicate(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "primary")
+	must(t, err)
+	defer l.db.Close()
+	m, cfg := s.manifest, l.cfg
+	m.ExperimentID, m.SnapshotVersion = "second-experiment", "second-snapshot"
+	cfg.Experiment.ID, cfg.Experiment.SnapshotVersion = m.ExperimentID, m.SnapshotVersion
+	must(t, rehashManifest(&m))
+	must(t, corpus.Import(ctx, l.db.DB, cfg, m))
+	must(t, corpus.PrepareWindow(ctx, l.db.DB, cfg, "second", classify.Version, aggregate.Version))
+	p := s.pages("site-a", "machine")[0]
+	a, b := s.event(1, 0, 1, p, "content_html"), s.event(2, 0, 1, p, "content_html")
+	b.ExperimentID, b.ContentSnapshotVersion = m.ExperimentID, m.SnapshotVersion
+	first, err := l.ingest(ctx, []events.RawEdgeEvent{a, b})
+	must(t, err)
+	must(t, l.classify(ctx))
+	before, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	next, err := l.ingest(ctx, []events.RawEdgeEvent{b})
+	must(t, err)
+	if first.FileID != next.FileID {
+		t.Fatal("fixture split the log")
+	}
+	must(t, l.classify(ctx))
+	seal := aggregate.Seal(ctx, l.db.DB, l.window, l.now)
+	after, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	_, err = aggregate.Run(ctx, l.db.DB, "second")
+	must(t, err)
+	t.Logf("first window run %d -> %d, freeze=%v", before.RunID, after.RunID, seal)
+	for _, window := range []string{l.window, "second"} {
+		r, err := report.Build(ctx, l.db.DB, window, false)
+		must(t, err)
+		q := r.Observation.Quality
+		t.Logf("%s lines=%d facts=%d duplicates=%d uncertain=%d", window, q.Lines, q.Inserted, q.Duplicates, q.Uncertain)
+		want := 0
+		if window == "second" {
+			want = 1
+		}
+		if q.Duplicates != want || q.Lines != 1+want || q.Inserted != 1 {
+			t.Errorf("wrong attribution for %s", window)
+		}
+	}
+	if seal != nil || before.RunID != after.RunID {
+		t.Error("an exact replay from a different experiment changed the first window")
+	}
+}

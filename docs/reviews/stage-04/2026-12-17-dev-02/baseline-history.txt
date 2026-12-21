@@ -1,0 +1,30 @@
+=== RUN   TestLegacyAssignmentJoinDropsDiscovery
+--- PASS: TestLegacyAssignmentJoinDropsDiscovery (0.00s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.023s
+=== RUN   TestLegacyDomainGateRejectsZeroAdoption
+--- PASS: TestLegacyDomainGateRejectsZeroAdoption (0.00s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/report	0.024s
+=== RUN   TestLegacyExperimentSummaryMultipliesRows
+--- PASS: TestLegacyExperimentSummaryMultipliesRows (0.03s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/control	0.051s
+=== RUN   TestReplayInSeparateFileAndLegacyCountersRemainVisible
+--- PASS: TestReplayInSeparateFileAndLegacyCountersRemainVisible (0.49s)
+=== RUN   TestReusedRunBecomesCurrentAndFreezes
+--- PASS: TestReusedRunBecomesCurrentAndFreezes (0.54s)
+=== RUN   TestImportRejectsConflictingConfigBeforeAndAfterSnapshot
+--- PASS: TestImportRejectsConflictingConfigBeforeAndAfterSnapshot (0.55s)
+=== RUN   TestSiteReachAndHistoricalReport
+=== RUN   TestSiteReachAndHistoricalReport/historical=false
+=== RUN   TestSiteReachAndHistoricalReport/historical=true
+--- PASS: TestSiteReachAndHistoricalReport (1.34s)
+    --- PASS: TestSiteReachAndHistoricalReport/historical=false (0.49s)
+    --- PASS: TestSiteReachAndHistoricalReport/historical=true (0.84s)
+=== RUN   TestObservationCutAndFreeze
+--- PASS: TestObservationCutAndFreeze (0.63s)
+=== RUN   TestReplayManifestAndImmutableWindow
+--- PASS: TestReplayManifestAndImmutableWindow (0.58s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	4.147s

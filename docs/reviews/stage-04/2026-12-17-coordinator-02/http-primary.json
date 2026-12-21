@@ -1,0 +1,52 @@
+{
+  "routes": 855,
+  "identicalBodies": 81,
+  "forbidden": 442,
+  "conditional": 855,
+  "compressed": 846,
+  "redirects": 324,
+  "agentHostFiles": 4,
+  "hostMismatch": 421,
+  "unknownSniRejected": true,
+  "markerRedacted": true,
+  "readerStaticFallback": true,
+  "controlLogin": 200,
+  "intake": {
+    "public": 4024,
+    "accepted": 4024,
+    "classified": 4024,
+    "rejected": 0,
+    "public404": 445,
+    "control200": 1,
+    "rejectedHost": 1,
+    "scope": "OBSERVED",
+    "decision": "INSUFFICIENT_DATA",
+    "deltaPp": 0,
+    "observerRecovered": true
+  },
+  "indexKeyStatus": 200,
+  "readerLogRedacted": true,
+  "panelStaticFallback": true,
+  "costs": {
+    "v0": {
+      "requests": 144,
+      "cpuUsec": 169173,
+      "memoryBytes": 34373632,
+      "peakMemoryBytes": 65720320,
+      "wireBytes": 248102,
+      "p50Ms": 5.7417,
+      "p95Ms": 7.3385,
+      "p99Ms": 8.5426
+    },
+    "v1": {
+      "requests": 144,
+      "cpuUsec": 189089,
+      "memoryBytes": 33521664,
+      "peakMemoryBytes": 65720320,
+      "wireBytes": 347322,
+      "p50Ms": 6.3928,
+      "p95Ms": 10.1324,
+      "p99Ms": 11.9548
+    }
+  }
+}

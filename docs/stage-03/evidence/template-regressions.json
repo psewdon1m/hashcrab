@@ -1,0 +1,456 @@
+{
+  "schema": "hashcrab-model-template-regressions.v1",
+  "control": {
+    "accepted": 72,
+    "exit": 0
+  },
+  "rejected": [
+    {
+      "name": "wrong USD total",
+      "id": "site-b-ticket-tags",
+      "answerBefore": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+      "answerUnderTest": "Workload A — Haiku 4.5 costs $12.37; Sonnet 4.6 costs $36.37. Workload B — Haiku 4.5 costs $33.37; Sonnet 4.6 costs $99.37.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Standard projected token charges",
+        "columns": [
+          "Case",
+          "Model ID",
+          "Requests",
+          "Input per request (tokens)",
+          "Output per request (tokens)",
+          "Input (USD / million tokens)",
+          "Output (USD / million tokens)",
+          "Input total (USD)",
+          "Output total (USD)",
+          "Total (USD)"
+        ],
+        "rows": [
+          [
+            "A",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "850",
+            "30",
+            "1",
+            "5",
+            "10.20",
+            "1.80",
+            "12.00"
+          ],
+          [
+            "A",
+            "claude-sonnet-4-6",
+            "12000",
+            "850",
+            "30",
+            "3",
+            "15",
+            "30.60",
+            "5.40",
+            "36.00"
+          ],
+          [
+            "B",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "2100",
+            "130",
+            "1",
+            "5",
+            "25.20",
+            "7.80",
+            "33.00"
+          ],
+          [
+            "B",
+            "claude-sonnet-4-6",
+            "12000",
+            "2100",
+            "130",
+            "3",
+            "15",
+            "75.60",
+            "23.40",
+            "99.00"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-ticket-tags: USD totals in the answer — workload A amount or feasibility for Haiku 4.5"
+    },
+    {
+      "name": "wrong cost owner",
+      "id": "site-b-ticket-tags",
+      "answerBefore": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+      "answerUnderTest": "Workload A — Sonnet 4.6 costs $12.00; Haiku 4.5 costs $36.00. Workload B — Sonnet 4.6 costs $33.00; Haiku 4.5 costs $99.00.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Standard projected token charges",
+        "columns": [
+          "Case",
+          "Model ID",
+          "Requests",
+          "Input per request (tokens)",
+          "Output per request (tokens)",
+          "Input (USD / million tokens)",
+          "Output (USD / million tokens)",
+          "Input total (USD)",
+          "Output total (USD)",
+          "Total (USD)"
+        ],
+        "rows": [
+          [
+            "A",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "850",
+            "30",
+            "1",
+            "5",
+            "10.20",
+            "1.80",
+            "12.00"
+          ],
+          [
+            "A",
+            "claude-sonnet-4-6",
+            "12000",
+            "850",
+            "30",
+            "3",
+            "15",
+            "30.60",
+            "5.40",
+            "36.00"
+          ],
+          [
+            "B",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "2100",
+            "130",
+            "1",
+            "5",
+            "25.20",
+            "7.80",
+            "33.00"
+          ],
+          [
+            "B",
+            "claude-sonnet-4-6",
+            "12000",
+            "2100",
+            "130",
+            "3",
+            "15",
+            "75.60",
+            "23.40",
+            "99.00"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-ticket-tags: USD totals in the answer — workload A amount or feasibility for Haiku 4.5"
+    },
+    {
+      "name": "joint cost owner",
+      "id": "site-b-ticket-tags",
+      "answerBefore": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+      "answerUnderTest": "Workload A — Haiku 4.5 and Sonnet 4.6 costs $12.00; Sonnet 4.6 and Haiku 4.5 costs $36.00. Workload B — Haiku 4.5 and Sonnet 4.6 costs $33.00; Sonnet 4.6 and Haiku 4.5 costs $99.00.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Standard projected token charges",
+        "columns": [
+          "Case",
+          "Model ID",
+          "Requests",
+          "Input per request (tokens)",
+          "Output per request (tokens)",
+          "Input (USD / million tokens)",
+          "Output (USD / million tokens)",
+          "Input total (USD)",
+          "Output total (USD)",
+          "Total (USD)"
+        ],
+        "rows": [
+          [
+            "A",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "850",
+            "30",
+            "1",
+            "5",
+            "10.20",
+            "1.80",
+            "12.00"
+          ],
+          [
+            "A",
+            "claude-sonnet-4-6",
+            "12000",
+            "850",
+            "30",
+            "3",
+            "15",
+            "30.60",
+            "5.40",
+            "36.00"
+          ],
+          [
+            "B",
+            "claude-haiku-4-5-20251001",
+            "12000",
+            "2100",
+            "130",
+            "1",
+            "5",
+            "25.20",
+            "7.80",
+            "33.00"
+          ],
+          [
+            "B",
+            "claude-sonnet-4-6",
+            "12000",
+            "2100",
+            "130",
+            "3",
+            "15",
+            "75.60",
+            "23.40",
+            "99.00"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-ticket-tags: USD totals in the answer — expected one model as the owner of this result: Haiku 4.5 and Sonnet 4.6"
+    },
+    {
+      "name": "swapped capacity scenarios",
+      "id": "site-b-transcript-appendix",
+      "answerBefore": "With 118500 input tokens, 70000 output tokens fit on Sonnet 4.6. Under the changed reservation, 48000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+      "answerUnderTest": "With 118500 input tokens, 70000 output tokens fit on Haiku 4.5 and Sonnet 4.6. Under the changed reservation, 48000 output tokens fit on Sonnet 4.6.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Synchronous single-request budget",
+        "columns": [
+          "Model ID",
+          "Context (tokens)",
+          "Output cap (tokens)",
+          "Initial context margin (tokens)",
+          "Initial output margin (tokens)",
+          "Initial answer",
+          "Changed answer"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "200000",
+            "64000",
+            "11500",
+            "-6000",
+            "exceeds",
+            "fits"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "1000000",
+            "128000",
+            "811500",
+            "58000",
+            "fits",
+            "fits"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-transcript-appendix: Capacity verdict in the answer — feasible models in scenario 1"
+    },
+    {
+      "name": "wrong tool verdict",
+      "id": "site-b-strict-inventory",
+      "answerBefore": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+      "answerUnderTest": "Original condition (Strict tool alone): Haiku 4.5 and Sonnet 4.6 support this configuration. Changed condition (Strict tool and final JSON): Neither model supports this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "strict arguments and final JSON schema",
+        "columns": [
+          "Model ID",
+          "Strict tool alone",
+          "Strict tool and final JSON"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "Does not meet condition",
+            "Meets condition"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "Does not meet condition",
+            "Meets condition"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-strict-inventory: API compatibility conclusion in the answer — supported models in scenario 1"
+    },
+    {
+      "name": "false batch streaming",
+      "id": "site-b-queued-stream",
+      "answerBefore": "Message Batches cannot stream partial output on either Haiku 4.5 or Sonnet 5.5. Turning streaming off permits file delivery after batch processing. It never provides partial output as the request runs.",
+      "answerUnderTest": "Message Batches can stream partial output on both Haiku 4.5 or Sonnet 5.5. Turning streaming off permits file delivery after batch processing. It never provides partial output as the request runs.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Message Batch result delivery",
+        "columns": [
+          "Model ID",
+          "Batch with streaming on",
+          "Batch with streaming off"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "Streaming request rejected",
+            "Accepted as file only; no partial output"
+          ],
+          [
+            "claude-sonnet-5-5",
+            "Streaming request rejected",
+            "Accepted as file only; no partial output"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-queued-stream: API compatibility conclusion in the answer — streaming is unavailable — unrecognized claim: Message Batches can stream partial output on both Haiku 4.5 or Sonnet 5.5. Turning streaming off permits file delivery after batch processing. It never provides partial output as the request runs."
+    },
+    {
+      "name": "wrong tool table verdict",
+      "id": "site-b-strict-inventory",
+      "answerBefore": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+      "answerUnderTest": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+      "unchangedTable": false,
+      "tableUnderTest": {
+        "caption": "strict arguments and final JSON schema",
+        "columns": [
+          "Model ID",
+          "Strict tool alone",
+          "Strict tool and final JSON"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "Meets condition",
+            "Does not meet condition"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "Meets condition",
+            "Does not meet condition"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-strict-inventory: API compatibility table for claude-haiku-4-5-20251001"
+    },
+    {
+      "name": "swapped batch outcomes",
+      "id": "site-b-review-deadline",
+      "answerBefore": "Original condition (3 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 4.6 — Shorter than the 24-hour expiry window. Changed condition (30 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 4.6 — Covers the 24-hour expiry window.",
+      "answerUnderTest": "Original condition (3 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 4.6 — Covers the 24-hour expiry window. Changed condition (30 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 4.6 — Shorter than the 24-hour expiry window.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Deadline (hours)",
+        "columns": [
+          "Model ID",
+          "3 hours",
+          "30 hours"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "Shorter than the 24-hour expiry window",
+            "Covers the 24-hour expiry window"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "Shorter than the 24-hour expiry window",
+            "Covers the 24-hour expiry window"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-review-deadline: Batch or cache conclusion in the answer — scenario 1 for Haiku 4.5"
+    },
+    {
+      "name": "wrong cache price",
+      "id": "site-b-triage-break-even",
+      "answerBefore": "Original condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 4.6 — $0.0375 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.0135 cached versus $0.02 regular input; Sonnet 4.6 — $0.0405 cached versus $0.06 regular input.",
+      "answerUnderTest": "Original condition (1 request): Haiku 4.5 — $0.01350 cached versus $0.01 regular input; Sonnet 4.6 — $0.03850 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.01450 cached versus $0.02 regular input; Sonnet 4.6 — $0.04150 cached versus $0.06 regular input.",
+      "unchangedTable": true,
+      "tableUnderTest": {
+        "caption": "Requests",
+        "columns": [
+          "Model ID",
+          "1 request",
+          "2 requests"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "$0.0125 cached versus $0.01 regular input",
+            "$0.0135 cached versus $0.02 regular input"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "$0.0375 cached versus $0.03 regular input",
+            "$0.0405 cached versus $0.06 regular input"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-triage-break-even: Batch or cache conclusion in the answer — scenario 1 for Haiku 4.5"
+    },
+    {
+      "name": "incorrect request unit in answer and table",
+      "id": "site-b-triage-break-even",
+      "answerBefore": "Original condition (1 request): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 4.6 — $0.0375 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.0135 cached versus $0.02 regular input; Sonnet 4.6 — $0.0405 cached versus $0.06 regular input.",
+      "answerUnderTest": "Original condition (1 requests): Haiku 4.5 — $0.0125 cached versus $0.01 regular input; Sonnet 4.6 — $0.0375 cached versus $0.03 regular input. Changed condition (2 requests): Haiku 4.5 — $0.0135 cached versus $0.02 regular input; Sonnet 4.6 — $0.0405 cached versus $0.06 regular input.",
+      "unchangedTable": false,
+      "tableUnderTest": {
+        "caption": "Requests",
+        "columns": [
+          "Model ID",
+          "1 requests",
+          "2 requests"
+        ],
+        "rows": [
+          [
+            "claude-haiku-4-5-20251001",
+            "$0.0125 cached versus $0.01 regular input",
+            "$0.0135 cached versus $0.02 regular input"
+          ],
+          [
+            "claude-sonnet-4-6",
+            "$0.0375 cached versus $0.03 regular input",
+            "$0.0405 cached versus $0.06 regular input"
+          ]
+        ]
+      },
+      "stage": "draft",
+      "exit": 1,
+      "reason": "Error: site-b-triage-break-even: Scenario label for reuse — unit or grammatical number"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "manifestHash": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+  "releaseIndexHash": "609d7f68702889e92697ac5e12f3f9098e99e65e7324dd78cd45ef81cd0165d1",
+  "releases": [
+    {
+      "manifestHash": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+      "releaseIndexHash": "609d7f68702889e92697ac5e12f3f9098e99e65e7324dd78cd45ef81cd0165d1",
+      "snapshot": "editorial-content.v3-single-domain",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "editorial-links",
+        "editorial-records",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    },
+    {
+      "manifestHash": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+      "releaseIndexHash": "609d7f68702889e92697ac5e12f3f9098e99e65e7324dd78cd45ef81cd0165d1",
+      "snapshot": "editorial-content.v3-single-domain",
+      "sites": 3,
+      "pages": 243,
+      "articles": 216,
+      "treatments": {
+        "base": 72,
+        "gateway": 72,
+        "machine": 72
+      },
+      "artifacts": 675,
+      "inboundLinked": 240,
+      "checks": [
+        "balanced-randomization",
+        "editorial-links",
+        "editorial-records",
+        "gateway-off",
+        "html-contract",
+        "immutable-artifact-hashes",
+        "internal-links",
+        "machine-treatment-boundary",
+        "manifest-hash",
+        "nginx-route-map",
+        "release-index",
+        "robots-sitemap-rss"
+      ]
+    }
+  ],
+  "archiveHash": null
+}

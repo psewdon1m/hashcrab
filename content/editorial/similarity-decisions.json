@@ -1,0 +1,28 @@
+[
+  {
+    "first": "site-c-albuquerque-07-shift",
+    "second": "site-c-albuquerque-08-temperature",
+    "firstHash": "5b27fa6a9e4c124f075a9da5cdc4159e8c8ee737b2a89c6ec520c74262f68b41",
+    "secondHash": "5440a72361dd1143d98b3dde8b3791babdffb2b854d3a96f7ac825523704fe51",
+    "scores": [
+      0.2834008097165992,
+      0.2600896860986547,
+      0,
+      0.9111111111111111
+    ],
+    "reason": "The station and two months coincide. The seasonal question measures precipitation changes from July to August (-0.33 in and -0.4 threshold days). The temperature question measures August against the annual temperature peak (76.9 °F, or 2.0 °F below the July peak). The results use different NOAA columns and support different decisions."
+  },
+  {
+    "first": "site-c-tucson-06-shift",
+    "second": "site-c-tucson-07-rain-days",
+    "firstHash": "a8345d687cb0255ed1e3dea370b64a470c6e6282252a400608489a841a6f8833",
+    "secondHash": "12e30e511bd965f0698edfbc5465db8b6014671d0580a24a7d4278af209a0503",
+    "scores": [
+      0.23920265780730898,
+      0.21641791044776118,
+      0,
+      0.7543859649122807
+    ],
+    "reason": "The seasonal question sums June–August precipitation (4.42 in) and divides by the annual total (41.7%). The wet-day question compares July with August (-0.23 in and -0.3 threshold days). They share July and August source rows; the observations, time window and calculation are distinct."
+  }
+]

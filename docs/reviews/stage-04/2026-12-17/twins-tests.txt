@@ -1,0 +1,66 @@
+=== RUN   TestIndexNowRetriesWithoutReplayingAcceptedRows
+--- PASS: TestIndexNowRetriesWithoutReplayingAcceptedRows (2.75s)
+=== RUN   TestPublishedPairsThroughEventIntake
+=== RUN   TestPublishedPairsThroughEventIntake/empty
+=== RUN   TestPublishedPairsThroughEventIntake/v1_only
+=== RUN   TestPublishedPairsThroughEventIntake/v0_only
+=== RUN   TestPublishedPairsThroughEventIntake/both_all
+=== RUN   TestPublishedPairsThroughEventIntake/one_provider
+=== RUN   TestPublishedPairsThroughEventIntake/union23
+=== RUN   TestPublishedPairsThroughEventIntake/discordant7
+=== RUN   TestPublishedPairsThroughEventIntake/union24_discordant8
+=== RUN   TestPublishedPairsThroughEventIntake/difference7
+=== RUN   TestPublishedPairsThroughEventIntake/difference8
+=== RUN   TestPublishedPairsThroughEventIntake/equal
+=== RUN   TestPublishedPairsThroughEventIntake/example
+=== RUN   TestPublishedPairsThroughEventIntake/swapped
+=== RUN   TestPublishedPairsThroughEventIntake/invalid_overrides
+--- PASS: TestPublishedPairsThroughEventIntake (10.48s)
+    --- PASS: TestPublishedPairsThroughEventIntake/empty (0.58s)
+    --- PASS: TestPublishedPairsThroughEventIntake/v1_only (0.57s)
+    --- PASS: TestPublishedPairsThroughEventIntake/v0_only (0.57s)
+    --- PASS: TestPublishedPairsThroughEventIntake/both_all (0.62s)
+    --- PASS: TestPublishedPairsThroughEventIntake/one_provider (0.60s)
+    --- PASS: TestPublishedPairsThroughEventIntake/union23 (0.60s)
+    --- PASS: TestPublishedPairsThroughEventIntake/discordant7 (0.57s)
+    --- PASS: TestPublishedPairsThroughEventIntake/union24_discordant8 (0.61s)
+    --- PASS: TestPublishedPairsThroughEventIntake/difference7 (0.58s)
+    --- PASS: TestPublishedPairsThroughEventIntake/difference8 (0.57s)
+    --- PASS: TestPublishedPairsThroughEventIntake/equal (0.59s)
+    --- PASS: TestPublishedPairsThroughEventIntake/example (0.67s)
+    --- PASS: TestPublishedPairsThroughEventIntake/swapped (0.61s)
+    --- PASS: TestPublishedPairsThroughEventIntake/invalid_overrides (0.61s)
+=== RUN   TestDryRunIndexQueueUsesOnlyPublishedV1
+--- PASS: TestDryRunIndexQueueUsesOnlyPublishedV1 (2.81s)
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/relative_link
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/visible_value
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/source
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/calculation_version
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/page_ID
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/pair_ID
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/content_hash
+=== RUN   TestPublishedPairRejectsEditedInventoryAndBindings/duplicate_source
+--- PASS: TestPublishedPairRejectsEditedInventoryAndBindings (2.75s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/relative_link (0.09s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/visible_value (0.08s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/source (0.08s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/calculation_version (0.02s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/page_ID (0.02s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/pair_ID (0.02s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/content_hash (0.02s)
+    --- PASS: TestPublishedPairRejectsEditedInventoryAndBindings/duplicate_source (0.02s)
+=== RUN   TestExplicitTwinsHostRolesRejectMisconfigurations
+=== RUN   TestExplicitTwinsHostRolesRejectMisconfigurations/missing
+=== RUN   TestExplicitTwinsHostRolesRejectMisconfigurations/mixed
+=== RUN   TestExplicitTwinsHostRolesRejectMisconfigurations/unlisted
+=== RUN   TestExplicitTwinsHostRolesRejectMisconfigurations/duplicate
+--- PASS: TestExplicitTwinsHostRolesRejectMisconfigurations (0.00s)
+    --- PASS: TestExplicitTwinsHostRolesRejectMisconfigurations/missing (0.00s)
+    --- PASS: TestExplicitTwinsHostRolesRejectMisconfigurations/mixed (0.00s)
+    --- PASS: TestExplicitTwinsHostRolesRejectMisconfigurations/unlisted (0.00s)
+    --- PASS: TestExplicitTwinsHostRolesRejectMisconfigurations/duplicate (0.00s)
+=== RUN   TestExternalInspectionFixtureAndLocalImport
+--- PASS: TestExternalInspectionFixtureAndLocalImport (2.63s)
+PASS
+ok  	github.com/hashcrab/hashcrab/internal/twins	21.449s

@@ -1,0 +1,46 @@
+HashCrab, повторная локальная приёмка этапа 1 после R1–R5
+16 декабря 2026 года, Стамбул. Go 1.27.0.
+
+Windows amd64
+  go test -mod=readonly -count=1 ./...                  PASS
+  go vet -mod=readonly ./...                            PASS
+  go run ./cmd/hashcrab stress --events 10000 --chunk 1000
+    coreEvents=10000, inserted=10003, duplicates=10, deadLetters=11, collisions=1
+    reconciliationMismatches=0, lockPreservedCursor=true, copytruncateGeneration=2
+    databaseIntegrity=ok
+  Полный вывод: windows-review.txt.
+
+Linux amd64, golang:1.27-bookworm, Docker с отключённой сетью
+  go test -mod=readonly -race -count=1 ./...             PASS
+  Полный вывод: linux-review-race.txt.
+  Тест официальных реестров с внешней сетью относится к отдельному прогону.
+
+Независимое ревью
+  До исправлений исходный overlay дал 4 FAIL.
+  После исправлений тот же overlay дал 4 PASS. Вывод: review-overlay.txt.
+  Пять постоянных регрессий входят в общий набор.
+
+M12
+  Тестовый выпуск, генерация и --root с lab.yaml.
+  Хеш манифеста 3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8.
+  A, A_only_machine, A_without_gateway, B, B_domain_1, B_empty, B_only_base,
+  B_pages_29, B_pairs_99, B_providers_2, C: PASS.
+  Все 704 хеша файлов готового тестового выпуска совпали. Вывод: scenarios-and-load.json.
+  Промежуточный редакционный выпуск, --root с lab.editorial.yaml.
+  Хеш манифеста 8fa3ad24db165b32f13c44d9a5b6a4552f167db35e4cd166eb320388b71df4f8.
+  Те же 11 сценариев и вариантов прошли. Все 705 хешей совпали. Вывод: review-editorial.json.
+
+M06, M09 и M10
+  Штатный CLI report --persist и авторизованный HTTPS API дали одинаковый снимок окна A.
+  Вывод: cli-review.txt.
+  Chrome 159.0.8154.59, 390 и 1440 px, девять снимков. Вывод: browser/browser.json.
+  Nginx 1.28.3 отдал public и agent routes без Control Plane. Вывод: nginx-smoke.txt.
+
+M11, Windows amd64, AMD Ryzen 7 5700X, 16 логических CPU, 63,9 ГиБ RAM
+  100000 исторических фактов, 200 принятых через JSONL при нагрузке.
+  По 20 запросов к обзору и трафику.
+  p95 обзора 588 мс, максимум 7454 байта.
+  p95 трафика 2010 мс, максимум 22270 байт.
+  Время 46,541 с. Ноль потерь, 5xx, таймаутов и необработанных SQLITE_BUSY.
+  Точные значения: scenarios-and-load.json.
+

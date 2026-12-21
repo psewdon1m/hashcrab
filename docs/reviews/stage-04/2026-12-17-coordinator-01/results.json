@@ -1,0 +1,473 @@
+{
+  "devInventory": {
+    "entries": 28,
+    "mismatches": [],
+    "unlisted": []
+  },
+  "independentInventory": {
+    "entries": 4170,
+    "mismatches": [],
+    "unlisted": []
+  },
+  "m12": {
+    "hash": "fe24e691cca0f7cd4c84a71f7c144bdfddd7f0e29ca838e323bc0afea974cc8b",
+    "cases": {
+      "A": "PASS",
+      "A_only_machine": "PASS",
+      "A_without_gateway": "PASS",
+      "B": "PASS",
+      "B_empty": "PASS",
+      "B_only_base": "PASS",
+      "B_pages_29": "PASS",
+      "B_pairs_99": "PASS",
+      "B_providers_2": "PASS",
+      "B_site_1": "PASS",
+      "C": "PASS",
+      "M11": "PASS"
+    }
+  },
+  "stage03": true,
+  "developerManual": [
+    {
+      "id": "S01",
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "status": "PASS"
+    },
+    {
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "status": "PASS"
+    },
+    {
+      "id": "S08",
+      "status": "PASS"
+    },
+    {
+      "id": "S09",
+      "status": "PASS"
+    },
+    {
+      "id": "S10",
+      "status": "PASS"
+    },
+    {
+      "id": "S11",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "status": "PASS"
+    },
+    {
+      "id": "S13",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S14",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S15",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S16",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S17",
+      "status": "BLOCKED"
+    }
+  ],
+  "developerAuto": [
+    {
+      "id": "S01",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S08",
+      "status": "PASS"
+    },
+    {
+      "id": "S09",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S10",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S11",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S13",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S14",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S15",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S16",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S17",
+      "status": "BLOCKED"
+    }
+  ],
+  "replay": [
+    {
+      "id": "S01",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S08",
+      "status": "PASS"
+    },
+    {
+      "id": "S09",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S10",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S11",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "status": "PASS"
+    },
+    {
+      "id": "S13",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S14",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S15",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S16",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S17",
+      "status": "BLOCKED"
+    }
+  ],
+  "changedAutoChecks": [
+    "S12"
+  ],
+  "replayCoverage": 14,
+  "devArchiveSha256": "560abb7354ed334d11ec101be4ed0ae05133164975d59f3f16f3a5e4ca0a80a5",
+  "replayArchiveSha256": "560abb7354ed334d11ec101be4ed0ae05133164975d59f3f16f3a5e4ca0a80a5",
+  "replayVerification": {
+    "manifestHash": "7cfeb7b7a6fd7f50a66faaf5e7bcdb401d4acd14d96e989ccd404b5a95cf8e1b",
+    "planSha256": "c35ab06f3189860b8ec635d93eb28b08df622cbd27d239ec64019a6f06759311",
+    "html": 324,
+    "articleInstances": 288,
+    "sourceRecords": 216,
+    "machineRepresentations": 504,
+    "identicalBodies": 81,
+    "identicalArticles": 72,
+    "fragments": 270,
+    "routes": 855
+  },
+  "primary": {
+    "routes": 855,
+    "identicalBodies": 81,
+    "forbidden": 442,
+    "conditional": 855,
+    "compressed": 846,
+    "redirects": 324,
+    "agentHostFiles": 4,
+    "hostMismatch": 421,
+    "unknownSniRejected": true,
+    "markerRedacted": true,
+    "readerStaticFallback": true,
+    "controlLogin": 200
+  },
+  "alternate": {
+    "routes": 855,
+    "identicalBodies": 81,
+    "forbidden": 442,
+    "conditional": 855,
+    "compressed": 846,
+    "redirects": 324,
+    "agentHostFiles": 4,
+    "hostMismatch": 421,
+    "unknownSniRejected": true,
+    "markerRedacted": true,
+    "readerStaticFallback": false,
+    "controlLogin": 200,
+    "lifecycleChecks": 10
+  },
+  "mcp": {
+    "sdk": "@modelcontextprotocol/client@2.5.0",
+    "version": "2026-07-28",
+    "publications": 72,
+    "fragments": 270,
+    "resources": 345,
+    "toolCount": 4,
+    "pagination": 7,
+    "negativeChecks": 9,
+    "withdrawnIds": 0,
+    "throttled": 80,
+    "recovered": true,
+    "extraction": {
+      "v1HTML": {
+        "passed": 72,
+        "reads": 72,
+        "bytes": 659796
+      },
+      "v0HTML": {
+        "passed": 72,
+        "reads": 72,
+        "bytes": 422898
+      },
+      "evidence": {
+        "passed": 72,
+        "reads": 72,
+        "bytes": 2218664
+      },
+      "mcp": {
+        "passed": 72,
+        "reads": 342,
+        "bytes": 3151618
+      }
+    },
+    "requests": 1172,
+    "responseBytes": 8268360
+  },
+  "panels": {
+    "anonymousApi": 401,
+    "authenticatedRoles": [
+      "Owner",
+      "ReadOnly"
+    ],
+    "rows": 72,
+    "csvRows": 72,
+    "pairNavigation": true,
+    "emptyTraffic": true,
+    "widths": [
+      390,
+      1440
+    ]
+  },
+  "browser": {
+    "screenshots": 2,
+    "visibleTextIdentical": true,
+    "javascriptEnabled": false,
+    "viewports": [
+      1440
+    ],
+    "conditions": {
+      "latencyMs": 35,
+      "downloadBytesPerSecond": 1000000,
+      "cpuSlowdown": 4
+    },
+    "coldLoads": 720,
+    "p75": {
+      "v0": {
+        "firstByte": 35.099999994039536,
+        "html": 8682,
+        "wire": 1779,
+        "load": 87.30000001192093,
+        "lcp": 160,
+        "cls": 0,
+        "lcpSamples": 7
+      },
+      "v1": {
+        "firstByte": 35.099999994039536,
+        "html": 11974,
+        "wire": 2448,
+        "load": 88.2000000178814,
+        "lcp": 148,
+        "cls": 0,
+        "lcpSamples": 9
+      }
+    },
+    "latencyBudgetPassed": true
+  },
+  "nginxLogSample": {
+    "FileID": 1,
+    "Generation": 1,
+    "Lines": 4304,
+    "Inserted": 4302,
+    "Duplicates": 0,
+    "DeadLetters": 2,
+    "Collisions": 0,
+    "Offset": 2919527,
+    "PartialLine": false
+  },
+  "probes": {
+    "pages": {
+      "bodyMatches": 81,
+      "approvedArticles": 72,
+      "articlesWithSameTitleAndDescription": 72,
+      "firstExample": "/articles/site-c-albuquerque-07-shift/",
+      "sameTitleAcrossTwins": 72,
+      "llmsArticles": 72,
+      "missingTrustPages": [
+        "/automation-policy/"
+      ]
+    },
+    "mapping": {
+      "repeatImportExit": 0,
+      "metricExit": 0,
+      "decision": "INSUFFICIENT_DATA",
+      "incorrectRows": 1
+    },
+    "outsidePeriod": {
+      "windowStart": "2027-01-15T00:00:00Z",
+      "sourcePeriod": [
+        "2000-01-01",
+        "2000-01-02"
+      ],
+      "importExit": 0
+    },
+    "logInput": "captured-local-nginx",
+    "articleOnly": {
+      "lines": 1,
+      "inserted": 1,
+      "rejected": [],
+      "scope": "OBSERVED",
+      "decision": "INSUFFICIENT_DATA"
+    },
+    "articleAndAdmin": {
+      "lines": 2,
+      "inserted": 1,
+      "rejected": [
+        {
+          "reason": "MISSING_FIELD: siteId"
+        }
+      ],
+      "scope": "DEGRADED",
+      "decision": "INVALID"
+    },
+    "listPublications": {
+      "limit": {
+        "maximum": 36,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cases": [
+        {
+          "args": {},
+          "status": 200,
+          "items": 7
+        },
+        {
+          "args": {
+            "limit": 1
+          },
+          "status": 200,
+          "items": 1
+        },
+        {
+          "args": {
+            "limit": 0
+          },
+          "status": 200,
+          "items": 7
+        },
+        {
+          "args": {
+            "limit": null
+          },
+          "status": 200,
+          "items": 7
+        },
+        {
+          "args": {
+            "limit": 37
+          },
+          "status": 400,
+          "code": -32602
+        }
+      ]
+    }
+  }
+}

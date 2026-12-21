@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hashcrab.invalid/corpus-manifest.v1.schema.json",
+  "title": "Hashcrab immutable corpus manifest v1",
+  "type": "object",
+  "required": ["schema", "experimentId", "protocolVersion", "seedVersion", "generatorVersion", "snapshotVersion", "plannedPublishedAt", "llmsTxtEnabled", "sites", "pages", "manifestHash"],
+  "properties": {
+    "schema": {"const": "corpus-manifest.v1"},
+    "experimentId": {"type": "string", "minLength": 1},
+    "protocolVersion": {"type": "string", "minLength": 1},
+    "seedVersion": {"type": "string", "minLength": 1},
+    "generatorVersion": {"type": "string", "minLength": 1},
+    "snapshotVersion": {"type": "string", "minLength": 1},
+    "plannedPublishedAt": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "llmsTxtEnabled": {"type": "boolean"},
+    "sites": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/site"}},
+    "pages": {"type": "array", "minItems": 243, "maxItems": 243, "items": {"$ref": "#/$defs/page"}},
+    "manifestHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "$defs": {
+    "site": {
+      "type": "object",
+      "required": ["id", "name", "topicType", "language", "publicHostname", "agentHostname", "author"],
+      "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "topicType": {"type": "string"},
+        "language": {"type": "string"}, "publicHostname": {"type": "string"},
+        "agentHostname": {"type": "string"}, "author": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "required": ["id", "siteId", "stableId", "canonicalPath", "canonicalUrl", "pageType", "title", "description", "publishedAt", "contentModifiedAt", "canonicalHash", "artifacts"],
+      "properties": {
+        "id": {"type": "string"}, "siteId": {"type": "string"}, "stableId": {"type": "string"},
+        "canonicalPath": {"type": "string", "pattern": "^/"}, "canonicalUrl": {"type": "string", "pattern": "^https://"},
+        "hubId": {"type": "string"}, "pageType": {"enum": ["home", "hub", "article", "trust"]},
+        "complexityTier": {"enum": ["low", "medium", "high"]}, "publicationBatch": {"type": "string"},
+        "title": {"type": "string"}, "description": {"type": "string"},
+        "treatmentId": {"enum": ["base", "machine", "gateway"]}, "stratumId": {"type": "string"},
+        "assignmentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "publishedAt": {"type": "string", "format": "date-time"}, "contentModifiedAt": {"type": "string", "format": "date-time"},
+        "canonicalHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "artifacts": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

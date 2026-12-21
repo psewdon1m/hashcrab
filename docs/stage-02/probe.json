@@ -1,0 +1,1982 @@
+{
+  "phase": "stage-02-proposal",
+  "date": "2026-12-16",
+  "web": {
+    "provider": "MDN Browser Compatibility Data",
+    "license": "CC0-1.0",
+    "timestamp": "2026-12-10T14:22:00.510Z",
+    "version": "8.1.13",
+    "source": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-8.1.13.tgz",
+    "archiveSHA256": "de2b65fdcaed8d3bac82339f83448fd518e5d90636ceabb8253ad22a6e3a446b",
+    "dataSHA256": "33763b653985fca76f8058703357642a8b0c02fa573aa3bf01752744fff045eb",
+    "browsers": [
+      "chrome",
+      "firefox",
+      "safari",
+      "safari_ios"
+    ],
+    "eligiblePaths": {
+      "api": 5427,
+      "html": 311,
+      "css": 2504,
+      "javascript": 1246
+    },
+    "uniqueVersionProfiles": 1854,
+    "samples": [
+      {
+        "id": "modal",
+        "inputs": {
+          "html.elements.dialog": [
+            "37",
+            "98",
+            "15.4",
+            "15.4"
+          ],
+          "api.HTMLDialogElement.showModal": [
+            "37",
+            "98",
+            "15.4",
+            "15.4"
+          ],
+          "html.global_attributes.inert": [
+            "102",
+            "112",
+            "15.5",
+            "15.5"
+          ],
+          "css.selectors.has": [
+            "105",
+            "121",
+            "15.4",
+            "15.4"
+          ]
+        },
+        "thresholds": [
+          "105",
+          "121",
+          "15.5",
+          "15.5"
+        ]
+      },
+      {
+        "id": "card",
+        "inputs": {
+          "css.properties.container-type": [
+            "105",
+            "110",
+            "16",
+            "16"
+          ],
+          "css.at-rules.container": [
+            "105",
+            "110",
+            "16",
+            "16"
+          ],
+          "css.properties.text-wrap.balance": [
+            "114",
+            "121",
+            "17.5",
+            "17.5"
+          ]
+        },
+        "thresholds": [
+          "114",
+          "121",
+          "17.5",
+          "17.5"
+        ]
+      },
+      {
+        "id": "popover",
+        "inputs": {
+          "api.HTMLElement.showPopover": [
+            "114",
+            "125",
+            "17",
+            "17"
+          ],
+          "css.selectors.popover-open": [
+            "114",
+            "125",
+            "17",
+            "17"
+          ],
+          "html.global_attributes.popover": [
+            "114",
+            "125",
+            "17",
+            "17"
+          ]
+        },
+        "thresholds": [
+          "114",
+          "125",
+          "17",
+          "17"
+        ]
+      },
+      {
+        "id": "arrayCopy",
+        "inputs": {
+          "javascript.builtins.Array.toSorted": [
+            "110",
+            "115",
+            "16",
+            "16"
+          ],
+          "javascript.builtins.Array.toReversed": [
+            "110",
+            "115",
+            "16",
+            "16"
+          ],
+          "javascript.builtins.Array.with": [
+            "110",
+            "115",
+            "16",
+            "16"
+          ]
+        },
+        "thresholds": [
+          "110",
+          "115",
+          "16",
+          "16"
+        ]
+      },
+      {
+        "id": "image",
+        "inputs": {
+          "html.elements.img.loading": [
+            "77",
+            "75",
+            "15.4",
+            "15.4"
+          ],
+          "html.elements.img.decoding": [
+            "65",
+            "63",
+            "11.1",
+            "11.3"
+          ],
+          "css.properties.aspect-ratio": [
+            "88",
+            "89",
+            "15",
+            "15"
+          ],
+          "css.properties.object-fit": [
+            "32",
+            "36",
+            "10",
+            "10"
+          ]
+        },
+        "thresholds": [
+          "88",
+          "89",
+          "15.4",
+          "15.4"
+        ]
+      },
+      {
+        "id": "promise",
+        "inputs": {
+          "javascript.builtins.Promise.allSettled": [
+            "76",
+            "71",
+            "13",
+            "13"
+          ],
+          "javascript.builtins.Promise.any": [
+            "85",
+            "79",
+            "14",
+            "14"
+          ],
+          "javascript.builtins.AggregateError": [
+            "85",
+            "79",
+            "14",
+            "14"
+          ]
+        },
+        "thresholds": [
+          "85",
+          "79",
+          "14",
+          "14"
+        ]
+      }
+    ]
+  },
+  "time": {
+    "source": "https://www.iana.org/time-zones/releases/2026f",
+    "compiledSource": "https://pypi.org/project/tzdata/2026.6/",
+    "wheelSHA256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "version": "2026f",
+    "tzdataZiSHA256": "76f36b09780cd03f8d0576d0208813395e01bbc9bd861e9bdeadb4db35721fda",
+    "sample": "2027, zone1970.tab at 00:00 UTC each day",
+    "zones": 312,
+    "offsetChangesAtLeastOnce": 101,
+    "uniqueProfiles": 62,
+    "schedule": "09:00-17:00 Mon-Fri on same local date, no holiday adjustment",
+    "samples": [
+      {
+        "zoneIDs": [
+          "America/New_York",
+          "Europe/London"
+        ],
+        "daysByOverlapMinutes": {
+          "180": 246,
+          "240": 15
+        }
+      },
+      {
+        "zoneIDs": [
+          "Europe/Istanbul",
+          "Europe/Berlin"
+        ],
+        "daysByOverlapMinutes": {
+          "360": 106,
+          "420": 155
+        }
+      },
+      {
+        "zoneIDs": [
+          "Asia/Kathmandu",
+          "Europe/London"
+        ],
+        "daysByOverlapMinutes": {
+          "135": 106,
+          "195": 155
+        }
+      },
+      {
+        "zoneIDs": [
+          "America/New_York",
+          "Europe/London",
+          "Europe/Istanbul"
+        ],
+        "daysByOverlapMinutes": {
+          "0": 91,
+          "60": 170
+        }
+      },
+      {
+        "zoneIDs": [
+          "Australia/Sydney",
+          "Asia/Tokyo"
+        ],
+        "daysByOverlapMinutes": {
+          "360": 131,
+          "420": 130
+        }
+      },
+      {
+        "id": "Australia/Lord_Howe",
+        "non24hCivilDays": [
+          [
+            "2027-04-04",
+            "24h30m0s"
+          ],
+          [
+            "2027-10-03",
+            "23h30m0s"
+          ]
+        ]
+      }
+    ]
+  },
+  "climate": {
+    "source": "https://doi.org/10.25921/wck8-er13",
+    "sourceCSV": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/{stationId}.csv",
+    "credit": "Palecki, M., I. Durre, S. Applequist, A. Arguez and J. Lawrimore (2021). U.S. Monthly Climate Normals (1991-2020). NOAA NCEI. Subset listed below, retrieved 2026-12-16.",
+    "fields": {
+      "precipIn": "MLY-PRCP-NORMAL",
+      "wetDays": "MLY-PRCP-AVGNDS-GE001HI",
+      "tempF": "MLY-TAVG-NORMAL"
+    },
+    "criteria": "January through December, all three comp_flag fields S for all months",
+    "eligibleStations": 30,
+    "pairs": 435,
+    "reversals": 137,
+    "strongReversals": 37,
+    "samples": [
+      {
+        "id": "wetFrequency",
+        "stations": [
+          {
+            "station": "USW00024233",
+            "mm": 999.2,
+            "wetDays": 156.2,
+            "summerPct": 7.68,
+            "winterPct": 38.79,
+            "spanC": 14.11
+          },
+          {
+            "station": "USW00094728",
+            "mm": 1257.8,
+            "wetDays": 125.4,
+            "summerPct": 27.67,
+            "winterPct": 22.64,
+            "spanC": 24.33
+          }
+        ]
+      },
+      {
+        "id": "volumeWithDifferentFrequency",
+        "stations": [
+          {
+            "station": "USW00094846",
+            "mm": 961.6,
+            "wetDays": 125.8,
+            "summerPct": 31.85,
+            "winterPct": 16.03,
+            "spanC": 27.89
+          },
+          {
+            "station": "USW00003927",
+            "mm": 940.1,
+            "wetDays": 79.3,
+            "summerPct": 21.51,
+            "winterPct": 21.97,
+            "spanC": 21.89
+          }
+        ]
+      },
+      {
+        "id": "sameRegionSummer",
+        "stations": [
+          {
+            "station": "USW00023160",
+            "mm": 269.5,
+            "wetDays": 47.4,
+            "summerPct": 41.66,
+            "winterPct": 24.88,
+            "spanC": 19.56
+          },
+          {
+            "station": "USW00023183",
+            "mm": 183.4,
+            "wetDays": 33.4,
+            "summerPct": 25.76,
+            "winterPct": 34.35,
+            "spanC": 22.06
+          }
+        ]
+      },
+      {
+        "id": "shareBySeason",
+        "stations": [
+          {
+            "station": "USW00023174",
+            "mm": 310.6,
+            "wetDays": 34.5,
+            "summerPct": 0.98,
+            "winterPct": 66.07,
+            "spanC": 7.28
+          },
+          {
+            "station": "USW00026411",
+            "mm": 296.4,
+            "wetDays": 107.1,
+            "summerPct": 50.04,
+            "winterPct": 14.57,
+            "spanC": 39.56
+          }
+        ]
+      },
+      {
+        "id": "temperatureSpan",
+        "stations": [
+          {
+            "station": "USW00022521",
+            "mm": 416.8,
+            "wetDays": 89.2,
+            "summerPct": 11.33,
+            "winterPct": 36.32,
+            "spanC": 4.78
+          },
+          {
+            "station": "USW00014922",
+            "mm": 803.1,
+            "wetDays": 118.8,
+            "summerPct": 41.05,
+            "winterPct": 9.27,
+            "spanC": 32.28
+          }
+        ]
+      },
+      {
+        "id": "JulyVersusAnnual",
+        "stations": [
+          {
+            "station": "USW00024233",
+            "mm": 999.2,
+            "wetDays": 156.2,
+            "summerPct": 7.68,
+            "winterPct": 38.79,
+            "spanC": 14.11
+          },
+          {
+            "station": "USW00003927",
+            "mm": 940.1,
+            "wetDays": 79.3,
+            "summerPct": 21.51,
+            "winterPct": 21.97,
+            "spanC": 21.89
+          }
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "stationId": "USW00003017",
+        "stationName": "DENVER INTL AP, CO US",
+        "sha256": "81aad43010a38539d3a27d620e72ed61e8e4c0db93225eab8a1cf4f153b3d5e0",
+        "rows": 12,
+        "nonStandardMonths": [
+          "07"
+        ]
+      },
+      {
+        "stationId": "USW00003927",
+        "stationName": "DALLAS FT WORTH AP, TX US",
+        "sha256": "e5ab98d398e277fee316b3d00a47215911a1a4b84642ad6a0f7300d410b15685",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.53,
+          2.76,
+          3.3,
+          3.22,
+          4.78,
+          3.7,
+          2.08,
+          2.18,
+          2.72,
+          4.37,
+          2.53,
+          2.84
+        ],
+        "wetDays": [
+          6.9,
+          6.9,
+          7.8,
+          6.9,
+          9.1,
+          7.2,
+          4.4,
+          5.2,
+          5.1,
+          7.1,
+          6.2,
+          6.5
+        ],
+        "tempF": [
+          46.3,
+          50.5,
+          58.2,
+          65.6,
+          74,
+          81.9,
+          85.7,
+          85.7,
+          78.5,
+          67.7,
+          56.4,
+          48.1
+        ]
+      },
+      {
+        "stationId": "USW00003947",
+        "stationName": "KANSAS CITY INTL AP, MO US",
+        "sha256": "3850238cf1f340916d0d0981fc0a741cc4a00f9e7b161eab5999a2fdbdd4b06a",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          1.16,
+          1.48,
+          2.36,
+          4.05,
+          5.32,
+          5.25,
+          4.58,
+          4.24,
+          4.04,
+          3.25,
+          2,
+          1.57
+        ],
+        "wetDays": [
+          6.8,
+          6.7,
+          9.5,
+          11.3,
+          12.1,
+          10.2,
+          9,
+          8.4,
+          8.3,
+          8.1,
+          6.8,
+          6.5
+        ],
+        "tempF": [
+          29,
+          33.6,
+          44.5,
+          54.6,
+          64.6,
+          74.1,
+          78.2,
+          76.7,
+          68.4,
+          56.4,
+          43.6,
+          33.1
+        ]
+      },
+      {
+        "stationId": "USW00012815",
+        "stationName": "ORLANDO INTL AP, FL US",
+        "sha256": "7866e68d46fa82657071d62b5927756fef079ce16c42792a91d13ef1f97f39c6",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.48,
+          2.04,
+          3.03,
+          2.58,
+          4.02,
+          8.05,
+          7.46,
+          7.69,
+          6.37,
+          3.46,
+          1.79,
+          2.48
+        ],
+        "wetDays": [
+          7,
+          6.4,
+          6.8,
+          6.3,
+          8.4,
+          16.2,
+          17.1,
+          17.2,
+          14.2,
+          8.4,
+          6,
+          7.1
+        ],
+        "tempF": [
+          60.6,
+          63.6,
+          67.3,
+          72.2,
+          77.3,
+          81.2,
+          82.6,
+          82.6,
+          81,
+          75.5,
+          68.2,
+          63.3
+        ]
+      },
+      {
+        "stationId": "USW00012839",
+        "stationName": "MIAMI INTL AP, FL US",
+        "sha256": "793dbb4f1c22bfec89ab919fee563e76f076cb77a3544d9a887cfa8b97b19794",
+        "rows": 12,
+        "nonStandardMonths": [
+          "01"
+        ]
+      },
+      {
+        "stationId": "USW00012842",
+        "stationName": "TAMPA INTL AP, FL US",
+        "sha256": "ef10812e0e912c0d61f24ddbbd48e35aca4c41f3a72020e89bb756dd98851b94",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.65,
+          2.62,
+          2.52,
+          2.55,
+          2.6,
+          7.37,
+          7.75,
+          9.03,
+          6.09,
+          2.34,
+          1.4,
+          2.56
+        ],
+        "wetDays": [
+          7.1,
+          6.6,
+          5.9,
+          5.7,
+          6.2,
+          13.3,
+          16.6,
+          16.2,
+          12.8,
+          7.2,
+          4.6,
+          6
+        ],
+        "tempF": [
+          62,
+          64.7,
+          68.6,
+          73.9,
+          79.5,
+          82.9,
+          83.8,
+          84,
+          82.7,
+          77.4,
+          69.8,
+          64.9
+        ]
+      },
+      {
+        "stationId": "USW00012916",
+        "stationName": "NEW ORLEANS INTL AP, LA US",
+        "sha256": "f135813f5cb473052d73f222c25c7428db2776e3533a8929151ae9d177aa5f00",
+        "rows": 12,
+        "nonStandardMonths": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "stationId": "USW00012921",
+        "stationName": "SAN ANTONIO INTL AP, TX US",
+        "sha256": "1dbbb9f06aaa0b3000e8117d78947e38d5d6a4c6824d0010bb06092c21db37f5",
+        "rows": 12,
+        "nonStandardMonths": [
+          "07"
+        ]
+      },
+      {
+        "stationId": "USW00012960",
+        "stationName": "HOUSTON INTERCONT AP, TX US",
+        "sha256": "d030f7473d2b928d5defbe2abfd0968c907c147640cc8e12b3bd01e43c9ec8c9",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          3.76,
+          2.97,
+          3.47,
+          3.95,
+          5.01,
+          6,
+          3.77,
+          4.84,
+          4.71,
+          5.46,
+          3.87,
+          4.03
+        ],
+        "wetDays": [
+          10,
+          8.8,
+          8.8,
+          7.3,
+          8.6,
+          10,
+          9.1,
+          8.5,
+          8.4,
+          7.7,
+          7.6,
+          9.6
+        ],
+        "tempF": [
+          53.8,
+          57.7,
+          63.8,
+          70,
+          77.4,
+          83,
+          85.1,
+          85.2,
+          80.5,
+          71.8,
+          62,
+          55.4
+        ]
+      },
+      {
+        "stationId": "USW00013743",
+        "stationName": "WASHINGTON REAGAN AP, VA US",
+        "sha256": "5a4063ec01971f5ee85d1ca7cf7158b0b39b47a1ce99d8ecf52ca724db741e8d",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.86,
+          2.62,
+          3.5,
+          3.21,
+          3.94,
+          4.2,
+          4.33,
+          3.25,
+          3.93,
+          3.66,
+          2.91,
+          3.41
+        ],
+        "wetDays": [
+          9.7,
+          9.3,
+          11,
+          10.8,
+          11.6,
+          10.6,
+          10.5,
+          8.7,
+          8.7,
+          8.3,
+          8.4,
+          10.1
+        ],
+        "tempF": [
+          37.5,
+          40,
+          47.6,
+          58.2,
+          67.2,
+          76.3,
+          81,
+          79.4,
+          72.4,
+          60.8,
+          49.9,
+          41.7
+        ]
+      },
+      {
+        "stationId": "USW00013874",
+        "stationName": "ATLANTA HARTSFIELD INTL AP, GA US",
+        "sha256": "247efb017818fa819a45c58d6d4e8c2f147e54149625e79ac8b6cd542248f099",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          4.59,
+          4.55,
+          4.68,
+          3.81,
+          3.56,
+          4.54,
+          4.75,
+          4.3,
+          3.82,
+          3.28,
+          3.98,
+          4.57
+        ],
+        "wetDays": [
+          11.1,
+          10.4,
+          10.5,
+          8.9,
+          9.4,
+          11.1,
+          12,
+          10.2,
+          7.3,
+          6.8,
+          7.9,
+          10.7
+        ],
+        "tempF": [
+          44.8,
+          48.5,
+          55.6,
+          63.2,
+          71.2,
+          77.9,
+          80.9,
+          80.2,
+          74.9,
+          64.7,
+          54.2,
+          47.3
+        ]
+      },
+      {
+        "stationId": "USW00013881",
+        "stationName": "CHARLOTTE DOUGLAS AP, NC US",
+        "sha256": "2042ee86cd3efa7a842280e993dce18ecbb5027cbd5a93e1476c7ebd746d8243",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          3.49,
+          3.13,
+          3.95,
+          3.84,
+          3.36,
+          3.99,
+          3.74,
+          4.35,
+          3.71,
+          3.16,
+          3.31,
+          3.57
+        ],
+        "wetDays": [
+          10.3,
+          9.7,
+          10.2,
+          9,
+          9.5,
+          10.6,
+          10.5,
+          10.1,
+          7.7,
+          7.1,
+          8.1,
+          9.6
+        ],
+        "tempF": [
+          42.1,
+          45.7,
+          52.7,
+          61.1,
+          69,
+          76.6,
+          80.1,
+          78.6,
+          72.7,
+          61.9,
+          51.4,
+          44.7
+        ]
+      },
+      {
+        "stationId": "USW00013893",
+        "stationName": "MEMPHIS INTL AP, TN US",
+        "sha256": "bec11435ecf4fe1d560cc63fed38bd360c058d6eb153b62fcdb435680b6064d4",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          4.14,
+          4.55,
+          5.74,
+          5.87,
+          5.27,
+          3.99,
+          4.82,
+          3.37,
+          3.03,
+          3.98,
+          4.69,
+          5.49
+        ],
+        "wetDays": [
+          10,
+          9.9,
+          11.5,
+          9.6,
+          10.6,
+          8.9,
+          9.5,
+          7.6,
+          7.1,
+          7.5,
+          9,
+          10.2
+        ],
+        "tempF": [
+          42.1,
+          46.1,
+          54.2,
+          63.2,
+          72.1,
+          79.9,
+          82.8,
+          82.1,
+          76,
+          64.6,
+          52.7,
+          44.8
+        ]
+      },
+      {
+        "stationId": "USW00013897",
+        "stationName": "NASHVILLE INTL AP, TN US",
+        "sha256": "68545af68b823fab585b6b3b4e71470ee7e4f500e2277cf9aa86223b2761ae0d",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          4.02,
+          4.47,
+          4.52,
+          4.72,
+          5.02,
+          4.36,
+          4.16,
+          3.79,
+          3.8,
+          3.36,
+          3.86,
+          4.43
+        ],
+        "wetDays": [
+          10.8,
+          10.9,
+          11.6,
+          11.2,
+          11.6,
+          10.7,
+          10.3,
+          9.4,
+          7.8,
+          8.4,
+          9,
+          11.4
+        ],
+        "tempF": [
+          39.6,
+          43.4,
+          51.5,
+          60.8,
+          69.3,
+          77.1,
+          80.7,
+          79.7,
+          73.1,
+          61.7,
+          50.3,
+          42.7
+        ]
+      },
+      {
+        "stationId": "USW00013994",
+        "stationName": "ST LOUIS LAMBERT INTL AP, MO US",
+        "sha256": "ebd780c5e816fd5e16e8eb4a62f266ead4d714ae16a20c83e0f42836fa9c11d4",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.59,
+          2.23,
+          3.5,
+          4.73,
+          4.82,
+          4.49,
+          3.93,
+          3.38,
+          2.96,
+          3.15,
+          3.42,
+          2.5
+        ],
+        "wetDays": [
+          9.3,
+          8.7,
+          10.8,
+          11.5,
+          12.6,
+          9.8,
+          8.9,
+          8.4,
+          7.3,
+          8.5,
+          9,
+          9
+        ],
+        "tempF": [
+          32.1,
+          36.7,
+          46.6,
+          57.5,
+          67.5,
+          76.5,
+          80.4,
+          78.8,
+          71,
+          59.1,
+          46.5,
+          36.5
+        ]
+      },
+      {
+        "stationId": "USW00014733",
+        "stationName": "BUFFALO, NY US",
+        "sha256": "5752fb4e71b31a2db5b8041265bf4ae9f5eb9adcc4237497f3d5f9b96c9dc322",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          3.35,
+          2.49,
+          2.89,
+          3.37,
+          3.37,
+          3.37,
+          3.23,
+          3.23,
+          4.1,
+          4.03,
+          3.5,
+          3.75
+        ],
+        "wetDays": [
+          19.2,
+          15.8,
+          14.8,
+          13.4,
+          12.8,
+          11.9,
+          10.8,
+          10,
+          10.9,
+          14.1,
+          14.4,
+          17.7
+        ],
+        "tempF": [
+          25.5,
+          26.4,
+          34.1,
+          45.6,
+          57.9,
+          66.9,
+          71.7,
+          70.4,
+          63.4,
+          51.7,
+          41,
+          31.4
+        ]
+      },
+      {
+        "stationId": "USW00014739",
+        "stationName": "BOSTON LOGAN INTL AP, MA US",
+        "sha256": "1bb07c8fdfb70b874471ce3a1472d74ad244d573ce618c5412b361642da507a6",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          3.39,
+          3.21,
+          4.17,
+          3.63,
+          3.25,
+          3.89,
+          3.27,
+          3.23,
+          3.56,
+          4.03,
+          3.66,
+          4.3
+        ],
+        "wetDays": [
+          11.8,
+          10.6,
+          11.6,
+          11.6,
+          11.8,
+          10.9,
+          9.4,
+          9,
+          9,
+          10.5,
+          10.3,
+          11.9
+        ],
+        "tempF": [
+          29.9,
+          31.8,
+          38.3,
+          48.6,
+          58.4,
+          68,
+          74.1,
+          72.7,
+          65.6,
+          54.8,
+          44.7,
+          35.7
+        ]
+      },
+      {
+        "stationId": "USW00014820",
+        "stationName": "CLEVELAND, OH US",
+        "sha256": "8845a6729050d1498985cfea460663a69e2e977c0ce790292c51ab87b257b086",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.99,
+          2.49,
+          3.06,
+          3.75,
+          3.79,
+          3.83,
+          3.67,
+          3.56,
+          3.93,
+          3.6,
+          3.37,
+          2.99
+        ],
+        "wetDays": [
+          17.7,
+          14.6,
+          14.6,
+          14.8,
+          13.4,
+          11.5,
+          10.7,
+          10.3,
+          10.1,
+          12.1,
+          13.1,
+          15.6
+        ],
+        "tempF": [
+          29.1,
+          31.1,
+          38.9,
+          50.4,
+          61.2,
+          70.4,
+          74.5,
+          73,
+          66.4,
+          55.1,
+          44,
+          34.3
+        ]
+      },
+      {
+        "stationId": "USW00014922",
+        "stationName": "MINNEAPOLIS/ST PAUL AP, MN US",
+        "sha256": "3d63bc238ba4d217736055784883f992d3f12775fd02864de40dcf1f0bd4226b",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.89,
+          0.87,
+          1.68,
+          2.91,
+          3.91,
+          4.58,
+          4.06,
+          4.34,
+          3.02,
+          2.58,
+          1.61,
+          1.17
+        ],
+        "wetDays": [
+          9.6,
+          7.8,
+          9,
+          11.2,
+          12.4,
+          11.8,
+          10.4,
+          9.8,
+          9.3,
+          9.5,
+          8.3,
+          9.7
+        ],
+        "tempF": [
+          16.2,
+          20.6,
+          33.3,
+          47.1,
+          59.5,
+          69.7,
+          74.3,
+          71.8,
+          63.5,
+          49.5,
+          34.8,
+          22
+        ]
+      },
+      {
+        "stationId": "USW00022521",
+        "stationName": "HONOLULU INTL AP, HI US",
+        "sha256": "5353dbd0e33042a1a45300a4b43312d06a6ef08ba56cbda27cc2ea4aa425b610",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          1.84,
+          1.94,
+          2.36,
+          0.77,
+          0.82,
+          0.5,
+          0.52,
+          0.84,
+          0.88,
+          1.51,
+          2.25,
+          2.18
+        ],
+        "wetDays": [
+          7.7,
+          7.6,
+          8.7,
+          7.5,
+          6,
+          6.3,
+          7.3,
+          5.7,
+          7.2,
+          7.7,
+          8.6,
+          8.9
+        ],
+        "tempF": [
+          73.6,
+          73.8,
+          74.7,
+          76.6,
+          78.2,
+          80.3,
+          81.6,
+          82.2,
+          81.6,
+          80.4,
+          78,
+          75.5
+        ]
+      },
+      {
+        "stationId": "USW00023050",
+        "stationName": "ALBUQUERQUE INTL AP, NM US",
+        "sha256": "48199f19e9b2e1056191ce1e260bc5815d4c8ead4ed3f352cc773ac17b4056a8",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.36,
+          0.43,
+          0.46,
+          0.51,
+          0.44,
+          0.57,
+          1.64,
+          1.31,
+          1.15,
+          0.87,
+          0.57,
+          0.53
+        ],
+        "wetDays": [
+          3.6,
+          3.7,
+          3.8,
+          2.8,
+          3.7,
+          3.5,
+          8.7,
+          8.3,
+          5.9,
+          4.7,
+          3.4,
+          4
+        ],
+        "tempF": [
+          37.4,
+          41.9,
+          49.5,
+          56.8,
+          66.1,
+          76.1,
+          78.9,
+          76.9,
+          70.3,
+          58.4,
+          45.7,
+          36.9
+        ]
+      },
+      {
+        "stationId": "USW00023160",
+        "stationName": "TUCSON INTL AP, AZ US",
+        "sha256": "562952a8a44649205208a85cbc211724ac7ccadfe81e38dcef0495c769f70099",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.84,
+          0.84,
+          0.56,
+          0.24,
+          0.2,
+          0.23,
+          2.21,
+          1.98,
+          1.32,
+          0.67,
+          0.56,
+          0.96
+        ],
+        "wetDays": [
+          4.2,
+          4,
+          3.1,
+          1.6,
+          1.4,
+          1.6,
+          8.8,
+          8.5,
+          4.4,
+          2.9,
+          2.5,
+          4.4
+        ],
+        "tempF": [
+          53.6,
+          56.2,
+          61.9,
+          68.1,
+          76.8,
+          86.1,
+          88.2,
+          86.9,
+          82.8,
+          72.6,
+          61.5,
+          53
+        ]
+      },
+      {
+        "stationId": "USW00023169",
+        "stationName": "LAS VEGAS MCCARRAN AP, NV US",
+        "sha256": "d6b97c5ae5ac6f760fb5bb90c938cb7380939372076bca20d460de0d4cfe252e",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.56,
+          0.8,
+          0.42,
+          0.2,
+          0.07,
+          0.04,
+          0.38,
+          0.32,
+          0.32,
+          0.32,
+          0.3,
+          0.45
+        ],
+        "wetDays": [
+          3.1,
+          4.1,
+          2.8,
+          1.6,
+          1.1,
+          0.4,
+          2.5,
+          2.2,
+          1.8,
+          1.7,
+          1.5,
+          3
+        ],
+        "tempF": [
+          49.5,
+          53.5,
+          60.8,
+          67.7,
+          77.3,
+          87.6,
+          93.2,
+          91.7,
+          83.6,
+          70.4,
+          57.2,
+          48.2
+        ]
+      },
+      {
+        "stationId": "USW00023174",
+        "stationName": "LOS ANGELES INTL AP, CA US",
+        "sha256": "a5505d14850b573b76f49e26124fb5ba927d33317d47f2bc5ef2fbda81f544e3",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.86,
+          2.99,
+          1.73,
+          0.6,
+          0.28,
+          0.08,
+          0.04,
+          0,
+          0.11,
+          0.49,
+          0.82,
+          2.23
+        ],
+        "wetDays": [
+          6.1,
+          6.3,
+          5.6,
+          2.6,
+          1.7,
+          0.5,
+          0.5,
+          0.1,
+          0.5,
+          2,
+          3.2,
+          5.4
+        ],
+        "tempF": [
+          57.9,
+          57.9,
+          59.1,
+          61.1,
+          63.6,
+          66.4,
+          69.6,
+          70.7,
+          70.1,
+          67.1,
+          62.3,
+          57.6
+        ]
+      },
+      {
+        "stationId": "USW00023183",
+        "stationName": "PHOENIX SKY HARBOR INTL AP, AZ US",
+        "sha256": "4166c6f7ea99d97c881a2d0976cb9ad96d7dfc7f140bae2f98aa31b87ee4461a",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.87,
+          0.87,
+          0.83,
+          0.22,
+          0.13,
+          0.02,
+          0.91,
+          0.93,
+          0.57,
+          0.56,
+          0.57,
+          0.74
+        ],
+        "wetDays": [
+          3.8,
+          4.1,
+          3.1,
+          1.5,
+          1,
+          0.5,
+          3.9,
+          4.6,
+          2.5,
+          2.2,
+          2.2,
+          4
+        ],
+        "tempF": [
+          56.8,
+          59.9,
+          66.3,
+          73.2,
+          82,
+          91.4,
+          95.5,
+          94.4,
+          89.2,
+          77.4,
+          65.1,
+          55.8
+        ]
+      },
+      {
+        "stationId": "USW00023185",
+        "stationName": "RENO TAHOE INTL AP, NV US",
+        "sha256": "6fe40f3024dd1ff9db8579324682e4165424d9cd689e80647a9f9d45b0b4a887",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          1.25,
+          1.03,
+          0.8,
+          0.44,
+          0.55,
+          0.41,
+          0.2,
+          0.24,
+          0.21,
+          0.5,
+          0.62,
+          1.1
+        ],
+        "wetDays": [
+          6.9,
+          7,
+          5.5,
+          4.5,
+          4.4,
+          3.1,
+          1.7,
+          1.6,
+          2,
+          2.9,
+          4.3,
+          6.6
+        ],
+        "tempF": [
+          36.9,
+          40.6,
+          46.6,
+          51.6,
+          60.3,
+          69.2,
+          77.2,
+          75.1,
+          67,
+          55.1,
+          43.8,
+          36.2
+        ]
+      },
+      {
+        "stationId": "USW00023188",
+        "stationName": "SAN DIEGO LINDBERGH FLD, CA US",
+        "sha256": "b00a496f0a4ae45c9e706fb2587c05f9903395af27e5da5fad2d04dbdd0391b0",
+        "rows": 12,
+        "nonStandardMonths": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "stationId": "USW00023234",
+        "stationName": "SAN FRANCISCO INTL AP, CA US",
+        "sha256": "315cc30146c4e5a26ba6d3f1c58bb5980a8309084906f95f80eead27e4418f2e",
+        "rows": 12,
+        "nonStandardMonths": [
+          "04"
+        ]
+      },
+      {
+        "stationId": "USW00024127",
+        "stationName": "SALT LAKE CITY INTL AP, UT US",
+        "sha256": "685c57a15f1aef6d29740e4fd8af587bc95d3c28a8ad692c04882e9495a3728e",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          1.43,
+          1.3,
+          1.75,
+          2.16,
+          1.82,
+          0.95,
+          0.49,
+          0.58,
+          1.06,
+          1.26,
+          1.32,
+          1.4
+        ],
+        "wetDays": [
+          10.3,
+          9.5,
+          9.2,
+          10.4,
+          8.9,
+          4.8,
+          3.9,
+          4.9,
+          5.2,
+          6.5,
+          8.3,
+          9.6
+        ],
+        "tempF": [
+          31.4,
+          36.6,
+          45.8,
+          51.8,
+          61.5,
+          71.6,
+          81.1,
+          79.1,
+          68.4,
+          54.6,
+          41.7,
+          32.2
+        ]
+      },
+      {
+        "stationId": "USW00024229",
+        "stationName": "PORTLAND INTL AP, OR US",
+        "sha256": "a3fde40796d0e5378662b2bb36f2d31c77de39167141fa57c20aaf30af21043e",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          5.03,
+          3.68,
+          3.97,
+          2.89,
+          2.51,
+          1.63,
+          0.51,
+          0.54,
+          1.52,
+          3.42,
+          5.45,
+          5.77
+        ],
+        "wetDays": [
+          18.7,
+          15.7,
+          17.8,
+          17.4,
+          13.2,
+          9.2,
+          3.7,
+          3.6,
+          6.7,
+          13.5,
+          18.3,
+          19.2
+        ],
+        "tempF": [
+          41.9,
+          44.1,
+          48.3,
+          52.8,
+          59.4,
+          64.2,
+          70.2,
+          70.6,
+          65.4,
+          55.6,
+          47.1,
+          41.6
+        ]
+      },
+      {
+        "stationId": "USW00024233",
+        "stationName": "SEATTLE TACOMA INTL AP, WA US",
+        "sha256": "f0c57d0023b3eb8f3688df745fe7ea4483e9cdbae25ae7bb8f9fe523aab6a095",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          5.78,
+          3.76,
+          4.17,
+          3.18,
+          1.88,
+          1.45,
+          0.6,
+          0.97,
+          1.61,
+          3.91,
+          6.31,
+          5.72
+        ],
+        "wetDays": [
+          18.7,
+          15.9,
+          17.1,
+          15,
+          11.3,
+          9.2,
+          4.7,
+          4.9,
+          8.3,
+          14.3,
+          18.4,
+          18.4
+        ],
+        "tempF": [
+          42.8,
+          44,
+          47.1,
+          51.3,
+          57.5,
+          62,
+          67.1,
+          67.4,
+          62.6,
+          53.8,
+          46.5,
+          42
+        ]
+      },
+      {
+        "stationId": "USW00026411",
+        "stationName": "FAIRBANKS INTL AP, AK US",
+        "sha256": "1d8183d7d250ad58fc5f007e7110904cc3d2fb10ab96caaf6b662c28c2d15919",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.61,
+          0.52,
+          0.4,
+          0.34,
+          0.54,
+          1.48,
+          2.26,
+          2.1,
+          1.35,
+          0.76,
+          0.74,
+          0.57
+        ],
+        "wetDays": [
+          8.7,
+          6.9,
+          5.7,
+          3.7,
+          6.2,
+          10.8,
+          12.8,
+          13.5,
+          10.7,
+          9.8,
+          9.5,
+          8.8
+        ],
+        "tempF": [
+          -8.3,
+          0.2,
+          10.7,
+          33.7,
+          50.3,
+          61,
+          62.9,
+          57,
+          45.8,
+          26.2,
+          4.1,
+          -4.3
+        ]
+      },
+      {
+        "stationId": "USW00026451",
+        "stationName": "ANCHORAGE INTL AP, AK US",
+        "sha256": "59f2d3c422932a56232ab4815e34c2f71475601b78f67479ad382b9b56de1302",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          0.75,
+          0.86,
+          0.69,
+          0.43,
+          0.65,
+          1.02,
+          1.82,
+          2.93,
+          3.1,
+          1.82,
+          1.19,
+          1.16
+        ],
+        "wetDays": [
+          8.1,
+          7.9,
+          6,
+          4.9,
+          6.5,
+          8.6,
+          11.7,
+          14.4,
+          14.9,
+          11.5,
+          9.8,
+          10.8
+        ],
+        "tempF": [
+          16.9,
+          21.3,
+          25.8,
+          37.5,
+          48.1,
+          55.9,
+          59.6,
+          57.5,
+          49.3,
+          36.3,
+          23.6,
+          19.4
+        ]
+      },
+      {
+        "stationId": "USW00094728",
+        "stationName": "NEW YORK CNTRL PK TWR, NY US",
+        "sha256": "7a8d8f2d6e97a2000d959383784cd8034d8fdf1560705bb47f3d65642b37e0fd",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          3.64,
+          3.19,
+          4.29,
+          4.09,
+          3.96,
+          4.54,
+          4.6,
+          4.56,
+          4.31,
+          4.38,
+          3.58,
+          4.38
+        ],
+        "wetDays": [
+          10.8,
+          10,
+          11.1,
+          11.4,
+          11.5,
+          11.2,
+          10.5,
+          10,
+          8.8,
+          9.5,
+          9.2,
+          11.4
+        ],
+        "tempF": [
+          33.7,
+          35.9,
+          42.8,
+          53.7,
+          63.2,
+          72,
+          77.5,
+          76.1,
+          69.2,
+          57.9,
+          48,
+          39.1
+        ]
+      },
+      {
+        "stationId": "USW00094846",
+        "stationName": "CHICAGO OHARE INTL AP, IL US",
+        "sha256": "65c35b2681c4d4007d29814deff5ff04543939e8b3ad9d31f83b448a0ac46a9c",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          1.99,
+          1.97,
+          2.45,
+          3.75,
+          4.49,
+          4.1,
+          3.71,
+          4.25,
+          3.19,
+          3.43,
+          2.42,
+          2.11
+        ],
+        "wetDays": [
+          11,
+          9.4,
+          10.8,
+          12.3,
+          12.5,
+          11.1,
+          9.7,
+          9.4,
+          8.5,
+          10.5,
+          10,
+          10.6
+        ],
+        "tempF": [
+          25.2,
+          28.8,
+          39,
+          49.7,
+          60.6,
+          70.6,
+          75.4,
+          73.8,
+          66.3,
+          54,
+          41.3,
+          30.5
+        ]
+      },
+      {
+        "stationId": "USW00094847",
+        "stationName": "DETROIT METRO AP, MI US",
+        "sha256": "f36331f13707c7b5bd6c59e35b4134ae25573feeac00289d6719f1f44f84fd4c",
+        "rows": 12,
+        "nonStandardMonths": [],
+        "precipIn": [
+          2.23,
+          2.08,
+          2.43,
+          3.26,
+          3.72,
+          3.26,
+          3.51,
+          3.26,
+          3.22,
+          2.53,
+          2.57,
+          2.25
+        ],
+        "wetDays": [
+          13.4,
+          11,
+          11.1,
+          12.5,
+          12.9,
+          10.7,
+          10.5,
+          9.7,
+          9.5,
+          10.6,
+          11,
+          13.1
+        ],
+        "tempF": [
+          25.8,
+          28,
+          37.2,
+          48.9,
+          60.3,
+          69.9,
+          74.1,
+          72.3,
+          64.9,
+          53,
+          41.2,
+          31.3
+        ]
+      }
+    ]
+  }
+}

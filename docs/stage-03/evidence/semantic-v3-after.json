@@ -1,0 +1,57 @@
+[
+  {
+    "type": "control",
+    "id": "site-b-ticket-tags",
+    "full": {
+      "exit": 0
+    },
+    "answer": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+    "table": [
+      "A",
+      "claude-haiku-4-5-20251001",
+      "12000",
+      "850",
+      "30",
+      "1",
+      "5",
+      "10.20",
+      "1.80",
+      "12.00"
+    ],
+    "status": "accepted",
+    "verify": {
+      "exit": 0
+    },
+    "quality": {
+      "exit": 0
+    },
+    "generate": {
+      "exit": 0
+    },
+    "inHTML": true
+  },
+  {
+    "type": "price",
+    "id": "site-b-ticket-tags",
+    "full": {
+      "exit": 1,
+      "reason": "Error: site-b-ticket-tags: USD totals in the answer — workload A amount or feasibility for Haiku 4.5"
+    }
+  },
+  {
+    "type": "capacity",
+    "id": "site-b-transcript-appendix",
+    "full": {
+      "exit": 1,
+      "reason": "Error: site-b-transcript-appendix: Capacity verdict in the answer — feasible models in scenario 1"
+    }
+  },
+  {
+    "type": "stream",
+    "id": "site-b-queued-stream",
+    "full": {
+      "exit": 1,
+      "reason": "Error: site-b-queued-stream: API compatibility conclusion in the answer — streaming is unavailable — unrecognized claim: Message Batches can stream partial output on both Haiku 4.5 or Sonnet 5.5. Turning streaming off pe"
+    }
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-17",
+  "timeZone": "Europe/Istanbul",
+  "snapshot": "7cfeb7b7a6fd7f50a66faaf5e7bcdb401d4acd14d96e989ccd404b5a95cf8e1b",
+  "pass": 12,
+  "blocked": 5,
+  "vps": "VPS_PENDING",
+  "checks": [
+    {
+      "id": "S01",
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "status": "PASS"
+    },
+    {
+      "id": "S05",
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "status": "PASS"
+    },
+    {
+      "id": "S08",
+      "status": "PASS"
+    },
+    {
+      "id": "S09",
+      "status": "PASS"
+    },
+    {
+      "id": "S10",
+      "status": "PASS"
+    },
+    {
+      "id": "S11",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "status": "PASS"
+    },
+    {
+      "id": "S13",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S14",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S15",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S16",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "S17",
+      "status": "BLOCKED"
+    }
+  ]
+}

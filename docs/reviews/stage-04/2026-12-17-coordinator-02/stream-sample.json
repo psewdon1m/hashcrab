@@ -1,0 +1,13 @@
+{
+  "observationSample": 4042,
+  "operationSample": 4,
+  "panel200": 1,
+  "mismatch421": 1,
+  "leakedAdmin": 0,
+  "missingSites": 0,
+  "invalidOps": 0,
+  "notFound": 447,
+  "mcp": 1089,
+  "keyRoute": 1,
+  "marker": false
+}

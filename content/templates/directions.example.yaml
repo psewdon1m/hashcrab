@@ -1,0 +1,21 @@
+schema: hashcrab-directions.v1
+decisionId: example
+status: DRAFT
+sites:
+  - siteId: site-a
+    name: Example Guide
+    topicType: evergreen
+    language: en
+    reader: Intended human reader
+    agentTask: Concrete task an automated client should support
+    result: Useful result with its units and applicability
+    sourcePolicy: Primary-source restrictions and terms
+    hubs:
+      - id: section-one
+        title: Section One
+      - id: section-two
+        title: Section Two
+      - id: section-three
+        title: Section Three
+      - id: section-four
+        title: Section Four

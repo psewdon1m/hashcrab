@@ -1,0 +1,17 @@
+[Unit]
+Description=Hashcrab public sites, discovery, agent endpoint and TLS monitor
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hashcrab
+Group=hashcrab
+EnvironmentFile=/etc/hashcrab/secrets.env
+ExecStart=/opt/hashcrab/bin/hashcrab monitor --config /etc/hashcrab/lab.yaml
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hashcrab

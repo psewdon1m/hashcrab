@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in — HashCrab Control Plane</title>
+  <link rel="stylesheet" href="/static/control.css">
+</head>
+<body class="login-view">
+  <main class="login-panel">
+    <h1 class="wordmark">HASHCRAB</h1>
+    <p class="availability"><span aria-hidden="true">●</span> Control API available</p>
+    {{if .Error}}<p class="notice error" role="alert">{{.Error}}</p>{{end}}
+    <form method="post" action="/login" class="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required value="">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required value="">
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>
+

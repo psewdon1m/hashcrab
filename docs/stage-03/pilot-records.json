@@ -1,0 +1,3230 @@
+[
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-modal-inert",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-modal-inert/",
+    "title": "Modal dialog with a styled surrounding form: browser version requirements",
+    "description": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+    "question": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+    "answer": "Open a native modal while sibling controls remain inert. The BCD floors are Chrome 105, Firefox 121, Safari 15.5, Safari on iOS 15.5. The alternative changes Chrome 105 → 102, Firefox 121 → 112.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "105",
+              "has",
+              "102",
+              "HTMLElement.inert"
+            ],
+            [
+              "Firefox",
+              "121",
+              "has",
+              "112",
+              "HTMLElement.inert"
+            ],
+            [
+              "Safari",
+              "15.5",
+              "HTMLElement.inert",
+              "15.5",
+              "HTMLElement.inert"
+            ],
+            [
+              "Safari on iOS",
+              "15.5",
+              "HTMLElement.inert",
+              "15.5",
+              "HTMLElement.inert"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "html.elements.dialog, api.HTMLDialogElement.showModal, api.HTMLElement.inert, css.selectors.has"
+            ],
+            [
+              "Alternative",
+              "html.elements.dialog, api.HTMLDialogElement.showModal, api.HTMLElement.inert, css.properties.display.block"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Use an explicit open-state class to set the surrounding display state. Keep showModal and inert for the behavior."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-modal-inert-answer",
+        "anchor": "answer",
+        "text": "Open a native modal while sibling controls remain inert. The BCD floors are Chrome 105, Firefox 121, Safari 15.5, Safari on iOS 15.5. The alternative changes Chrome 105 → 102, Firefox 121 → 112.",
+        "context": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.dialog"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLElement.inert"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.selectors.has"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.display.block"
+          }
+        ]
+      },
+      {
+        "id": "site-a-modal-inert-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.dialog"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLElement.inert"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.selectors.has"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.display.block"
+          }
+        ]
+      },
+      {
+        "id": "site-a-modal-inert-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.dialog"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLElement.inert"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.selectors.has"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.display.block"
+          }
+        ]
+      },
+      {
+        "id": "site-a-modal-inert-fallback",
+        "anchor": "fallback",
+        "text": "Use an explicit open-state class to set the surrounding display state. Keep showModal and inert for the behavior.",
+        "context": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.dialog"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLElement.inert"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.selectors.has"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.display.block"
+          }
+        ]
+      },
+      {
+        "id": "site-a-modal-inert-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.dialog"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLElement.inert"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.selectors.has"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.display.block"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "328c8d72624ff1246abbc06b5359f88243cd2f4db1a7255599764b356916f017",
+      "inputHash": "09ddd2460b9556bc154013d9fe0159fce4fd13177a8f147a02f40c08420616d9"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-dialog-result",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-dialog-result/",
+    "title": "Collect a confirmation result from a modal: browser version requirements",
+    "description": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+    "question": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+    "answer": "Open the dialog as a modal, then close it with a decision value for the caller. The BCD floors are Chrome 37, Firefox 98, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "37",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close, HTMLDialogElement.returnValue",
+              "37",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close"
+            ],
+            [
+              "Firefox",
+              "98",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close, HTMLDialogElement.returnValue",
+              "98",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close"
+            ],
+            [
+              "Safari",
+              "15.4",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close, HTMLDialogElement.returnValue",
+              "15.4",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close"
+            ],
+            [
+              "Safari on iOS",
+              "15.4",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close, HTMLDialogElement.returnValue",
+              "15.4",
+              "HTMLDialogElement.showModal, HTMLDialogElement.close"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "api.HTMLDialogElement.showModal, api.HTMLDialogElement.close, api.HTMLDialogElement.returnValue"
+            ],
+            [
+              "Alternative",
+              "api.HTMLDialogElement.showModal, api.HTMLDialogElement.close"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Remove the result return channel and handle the result in the initiating click handler. Closing the dialog alone no longer carries the value."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-dialog-result-answer",
+        "anchor": "answer",
+        "text": "Open the dialog as a modal, then close it with a decision value for the caller. The BCD floors are Chrome 37, Firefox 98, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+        "context": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.close"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.returnValue"
+          }
+        ]
+      },
+      {
+        "id": "site-a-dialog-result-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.close"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.returnValue"
+          }
+        ]
+      },
+      {
+        "id": "site-a-dialog-result-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.close"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.returnValue"
+          }
+        ]
+      },
+      {
+        "id": "site-a-dialog-result-fallback",
+        "anchor": "fallback",
+        "text": "Remove the result return channel and handle the result in the initiating click handler. Closing the dialog alone no longer carries the value.",
+        "context": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.close"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.returnValue"
+          }
+        ]
+      },
+      {
+        "id": "site-a-dialog-result-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.showModal"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.close"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLDialogElement.returnValue"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "c8f0a49770e7739d7eb9513190625071f60ad947cf00651e1038f51520288ed7",
+      "inputHash": "5710c1861ac82027d473292f8c938c46e6e9c7f2149d8135ea10c3b8bfd856ae"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-container-heading",
+    "siteId": "site-a",
+    "hubId": "layout-typography",
+    "language": "en",
+    "path": "/articles/site-a-container-heading/",
+    "title": "Balance a heading in a container-aware card: browser version requirements",
+    "description": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+    "question": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+    "answer": "Reuse a card across wide and narrow parent regions while balancing the heading’s lines. The BCD floors are Chrome 114, Firefox 121, Safari 17.5, Safari on iOS 17.5. The alternative changes Chrome 114 → 105, Firefox 121 → 110, Safari 17.5 → 16, Safari on iOS 17.5 → 16.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "114",
+              "text-wrap.balance",
+              "105",
+              "container-type, container"
+            ],
+            [
+              "Firefox",
+              "121",
+              "text-wrap.balance",
+              "110",
+              "container-type, container"
+            ],
+            [
+              "Safari",
+              "17.5",
+              "text-wrap.balance",
+              "16",
+              "container-type, container"
+            ],
+            [
+              "Safari on iOS",
+              "17.5",
+              "text-wrap.balance",
+              "16",
+              "container-type, container"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "css.properties.container-type, css.at-rules.container, css.properties.text-wrap.balance"
+            ],
+            [
+              "Alternative",
+              "css.properties.container-type, css.at-rules.container"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Use ordinary wrapping and keep container queries. The typography can leave a short final line."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-container-heading-answer",
+        "anchor": "answer",
+        "text": "Reuse a card across wide and narrow parent regions while balancing the heading’s lines. The BCD floors are Chrome 114, Firefox 121, Safari 17.5, Safari on iOS 17.5. The alternative changes Chrome 114 → 105, Firefox 121 → 110, Safari 17.5 → 16, Safari on iOS 17.5 → 16.",
+        "context": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.container-type"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.at-rules.container"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.text-wrap.balance"
+          }
+        ]
+      },
+      {
+        "id": "site-a-container-heading-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.container-type"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.at-rules.container"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.text-wrap.balance"
+          }
+        ]
+      },
+      {
+        "id": "site-a-container-heading-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.container-type"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.at-rules.container"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.text-wrap.balance"
+          }
+        ]
+      },
+      {
+        "id": "site-a-container-heading-fallback",
+        "anchor": "fallback",
+        "text": "Use ordinary wrapping and keep container queries. The typography can leave a short final line.",
+        "context": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.container-type"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.at-rules.container"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.text-wrap.balance"
+          }
+        ]
+      },
+      {
+        "id": "site-a-container-heading-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.container-type"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.at-rules.container"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.text-wrap.balance"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "5abfa728d1640f7bf40309542b3dba7b373c8201a6dc350831b249c9168523bf",
+      "inputHash": "9a329b2296074cda0927152a9aa03d7fdfa1c463b69465139fce2e95c7e5dccf"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-logical-inline",
+    "siteId": "site-a",
+    "hubId": "layout-typography",
+    "language": "en",
+    "path": "/articles/site-a-logical-inline/",
+    "title": "Apply logical padding and rounded corners to a card: browser version requirements",
+    "description": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+    "question": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+    "answer": "Use logical block padding and an inline-start corner radius so the card follows its writing mode. The BCD floors are Chrome 89, Firefox 66, Safari 15, Safari on iOS 15. The alternative changes Chrome 89 → 87, Safari 15 → 14.1, Safari on iOS 15 → 14.5.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "89",
+              "border-start-start-radius",
+              "87",
+              "padding-block"
+            ],
+            [
+              "Firefox",
+              "66",
+              "padding-block, border-start-start-radius",
+              "66",
+              "padding-block"
+            ],
+            [
+              "Safari",
+              "15",
+              "border-start-start-radius",
+              "14.1",
+              "padding-block"
+            ],
+            [
+              "Safari on iOS",
+              "15",
+              "border-start-start-radius",
+              "14.5",
+              "padding-block"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "css.properties.padding-block, css.properties.padding-block-start, css.properties.border-start-start-radius"
+            ],
+            [
+              "Alternative",
+              "css.properties.padding-block, css.properties.padding-block-start"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Remove the accent corner if square corners suit both writing directions. The logical spacing stays."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-logical-inline-answer",
+        "anchor": "answer",
+        "text": "Use logical block padding and an inline-start corner radius so the card follows its writing mode. The BCD floors are Chrome 89, Firefox 66, Safari 15, Safari on iOS 15. The alternative changes Chrome 89 → 87, Safari 15 → 14.1, Safari on iOS 15 → 14.5.",
+        "context": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block-start"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.border-start-start-radius"
+          }
+        ]
+      },
+      {
+        "id": "site-a-logical-inline-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block-start"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.border-start-start-radius"
+          }
+        ]
+      },
+      {
+        "id": "site-a-logical-inline-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block-start"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.border-start-start-radius"
+          }
+        ]
+      },
+      {
+        "id": "site-a-logical-inline-fallback",
+        "anchor": "fallback",
+        "text": "Remove the accent corner if square corners suit both writing directions. The logical spacing stays.",
+        "context": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block-start"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.border-start-start-radius"
+          }
+        ]
+      },
+      {
+        "id": "site-a-logical-inline-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.padding-block-start"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "css.properties.border-start-start-radius"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "6633350a6173d0cf4031888bcaa31b06a0c6d773964e0567fd606fb8846a8154",
+      "inputHash": "55a18501516cfae7e73982e109c6d652e10496718506cd821b0a3ec8f68d71ad"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-image-loading",
+    "siteId": "site-a",
+    "hubId": "media-apis",
+    "language": "en",
+    "path": "/articles/site-a-image-loading/",
+    "title": "A responsive gallery with delayed image decoding: browser version requirements",
+    "description": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+    "question": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+    "answer": "Choose a responsive image candidate, defer offscreen fetches, and await decoding before a local transition. The BCD floors are Chrome 77, Firefox 75, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "77",
+              "HTMLImageElement.loading",
+              "77",
+              "HTMLImageElement.loading"
+            ],
+            [
+              "Firefox",
+              "75",
+              "HTMLImageElement.loading",
+              "75",
+              "HTMLImageElement.loading"
+            ],
+            [
+              "Safari",
+              "15.4",
+              "HTMLImageElement.loading",
+              "15.4",
+              "HTMLImageElement.loading"
+            ],
+            [
+              "Safari on iOS",
+              "15.4",
+              "HTMLImageElement.loading",
+              "15.4",
+              "HTMLImageElement.loading"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "html.elements.img.srcset, api.HTMLImageElement.loading, api.HTMLImageElement.decode"
+            ],
+            [
+              "Alternative",
+              "html.elements.img.srcset, api.HTMLImageElement.loading"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Drop the script-controlled decode step and let the image paint normally. A coordinated transition is no longer guaranteed."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-image-loading-answer",
+        "anchor": "answer",
+        "text": "Choose a responsive image candidate, defer offscreen fetches, and await decoding before a local transition. The BCD floors are Chrome 77, Firefox 75, Safari 15.4, Safari on iOS 15.4. The alternative leaves the four version floors unchanged.",
+        "context": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.img.srcset"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.loading"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.decode"
+          }
+        ]
+      },
+      {
+        "id": "site-a-image-loading-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.img.srcset"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.loading"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.decode"
+          }
+        ]
+      },
+      {
+        "id": "site-a-image-loading-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.img.srcset"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.loading"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.decode"
+          }
+        ]
+      },
+      {
+        "id": "site-a-image-loading-fallback",
+        "anchor": "fallback",
+        "text": "Drop the script-controlled decode step and let the image paint normally. A coordinated transition is no longer guaranteed.",
+        "context": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.img.srcset"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.loading"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.decode"
+          }
+        ]
+      },
+      {
+        "id": "site-a-image-loading-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "html.elements.img.srcset"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.loading"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "api.HTMLImageElement.decode"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "be540ee8a0f8a6159277ffd5f524ae8068ed9e7e08a8ca8126783f0a5389db4c",
+      "inputHash": "0f2d9110064eeacf5dba5a64ea2a0508d4f89e8bafb38c6a4ee1d1e0d38e8a36"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-immutable-array",
+    "siteId": "site-a",
+    "hubId": "javascript",
+    "language": "en",
+    "path": "/articles/site-a-immutable-array/",
+    "title": "Reorder a table without mutating its input array: browser version requirements",
+    "description": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+    "question": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+    "answer": "Sort, reverse and override one display row through copying array methods. The BCD floors are Chrome 110, Firefox 115, Safari 16, Safari on iOS 16. The alternative leaves the four version floors unchanged.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "thresholds",
+        "title": "Required browser versions",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "table": {
+          "caption": "Original implementation and simpler variant",
+          "columns": [
+            "Browser",
+            "Original minimum version",
+            "Limiting features",
+            "Simpler minimum version",
+            "Simpler limiting features"
+          ],
+          "rows": [
+            [
+              "Chrome",
+              "110",
+              "Array.toSorted, Array.toReversed, Array.with",
+              "110",
+              "Array.toSorted, Array.toReversed"
+            ],
+            [
+              "Firefox",
+              "115",
+              "Array.toSorted, Array.toReversed, Array.with",
+              "115",
+              "Array.toSorted, Array.toReversed"
+            ],
+            [
+              "Safari",
+              "16",
+              "Array.toSorted, Array.toReversed, Array.with",
+              "16",
+              "Array.toSorted, Array.toReversed"
+            ],
+            [
+              "Safari on iOS",
+              "16",
+              "Array.toSorted, Array.toReversed, Array.with",
+              "16",
+              "Array.toSorted, Array.toReversed"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies by implementation",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "table": {
+          "caption": "Exact BCD paths",
+          "columns": [
+            "Implementation",
+            "BCD paths"
+          ],
+          "rows": [
+            [
+              "Original",
+              "javascript.builtins.Array.toSorted, javascript.builtins.Array.toReversed, javascript.builtins.Array.with"
+            ],
+            [
+              "Alternative",
+              "javascript.builtins.Array.toSorted, javascript.builtins.Array.toReversed, javascript.builtins.Array.slice"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fallback",
+        "title": "What the alternative changes",
+        "text": "Make a private slice for the replacement row and assign the value in that copy. Keep toSorted and toReversed for the other operations."
+      }
+    ],
+    "limitations": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+    "claims": [
+      {
+        "id": "site-a-immutable-array-answer",
+        "anchor": "answer",
+        "text": "Sort, reverse and override one display row through copying array methods. The BCD floors are Chrome 110, Firefox 115, Safari 16, Safari on iOS 16. The alternative leaves the four version floors unchanged.",
+        "context": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toSorted"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toReversed"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.with"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.slice"
+          }
+        ]
+      },
+      {
+        "id": "site-a-immutable-array-thresholds",
+        "anchor": "thresholds",
+        "text": "Find each feature under its cited BCD path. Compare its support version numerically by component. The highest minimum applies to a browser, with ties retained.",
+        "context": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toSorted"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toReversed"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.with"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.slice"
+          }
+        ]
+      },
+      {
+        "id": "site-a-immutable-array-dependencies",
+        "anchor": "dependencies",
+        "text": "Each row lists the complete set of BCD entries used in that calculation.",
+        "context": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toSorted"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toReversed"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.with"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.slice"
+          }
+        ]
+      },
+      {
+        "id": "site-a-immutable-array-fallback",
+        "anchor": "fallback",
+        "text": "Make a private slice for the replacement row and assign the value in that copy. Keep toSorted and toReversed for the other operations.",
+        "context": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toSorted"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toReversed"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.with"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.slice"
+          }
+        ]
+      },
+      {
+        "id": "site-a-immutable-array-limitations",
+        "anchor": "limitations",
+        "text": "These floors come from unqualified BCD entries. They do not test interactions in real browsers, establish device-specific behavior or turn an absent record into evidence of no support.",
+        "context": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+        "inputs": [
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toSorted"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.toReversed"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.with"
+          },
+          {
+            "sourceId": "mdn-bcd",
+            "locator": "javascript.builtins.Array.slice"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "02985280e76881f97e66ae2a5c7f4970783610915e5b7308186dc388a9767f3c",
+      "inputHash": "096b6ea0981a18c1d987b6a03035ff39fefa613bd5a4688570de7b930fd793ab"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-transcript-appendix",
+    "siteId": "site-b",
+    "hubId": "context-output",
+    "language": "en",
+    "path": "/articles/site-b-transcript-appendix/",
+    "title": "What fits in one request for a long interview transcript and verbatim appendix?",
+    "description": "What fits in one request for a long interview transcript and verbatim appendix?",
+    "question": "What fits in one request for a long interview transcript and verbatim appendix?",
+    "answer": "With 118500 input tokens, 70000 output tokens fit on Sonnet 4.6. Under the changed reservation, 48000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "reservation",
+        "title": "Token reservations",
+        "text": "A multi-turn rewrite would consume a different history budget. The request uses 115000 payload tokens and 3500 instruction and service tokens.",
+        "table": {
+          "caption": "Synchronous single-request budget",
+          "columns": [
+            "Model ID",
+            "Context (tokens)",
+            "Output cap (tokens)",
+            "Initial context margin (tokens)",
+            "Initial output margin (tokens)",
+            "Initial answer",
+            "Changed answer"
+          ],
+          "rows": [
+            [
+              "claude-haiku-4-5-20251001",
+              "200000",
+              "64000",
+              "11500",
+              "-6000",
+              "exceeds",
+              "fits"
+            ],
+            [
+              "claude-sonnet-4-6",
+              "1000000",
+              "128000",
+              "811500",
+              "58000",
+              "fits",
+              "fits"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "choice",
+        "title": "What determines feasibility",
+        "text": "The first model has 81500 tokens of context after the transcript, but can generate at most 64000. Reducing the appendix to 48000 is a direct test of the standalone output cap."
+      }
+    ],
+    "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit.",
+    "claims": [
+      {
+        "id": "site-b-transcript-appendix-answer",
+        "anchor": "answer",
+        "text": "With 118500 input tokens, 70000 output tokens fit on Sonnet 4.6. Under the changed reservation, 48000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-transcript-appendix-reservation",
+        "anchor": "reservation",
+        "text": "A multi-turn rewrite would consume a different history budget. The request uses 115000 payload tokens and 3500 instruction and service tokens.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-transcript-appendix-choice",
+        "anchor": "choice",
+        "text": "The first model has 81500 tokens of context after the transcript, but can generate at most 64000. Reducing the appendix to 48000 is a direct test of the standalone output cap.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-transcript-appendix-limitations",
+        "anchor": "limitations",
+        "text": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "74bc05b9d506c16848eb1ed11de747156c6ff4b9742adcce2c66ea77bd3e2dbc",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-incident-timeline",
+    "siteId": "site-b",
+    "hubId": "context-output",
+    "language": "en",
+    "path": "/articles/site-b-incident-timeline/",
+    "title": "What fits in one request for an incident timeline beside the log dump?",
+    "description": "What fits in one request for an incident timeline beside the log dump?",
+    "question": "What fits in one request for an incident timeline beside the log dump?",
+    "answer": "With 191800 input tokens, 14000 output tokens fit on Sonnet 4.6. Under the changed reservation, 7000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "reservation",
+        "title": "Token reservations",
+        "text": "Keep any source lines needed to validate the final timeline. The request uses 189000 payload tokens and 2800 instruction and service tokens.",
+        "table": {
+          "caption": "Synchronous single-request budget",
+          "columns": [
+            "Model ID",
+            "Context (tokens)",
+            "Output cap (tokens)",
+            "Initial context margin (tokens)",
+            "Initial output margin (tokens)",
+            "Initial answer",
+            "Changed answer"
+          ],
+          "rows": [
+            [
+              "claude-haiku-4-5-20251001",
+              "200000",
+              "64000",
+              "-5800",
+              "50000",
+              "exceeds",
+              "fits"
+            ],
+            [
+              "claude-sonnet-4-6",
+              "1000000",
+              "128000",
+              "794200",
+              "114000",
+              "fits",
+              "fits"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "choice",
+        "title": "What determines feasibility",
+        "text": "The margin between required reconstruction and remaining context on Haiku 4.5 is -5800 tokens. Cut log volume or keep the shorter 7000-token reconstruction."
+      }
+    ],
+    "limitations": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit.",
+    "claims": [
+      {
+        "id": "site-b-incident-timeline-answer",
+        "anchor": "answer",
+        "text": "With 191800 input tokens, 14000 output tokens fit on Sonnet 4.6. Under the changed reservation, 7000 output tokens fit on Haiku 4.5 and Sonnet 4.6.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-incident-timeline-reservation",
+        "anchor": "reservation",
+        "text": "Keep any source lines needed to validate the final timeline. The request uses 189000 payload tokens and 2800 instruction and service tokens.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-incident-timeline-choice",
+        "anchor": "choice",
+        "text": "The margin between required reconstruction and remaining context on Haiku 4.5 is -5800 tokens. Cut log volume or keep the shorter 7000-token reconstruction.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      },
+      {
+        "id": "site-b-incident-timeline-limitations",
+        "anchor": "limitations",
+        "text": "Capacity is calculated, including any generated thinking tokens in the output budget. If the API accepts a reservation larger than the remaining context, generation can still stop at the context limit.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-context",
+            "locator": "context-window-overflow-behavior"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "34d7b3de9028add7b9e8a2676e33caa77cddb4b4f644f6c70d02141ce8749899",
+      "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-ticket-tags",
+    "siteId": "site-b",
+    "hubId": "workload-costs",
+    "language": "en",
+    "path": "/articles/site-b-ticket-tags/",
+    "title": "What do ticket tagging and escalation cost?",
+    "description": "What do ticket tagging and escalation cost?",
+    "question": "What do ticket tagging and escalation cost?",
+    "answer": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "projection",
+        "title": "Two workloads",
+        "text": "Escalations include history and a longer explanation. Each component uses tokens per request × request count × rate per million tokens ÷ 1,000,000. The table and workload totals round half up to cents after adding the exact components. The budget example retains exact USD decimals.",
+        "table": {
+          "caption": "Standard projected token charges",
+          "columns": [
+            "Case",
+            "Model ID",
+            "Requests",
+            "Input per request (tokens)",
+            "Output per request (tokens)",
+            "Input (USD / million tokens)",
+            "Output (USD / million tokens)",
+            "Input total (USD)",
+            "Output total (USD)",
+            "Total (USD)"
+          ],
+          "rows": [
+            [
+              "A",
+              "claude-haiku-4-5-20251001",
+              "12000",
+              "850",
+              "30",
+              "1",
+              "5",
+              "10.20",
+              "1.80",
+              "12.00"
+            ],
+            [
+              "A",
+              "claude-sonnet-4-6",
+              "12000",
+              "850",
+              "30",
+              "3",
+              "15",
+              "30.60",
+              "5.40",
+              "36.00"
+            ],
+            [
+              "B",
+              "claude-haiku-4-5-20251001",
+              "12000",
+              "2100",
+              "130",
+              "1",
+              "5",
+              "25.20",
+              "7.80",
+              "33.00"
+            ],
+            [
+              "B",
+              "claude-sonnet-4-6",
+              "12000",
+              "2100",
+              "130",
+              "3",
+              "15",
+              "75.60",
+              "23.40",
+              "99.00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "choice",
+        "title": "Budget decision",
+        "text": "If one ticket in ten needs escalation, use a mixed queue estimate. At this blend, Haiku 4.5 consumes $0.001175 per ticket before tools."
+      }
+    ],
+    "limitations": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates.",
+    "claims": [
+      {
+        "id": "site-b-ticket-tags-answer",
+        "anchor": "answer",
+        "text": "Workload A — Haiku 4.5 costs $12.00; Sonnet 4.6 costs $36.00. Workload B — Haiku 4.5 costs $33.00; Sonnet 4.6 costs $99.00.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      },
+      {
+        "id": "site-b-ticket-tags-projection",
+        "anchor": "projection",
+        "text": "Escalations include history and a longer explanation. Each component uses tokens per request × request count × rate per million tokens ÷ 1,000,000. The table and workload totals round half up to cents after adding the exact components. The budget example retains exact USD decimals.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      },
+      {
+        "id": "site-b-ticket-tags-choice",
+        "anchor": "choice",
+        "text": "If one ticket in ten needs escalation, use a mixed queue estimate. At this blend, Haiku 4.5 consumes $0.001175 per ticket before tools.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      },
+      {
+        "id": "site-b-ticket-tags-limitations",
+        "anchor": "limitations",
+        "text": "These are hypothetical volumes. The same token counts are assumed for each model, although model tokenizers can differ. The estimate excludes additional tools, taxes, rebates and cache rates.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-pricing",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "a235dd693e42ab9986ac9ed4957ad6f32fb805bfad0e852efaaf393f2ea904d8",
+      "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-strict-inventory",
+    "siteId": "site-b",
+    "hubId": "tools-formats",
+    "language": "en",
+    "path": "/articles/site-b-strict-inventory/",
+    "title": "Which models support stock lookup with strict arguments and a JSON inventory card?",
+    "description": "Which models support stock lookup with strict arguments and a JSON inventory card?",
+    "question": "Which models support stock lookup with strict arguments and a JSON inventory card?",
+    "answer": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "decision",
+        "title": "Implementation decision",
+        "text": "Validate the warehouse IDs in the application.",
+        "table": {
+          "caption": "strict arguments and final JSON schema",
+          "columns": [
+            "Model ID",
+            "Strict tool alone",
+            "Strict tool and final JSON"
+          ],
+          "rows": [
+            [
+              "claude-haiku-4-5-20251001",
+              "Does not meet condition",
+              "Meets condition"
+            ],
+            [
+              "claude-sonnet-4-6",
+              "Does not meet condition",
+              "Meets condition"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks.",
+    "claims": [
+      {
+        "id": "site-b-strict-inventory-answer",
+        "anchor": "answer",
+        "text": "Original condition (Strict tool alone): Neither model supports this configuration. Changed condition (Strict tool and final JSON): Haiku 4.5 and Sonnet 4.6 support this configuration. A strict tool alone validates its arguments. A final structured response also needs its own schema.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-structured",
+            "locator": "feature-compatibility"
+          }
+        ]
+      },
+      {
+        "id": "site-b-strict-inventory-decision",
+        "anchor": "decision",
+        "text": "Validate the warehouse IDs in the application.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-structured",
+            "locator": "feature-compatibility"
+          }
+        ]
+      },
+      {
+        "id": "site-b-strict-inventory-limitations",
+        "anchor": "limitations",
+        "text": "The result covers the documented combination or cap in the Claude Messages API. Account limits, input validation and the model response still need separate checks.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-structured",
+            "locator": "feature-compatibility"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "963c8ec525faf71f1898e0b4934fabb8bcf773a65a165ca5582ab8830ab16b8a",
+      "inputHash": "cbbf53ef71fde21164c85489b193d6aca191295a445101fb447da93f236fd419"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-review-deadline",
+    "siteId": "site-b",
+    "hubId": "batch-cache",
+    "language": "en",
+    "path": "/articles/site-b-review-deadline/",
+    "title": "What changes for an urgent asynchronous review?",
+    "description": "What changes for an urgent asynchronous review?",
+    "question": "What changes for an urgent asynchronous review?",
+    "answer": "Original condition (3 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 4.6 — Shorter than the 24-hour expiry window. Changed condition (30 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 4.6 — Covers the 24-hour expiry window.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "baseline",
+        "title": "Conditions and baseline",
+        "text": "Compare the deadline before taking the batch rate into account. The expiry time is a processing bound. It does not guarantee a successful response by the deadline.",
+        "table": {
+          "caption": "Deadline (hours)",
+          "columns": [
+            "Model ID",
+            "3 hours",
+            "30 hours"
+          ],
+          "rows": [
+            [
+              "claude-haiku-4-5-20251001",
+              "Shorter than the 24-hour expiry window",
+              "Covers the 24-hour expiry window"
+            ],
+            [
+              "claude-sonnet-4-6",
+              "Shorter than the 24-hour expiry window",
+              "Covers the 24-hour expiry window"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service.",
+    "claims": [
+      {
+        "id": "site-b-review-deadline-answer",
+        "anchor": "answer",
+        "text": "Original condition (3 hours): Haiku 4.5 — Shorter than the 24-hour expiry window; Sonnet 4.6 — Shorter than the 24-hour expiry window. Changed condition (30 hours): Haiku 4.5 — Covers the 24-hour expiry window; Sonnet 4.6 — Covers the 24-hour expiry window.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-batch",
+            "locator": "batch-limitations"
+          }
+        ]
+      },
+      {
+        "id": "site-b-review-deadline-baseline",
+        "anchor": "baseline",
+        "text": "Compare the deadline before taking the batch rate into account. The expiry time is a processing bound. It does not guarantee a successful response by the deadline.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-batch",
+            "locator": "batch-limitations"
+          }
+        ]
+      },
+      {
+        "id": "site-b-review-deadline-limitations",
+        "anchor": "limitations",
+        "text": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-batch",
+            "locator": "batch-limitations"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "e68e0e4c2840e00e40f19c697906462033bdf65c3f6ea2b0a2a01102b4552c64",
+      "inputHash": "55dc40010d1ac2072a5c051d517b801fa26f2c0ee840667fe66069da0e98de2e"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-b-reused-glossary",
+    "siteId": "site-b",
+    "hubId": "batch-cache",
+    "language": "en",
+    "path": "/articles/site-b-reused-glossary/",
+    "title": "What changes for prefix caching for a shared translation glossary?",
+    "description": "What changes for prefix caching for a shared translation glossary?",
+    "question": "What changes for prefix caching for a shared translation glossary?",
+    "answer": "Original condition (2000 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum. Changed condition (4300 prefix tokens): Haiku 4.5 — Eligible at 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v3",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "baseline",
+        "title": "Conditions and baseline",
+        "text": "Put the fixed glossary before request-specific text. The no-cache case bills the full input at standard rates. A short prefix is processed without caching.",
+        "table": {
+          "caption": "Prefix length (tokens)",
+          "columns": [
+            "Model ID",
+            "2000 prefix tokens",
+            "4300 prefix tokens"
+          ],
+          "rows": [
+            [
+              "claude-haiku-4-5-20251001",
+              "Below the 4096-token minimum",
+              "Eligible at 4096-token minimum"
+            ],
+            [
+              "claude-sonnet-4-6",
+              "Eligible at 1024-token minimum",
+              "Eligible at 1024-token minimum"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service.",
+    "claims": [
+      {
+        "id": "site-b-reused-glossary-answer",
+        "anchor": "answer",
+        "text": "Original condition (2000 prefix tokens): Haiku 4.5 — Below the 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum. Changed condition (4300 prefix tokens): Haiku 4.5 — Eligible at 4096-token minimum; Sonnet 4.6 — Eligible at 1024-token minimum.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "cache-limitations"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      },
+      {
+        "id": "site-b-reused-glossary-baseline",
+        "anchor": "baseline",
+        "text": "Put the fixed glossary before request-specific text. The no-cache case bills the full input at standard rates. A short prefix is processed without caching.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "cache-limitations"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      },
+      {
+        "id": "site-b-reused-glossary-limitations",
+        "anchor": "limitations",
+        "text": "Pricing covers the listed components only. Exact matching and cache availability affect estimated reads. Actual account access and job completion depend on the live service.",
+        "context": "Anthropic-operated Claude Messages API. Standard USD pricing without regional modifiers or negotiated rates.",
+        "inputs": [
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-limits",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-versions",
+            "locator": "claude-sonnet-4-6"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "cache-limitations"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-haiku-4-5-20251001"
+          },
+          {
+            "sourceId": "claude-cache",
+            "locator": "claude-sonnet-4-6"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v3",
+      "contentHash": "0b27b2b88b0d58afd5da3686328cd9dddf10719f5f0ee3a42aebbb90d48dbe63",
+      "inputHash": "cfb60fa7f22d5c72fe942bed0f4ecf6fd8b0b9ba28bd88797dcaaea2b045f848"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-anchorage-04-temperature",
+    "siteId": "site-c",
+    "hubId": "monthly-temperature",
+    "language": "en",
+    "path": "/articles/site-c-anchorage-04-temperature/",
+    "title": "Anchorage in April: Road trip packing",
+    "description": "Anchorage in April: Road trip packing",
+    "question": "Anchorage in April: Road trip packing",
+    "answer": "At station USW00026451, the mean is 37.5 °F (3.1 °C). The difference from April to May is 10.6 °F (5.9 °C as a difference).",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Anchorage in April",
+              "USW00026451",
+              "37.5",
+              "3.1",
+              "0.43",
+              "10.9",
+              "4.9"
+            ],
+            [
+              "Anchorage in May",
+              "USW00026451",
+              "48.1",
+              "8.9",
+              "0.65",
+              "16.5",
+              "6.5"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "application",
+        "title": "Using the comparison",
+        "text": "Use the April to May difference to choose which monthly reference to pack for. A daily low can be far below the monthly mean, especially during an early departure."
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+    "claims": [
+      {
+        "id": "site-c-anchorage-04-temperature-answer",
+        "anchor": "answer",
+        "text": "At station USW00026451, the mean is 37.5 °F (3.1 °C). The difference from April to May is 10.6 °F (5.9 °C as a difference).",
+        "context": "Anchorage in April: Road trip packing",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=05"
+          }
+        ]
+      },
+      {
+        "id": "site-c-anchorage-04-temperature-observations",
+        "anchor": "observations",
+        "text": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+        "context": "Anchorage in April: Road trip packing",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=05"
+          }
+        ]
+      },
+      {
+        "id": "site-c-anchorage-04-temperature-application",
+        "anchor": "application",
+        "text": "Use the April to May difference to choose which monthly reference to pack for. A daily low can be far below the monthly mean, especially during an early departure.",
+        "context": "Anchorage in April: Road trip packing",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=05"
+          }
+        ]
+      },
+      {
+        "id": "site-c-anchorage-04-temperature-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+        "context": "Anchorage in April: Road trip packing",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00026451",
+            "locator": "DATE=05"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "35a3bb6f09c48685d07d593bab4d7cfc65cf85c23d04bf2576c0c7204f177a90",
+      "inputHash": "3a8c2ef41244ea4601b22d3d63e7336471dbeaf7a036980867ce86aa6314e126"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-minneapolis-10-temperature",
+    "siteId": "site-c",
+    "hubId": "monthly-temperature",
+    "language": "en",
+    "path": "/articles/site-c-minneapolis-10-temperature/",
+    "title": "Minneapolis in October: Late-season bike travel",
+    "description": "Minneapolis in October: Late-season bike travel",
+    "question": "Minneapolis in October: Late-season bike travel",
+    "answer": "At station USW00014922, the mean is 49.5 °F (9.7 °C). The difference from October to November is -14.7 °F (-8.2 °C as a difference).",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Minneapolis in October",
+              "USW00014922",
+              "49.5",
+              "9.7",
+              "2.58",
+              "65.5",
+              "9.5"
+            ],
+            [
+              "Minneapolis in November",
+              "USW00014922",
+              "34.8",
+              "1.6",
+              "1.61",
+              "40.9",
+              "8.3"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "application",
+        "title": "Using the comparison",
+        "text": "The October to November gap is relevant for seasonal equipment changes. For a cycling route, consult wind and freeze observations separately."
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+    "claims": [
+      {
+        "id": "site-c-minneapolis-10-temperature-answer",
+        "anchor": "answer",
+        "text": "At station USW00014922, the mean is 49.5 °F (9.7 °C). The difference from October to November is -14.7 °F (-8.2 °C as a difference).",
+        "context": "Minneapolis in October: Late-season bike travel",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-minneapolis-10-temperature-observations",
+        "anchor": "observations",
+        "text": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+        "context": "Minneapolis in October: Late-season bike travel",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-minneapolis-10-temperature-application",
+        "anchor": "application",
+        "text": "The October to November gap is relevant for seasonal equipment changes. For a cycling route, consult wind and freeze observations separately.",
+        "context": "Minneapolis in October: Late-season bike travel",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-minneapolis-10-temperature-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+        "context": "Minneapolis in October: Late-season bike travel",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00014922",
+            "locator": "DATE=11"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "a6237c38b0adc41abe22c776cbd686d2ead514b3473addd3684f7e0ca408ee40",
+      "inputHash": "5262c9f7957da961c1351158bee7aae368fae63fc8d9bbf46c2f58013e6de293"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-seattle-11-rain-days",
+    "siteId": "site-c",
+    "hubId": "rain-days",
+    "language": "en",
+    "path": "/articles/site-c-seattle-11-rain-days/",
+    "title": "Seattle in November: Choosing a month with fewer rainy days",
+    "description": "Seattle in November: Choosing a month with fewer rainy days",
+    "question": "Seattle in November: Choosing a month with fewer rainy days",
+    "answer": "Station USW00024233 reports 6.31 inches and 18.4 days with at least 0.01 inches. Relative to a 30-day calendar month this is 61.3% of days.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "The frequency threshold is 0.01 inches (0.254 mm); this includes qualifying precipitation types. For the calendar arithmetic February uses 28 days.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Seattle in November",
+              "USW00024233",
+              "46.5",
+              "8.1",
+              "6.31",
+              "160.3",
+              "18.4"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "application",
+        "title": "Using the comparison",
+        "text": "For a November itinerary the count of threshold days is a more direct frequency reference than the monthly volume. Keep an alternative venue for days when even a small total changes outdoor plans."
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+    "claims": [
+      {
+        "id": "site-c-seattle-11-rain-days-answer",
+        "anchor": "answer",
+        "text": "Station USW00024233 reports 6.31 inches and 18.4 days with at least 0.01 inches. Relative to a 30-day calendar month this is 61.3% of days.",
+        "context": "Seattle in November: Choosing a month with fewer rainy days",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-seattle-11-rain-days-observations",
+        "anchor": "observations",
+        "text": "The frequency threshold is 0.01 inches (0.254 mm); this includes qualifying precipitation types. For the calendar arithmetic February uses 28 days.",
+        "context": "Seattle in November: Choosing a month with fewer rainy days",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-seattle-11-rain-days-application",
+        "anchor": "application",
+        "text": "For a November itinerary the count of threshold days is a more direct frequency reference than the monthly volume. Keep an alternative venue for days when even a small total changes outdoor plans.",
+        "context": "Seattle in November: Choosing a month with fewer rainy days",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-seattle-11-rain-days-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+        "context": "Seattle in November: Choosing a month with fewer rainy days",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "2523fcd89a394efbd77839417d0aaeb3adf094af988b4465720c5110fe98d2ca",
+      "inputHash": "eceac53d2156601947f2b1c23cbd2b0dc92f3c47015bf8540c26f3b2ae36446c"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-tampa-07-rain-days",
+    "siteId": "site-c",
+    "hubId": "rain-days",
+    "language": "en",
+    "path": "/articles/site-c-tampa-07-rain-days/",
+    "title": "Tampa in July: Separating total volume from wet-day frequency",
+    "description": "Tampa in July: Separating total volume from wet-day frequency",
+    "question": "Tampa in July: Separating total volume from wet-day frequency",
+    "answer": "Station USW00012842 reports 7.75 inches and 16.6 days with at least 0.01 inches. The ratio of the two monthly normals is 0.467 inches per threshold day.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "Divide the published total by the published count, with no daily data in this calculation. The numerator can include precipitation below the day-count threshold.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Tampa in July",
+              "USW00012842",
+              "83.8",
+              "28.8",
+              "7.75",
+              "196.8",
+              "16.6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "application",
+        "title": "Using the comparison",
+        "text": "The July ratio indicates how much monthly water accompanies the normal wet-day count. It cannot estimate the duration of an afternoon shower or distinguish many short storms from longer rain."
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+    "claims": [
+      {
+        "id": "site-c-tampa-07-rain-days-answer",
+        "anchor": "answer",
+        "text": "Station USW00012842 reports 7.75 inches and 16.6 days with at least 0.01 inches. The ratio of the two monthly normals is 0.467 inches per threshold day.",
+        "context": "Tampa in July: Separating total volume from wet-day frequency",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00012842",
+            "locator": "DATE=07"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tampa-07-rain-days-observations",
+        "anchor": "observations",
+        "text": "Divide the published total by the published count, with no daily data in this calculation. The numerator can include precipitation below the day-count threshold.",
+        "context": "Tampa in July: Separating total volume from wet-day frequency",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00012842",
+            "locator": "DATE=07"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tampa-07-rain-days-application",
+        "anchor": "application",
+        "text": "The July ratio indicates how much monthly water accompanies the normal wet-day count. It cannot estimate the duration of an afternoon shower or distinguish many short storms from longer rain.",
+        "context": "Tampa in July: Separating total volume from wet-day frequency",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00012842",
+            "locator": "DATE=07"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tampa-07-rain-days-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+        "context": "Tampa in July: Separating total volume from wet-day frequency",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00012842",
+            "locator": "DATE=07"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "ac2ce661898af0cbb88a0f534bd89d1325caf17342c320ac43eb386f43725fa8",
+      "inputHash": "b5ba5d3a1e9bd06630d7bfb9f2ced072225736869e53390b3374cda9345a1204"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-tucson-06-shift",
+    "siteId": "site-c",
+    "hubId": "seasonal-shifts",
+    "language": "en",
+    "path": "/articles/site-c-tucson-06-shift/",
+    "title": "Tucson in June: Summer share of annual precipitation",
+    "description": "Tucson in June: Summer share of annual precipitation",
+    "question": "Tucson in June: Summer share of annual precipitation",
+    "answer": "At station USW00023160, June has 86.1 °F mean and 0.23 inches. The June–July–August normals sum to 4.42 inches, or 41.7% of the 10.61-inch sum of all monthly normals.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "Use three calendar months for the seasonal subtotal and every month from this station for the denominator. The denominator sums already-rounded monthly values.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Tucson in June",
+              "USW00023160",
+              "86.1",
+              "30.1",
+              "0.23",
+              "5.8",
+              "1.6"
+            ],
+            [
+              "Tucson in July",
+              "USW00023160",
+              "88.2",
+              "31.2",
+              "2.21",
+              "56.1",
+              "8.8"
+            ],
+            [
+              "Tucson in August",
+              "USW00023160",
+              "86.9",
+              "30.5",
+              "1.98",
+              "50.3",
+              "8.5"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "application",
+        "title": "Using the comparison",
+        "text": "Keep June, July and August together for the summer numerator. This captures the early summer month as well as the monsoon-period months and avoids estimating a seasonal total from August alone."
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+    "claims": [
+      {
+        "id": "site-c-tucson-06-shift-answer",
+        "anchor": "answer",
+        "text": "At station USW00023160, June has 86.1 °F mean and 0.23 inches. The June–July–August normals sum to 4.42 inches, or 41.7% of the 10.61-inch sum of all monthly normals.",
+        "context": "Tucson in June: Summer share of annual precipitation",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=01"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=02"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=03"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=05"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=06"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=07"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=08"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=09"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=12"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tucson-06-shift-observations",
+        "anchor": "observations",
+        "text": "Use three calendar months for the seasonal subtotal and every month from this station for the denominator. The denominator sums already-rounded monthly values.",
+        "context": "Tucson in June: Summer share of annual precipitation",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=01"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=02"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=03"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=05"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=06"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=07"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=08"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=09"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=12"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tucson-06-shift-application",
+        "anchor": "application",
+        "text": "Keep June, July and August together for the summer numerator. This captures the early summer month as well as the monsoon-period months and avoids estimating a seasonal total from August alone.",
+        "context": "Tucson in June: Summer share of annual precipitation",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=01"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=02"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=03"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=05"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=06"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=07"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=08"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=09"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=12"
+          }
+        ]
+      },
+      {
+        "id": "site-c-tucson-06-shift-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+        "context": "Tucson in June: Summer share of annual precipitation",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=01"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=02"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=03"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=04"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=05"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=06"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=07"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=08"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=09"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=10"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00023160",
+            "locator": "DATE=12"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "a8345d687cb0255ed1e3dea370b64a470c6e6282252a400608489a841a6f8833",
+      "inputHash": "c73bb9716ab4fa4b09350b57d2c8abb6b31c73cab233f57a2ee0021a52d90fad"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-c-seattle-new-york-11",
+    "siteId": "site-c",
+    "hubId": "city-comparisons",
+    "language": "en",
+    "path": "/articles/site-c-seattle-new-york-11/",
+    "title": "Seattle and New York in November: Compare rain frequency and volume",
+    "description": "Seattle and New York in November: Compare rain frequency and volume",
+    "question": "Seattle and New York in November: Compare rain frequency and volume",
+    "answer": "For Seattle (USW00024233) and New York (USW00094728), Seattle minus New York is 9.2 wet days and 2.73 inches.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v2",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "observations",
+        "title": "Station observations",
+        "text": "Amount and frequency agree in direction for this month. Compare the two gaps separately to see which quantity matters to the decision.",
+        "table": {
+          "caption": "NOAA monthly normals · 1991–2020",
+          "columns": [
+            "Place and month",
+            "Station ID",
+            "Mean (°F)",
+            "Mean (°C)",
+            "Precipitation (in)",
+            "Precipitation (mm)",
+            "Days ≥ 0.01 in"
+          ],
+          "rows": [
+            [
+              "Seattle in November",
+              "USW00024233",
+              "46.5",
+              "8.1",
+              "6.31",
+              "160.3",
+              "18.4"
+            ],
+            [
+              "New York in November",
+              "USW00094728",
+              "48.0",
+              "8.9",
+              "3.58",
+              "90.9",
+              "9.2"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+    "claims": [
+      {
+        "id": "site-c-seattle-new-york-11-answer",
+        "anchor": "answer",
+        "text": "For Seattle (USW00024233) and New York (USW00094728), Seattle minus New York is 9.2 wet days and 2.73 inches.",
+        "context": "Seattle and New York in November: Compare rain frequency and volume",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00094728",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-seattle-new-york-11-observations",
+        "anchor": "observations",
+        "text": "Amount and frequency agree in direction for this month. Compare the two gaps separately to see which quantity matters to the decision.",
+        "context": "Seattle and New York in November: Compare rain frequency and volume",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00094728",
+            "locator": "DATE=11"
+          }
+        ]
+      },
+      {
+        "id": "site-c-seattle-new-york-11-limitations",
+        "anchor": "limitations",
+        "text": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+        "context": "Seattle and New York in November: Compare rain frequency and volume",
+        "inputs": [
+          {
+            "sourceId": "noaa-usw00024233",
+            "locator": "DATE=11"
+          },
+          {
+            "sourceId": "noaa-usw00094728",
+            "locator": "DATE=11"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+      "revision": "v2",
+      "contentHash": "0c81308903922e3aea4aa0199818a812dd71b0b08e6368fe5fd6a0d3bc5b60f9",
+      "inputHash": "c7064da7d6e8f9bb4d8f08da873791f42071cf26a70d0345b7ba9aa02007f0dd"
+    }
+  }
+]

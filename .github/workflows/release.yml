@@ -1,0 +1,50 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Verify
+        run: go test -count=1 ./...
+      - name: Build immutable bundle
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p release/hashcrab-${VERSION}
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o release/hashcrab-${VERSION}/hashcrab-linux-amd64 ./cmd/hashcrab
+          cp -R deploy docs schemas release/hashcrab-${VERSION}/
+          mkdir -p release/hashcrab-${VERSION}/content
+          cp -R content/editorial content/twins release/hashcrab-${VERSION}/content/
+          mkdir -p release/hashcrab-${VERSION}/config
+          cp config/lab.twins.yaml release/hashcrab-${VERSION}/config/
+          cp README.md go.mod release/hashcrab-${VERSION}/
+          (
+            cd release/hashcrab-${VERSION}
+            ./hashcrab-linux-amd64 content-check --config deploy/config/lab.production.yaml --report /tmp/hashcrab-quality.json
+            ./hashcrab-linux-amd64 generate --config deploy/config/lab.production.yaml --out /tmp/hashcrab-release
+            ./hashcrab-linux-amd64 preflight --config deploy/config/lab.production.yaml --root /tmp/hashcrab-release
+            ./hashcrab-linux-amd64 generate --config config/lab.twins.yaml --out /tmp/hashcrab-twins-release
+            ./hashcrab-linux-amd64 preflight --config config/lab.twins.yaml --root /tmp/hashcrab-twins-release
+          )
+          printf '%s\n' "${GITHUB_SHA}" > release/hashcrab-${VERSION}/SOURCE_COMMIT
+          (cd release && zip -q -r "hashcrab-${VERSION}-linux-amd64.zip" "hashcrab-${VERSION}")
+          sha256sum release/hashcrab-${VERSION}-linux-amd64.zip > release/hashcrab-${VERSION}-linux-amd64.zip.sha256
+          jq -n --arg schema 'hashcrab-release.v1' --arg version "${VERSION}" --arg commit "${GITHUB_SHA}" --arg go "$(go version)" --arg sha "$(cut -d' ' -f1 release/hashcrab-${VERSION}-linux-amd64.zip.sha256)" '{schema:$schema,version:$version,sourceCommit:$commit,toolchain:$go,artifactSha256:$sha}' > release/hashcrab-${VERSION}-manifest.json
+      - name: Publish tag release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: gh release create "${VERSION}" release/hashcrab-${VERSION}-linux-amd64.zip release/hashcrab-${VERSION}-linux-amd64.zip.sha256 release/hashcrab-${VERSION}-manifest.json --verify-tag --generate-notes

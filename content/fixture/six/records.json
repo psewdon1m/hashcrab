@@ -1,0 +1,554 @@
+[
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-median-latency",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-median-latency/",
+    "title": "Middle latency in a sorted local sample",
+    "description": "Middle latency in a sorted local sample",
+    "question": "Middle latency in a sorted local sample",
+    "answer": "Synthetic result: 25 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "Sort the three latency readings and select the middle value. The slow tail is outside this statistic.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "25"
+            ],
+            [
+              "3",
+              "80"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-median-latency-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 25 ms.",
+        "context": "Middle latency in a sorted local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "median-latency"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-median-latency-calculation",
+        "anchor": "calculation",
+        "text": "Sort the three latency readings and select the middle value. The slow tail is outside this statistic.",
+        "context": "Middle latency in a sorted local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "median-latency"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-median-latency-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "Middle latency in a sorted local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "median-latency"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 25 ms.",
+      "revision": "v1",
+      "contentHash": "e73ad985b2a17079be888756c189dd0568656c1c3c8fdc145534fe418f7d2bfe",
+      "inputHash": "aa183db40fbde03b4b56cb4780700426007e59a7d831376c5f0be6b325371670"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-latency-span",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-latency-span/",
+    "title": "Latency span across a local sample",
+    "description": "Latency span across a local sample",
+    "question": "Latency span across a local sample",
+    "answer": "Synthetic result: 81 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "Subtract the fastest reading from the slowest to show the range. The range does not locate a typical request.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "42"
+            ],
+            [
+              "3",
+              "93"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-latency-span-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 81 ms.",
+        "context": "Latency span across a local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "latency-span"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-latency-span-calculation",
+        "anchor": "calculation",
+        "text": "Subtract the fastest reading from the slowest to show the range. The range does not locate a typical request.",
+        "context": "Latency span across a local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "latency-span"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-latency-span-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "Latency span across a local sample",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "latency-span"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 81 ms.",
+      "revision": "v1",
+      "contentHash": "6b1e988038a9e51d02e90ef414cd2239443ef537df06055a400ac9935fb7ed37",
+      "inputHash": "0d1fcac387aa6a95a732683d6d86737628596c6de9aaf3578c24016a9a3201a9"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-end-to-end",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-end-to-end/",
+    "title": "End-to-end time from sequential local steps",
+    "description": "End-to-end time from sequential local steps",
+    "question": "End-to-end time from sequential local steps",
+    "answer": "Synthetic result: 39 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "The three steps run serially, so add their durations. Concurrent stages would require a different estimate.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "8"
+            ],
+            [
+              "2",
+              "11"
+            ],
+            [
+              "3",
+              "20"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-end-to-end-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 39 ms.",
+        "context": "End-to-end time from sequential local steps",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "end-to-end"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-end-to-end-calculation",
+        "anchor": "calculation",
+        "text": "The three steps run serially, so add their durations. Concurrent stages would require a different estimate.",
+        "context": "End-to-end time from sequential local steps",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "end-to-end"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-end-to-end-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "End-to-end time from sequential local steps",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "end-to-end"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 39 ms.",
+      "revision": "v1",
+      "contentHash": "8261d1b53dc190c6e467a690ba613f3be1883ab906d37542d9337e3e67e61975",
+      "inputHash": "1e205e4fec02043be327fc4f342aeacdeec98fdf6ee497a5ad50a0b735c70baa"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-parallel-time",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-parallel-time/",
+    "title": "Completion time for parallel local tasks",
+    "description": "Completion time for parallel local tasks",
+    "question": "Completion time for parallel local tasks",
+    "answer": "Synthetic result: 95 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "The stage ends when its slowest task finishes. Summing tasks would answer a different question.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "80"
+            ],
+            [
+              "2",
+              "95"
+            ],
+            [
+              "3",
+              "53"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-parallel-time-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 95 ms.",
+        "context": "Completion time for parallel local tasks",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "parallel-time"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-parallel-time-calculation",
+        "anchor": "calculation",
+        "text": "The stage ends when its slowest task finishes. Summing tasks would answer a different question.",
+        "context": "Completion time for parallel local tasks",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "parallel-time"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-parallel-time-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "Completion time for parallel local tasks",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "parallel-time"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 95 ms.",
+      "revision": "v1",
+      "contentHash": "d9f73cf9215e39f0664761a35174533a718e14c4702d6db8455272a7ce694613",
+      "inputHash": "4a6b808c02ccd5fbe26f9de60767d8b7d46f97481c3f577a24f575a0859d3c07"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-fixed-overhead",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-fixed-overhead/",
+    "title": "Local task time after removing setup",
+    "description": "Local task time after removing setup",
+    "question": "Local task time after removing setup",
+    "answer": "Synthetic result: 130 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "Subtract a separately measured setup duration from wall-clock time. This assumes the steps do not overlap.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "160"
+            ],
+            [
+              "2",
+              "30"
+            ],
+            [
+              "3",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-fixed-overhead-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 130 ms.",
+        "context": "Local task time after removing setup",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "fixed-overhead"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-fixed-overhead-calculation",
+        "anchor": "calculation",
+        "text": "Subtract a separately measured setup duration from wall-clock time. This assumes the steps do not overlap.",
+        "context": "Local task time after removing setup",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "fixed-overhead"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-fixed-overhead-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "Local task time after removing setup",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "fixed-overhead"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 130 ms.",
+      "revision": "v1",
+      "contentHash": "27e7ad89a2a0c54a83c19b6992308d8cad74011aadb99780dc3760e3fd3026db",
+      "inputHash": "dfd8a97da6e086e546a21915d5e014ccba9380f673204050c41bf6dd3ee59173"
+    }
+  },
+  {
+    "schema": "hashcrab-article.v1",
+    "id": "site-a-fixture-tail-bound",
+    "siteId": "site-a",
+    "hubId": "forms-dialogs",
+    "language": "en",
+    "path": "/articles/site-a-fixture-tail-bound/",
+    "title": "Difference above a local benchmark target",
+    "description": "Difference above a local benchmark target",
+    "question": "Difference above a local benchmark target",
+    "answer": "Synthetic result: 14 ms.",
+    "asOf": "2026-12-16T00:00:00Z",
+    "revision": "v1",
+    "author": "HashCrab Research",
+    "sections": [
+      {
+        "id": "calculation",
+        "title": "Local calculation",
+        "text": "Compare the sample maximum with the stated target. This difference does not estimate an exceedance probability.",
+        "table": {
+          "caption": "Synthetic worksheet",
+          "columns": [
+            "Input",
+            "Duration (ms)"
+          ],
+          "rows": [
+            [
+              "1",
+              "114"
+            ],
+            [
+              "2",
+              "100"
+            ],
+            [
+              "3",
+              "60"
+            ]
+          ]
+        }
+      }
+    ],
+    "limitations": "All input values were created for a rendering test. They do not represent observed traffic.",
+    "claims": [
+      {
+        "id": "site-a-fixture-tail-bound-answer",
+        "anchor": "answer",
+        "text": "Synthetic result: 14 ms.",
+        "context": "Difference above a local benchmark target",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "tail-bound"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-tail-bound-calculation",
+        "anchor": "calculation",
+        "text": "Compare the sample maximum with the stated target. This difference does not estimate an exceedance probability.",
+        "context": "Difference above a local benchmark target",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "tail-bound"
+          }
+        ]
+      },
+      {
+        "id": "site-a-fixture-tail-bound-limitations",
+        "anchor": "limitations",
+        "text": "All input values were created for a rendering test. They do not represent observed traffic.",
+        "context": "Difference above a local benchmark target",
+        "inputs": [
+          {
+            "sourceId": "fixture-latency",
+            "locator": "tail-bound"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "accepted",
+      "date": "2026-12-16T00:00:00Z",
+      "method": "independent-calculation.v3",
+      "tool": "HashCrab independent source and editorial verification",
+      "result": "Checked fixture worksheet and expected result: 14 ms.",
+      "revision": "v1",
+      "contentHash": "b8c488348627fffd50959095d8d833379e7a96c8525929c3b2646635f3856cf5",
+      "inputHash": "917afb0335dc7b2b880d319f6ee5152decb79bc1d87d658e622a559f38829c17"
+    }
+  }
+]

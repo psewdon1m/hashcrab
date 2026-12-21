@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hashcrab.invalid/backup-manifest.v1.schema.json",
+  "title": "Hashcrab backup manifest v1",
+  "type": "object",
+  "required": ["schemaVersion", "createdAt", "application", "appVersion", "databaseSchema", "restoreMode", "members", "recordCounts"],
+  "properties": {
+    "schemaVersion": {"const": "hashcrab.backup.v1"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "application": {"const": "hashcrab"},
+    "appVersion": {"type": "string", "minLength": 1},
+    "databaseSchema": {"type": "array", "items": {"type": "string"}},
+    "restoreMode": {"const": "create-new"},
+    "members": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/member"}},
+    "recordCounts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+  },
+  "$defs": {
+    "member": {
+      "type": "object",
+      "required": ["path", "sha256", "size"],
+      "properties": {
+        "path": {"enum": ["data/hashcrab.db", "README.txt"]},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "size": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

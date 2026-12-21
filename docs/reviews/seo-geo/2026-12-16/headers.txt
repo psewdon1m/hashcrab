@@ -1,0 +1,20 @@
+web.hashcrab.example /articles/site-a-array-sort-groups/
+  HTTP/1.1 200 OK
+  Content-Type: text/html
+web.hashcrab.example /machine/site-a-array-sort-groups.md
+  HTTP/1.1 200 OK
+  Content-Type: text/markdown
+web.hashcrab.example /machine/site-a-array-sort-groups.json
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+web.hashcrab.example /api/evidence/site-a-array-sort-groups.json
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+web.hashcrab.example /llms.txt
+  HTTP/1.1 404 Not Found
+agent-web.hashcrab.example /.well-known/c4c.json
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+  X-Robots-Tag: noindex, nofollow
+agent-web.hashcrab.example /robots.txt
+  HTTP/1.1 404 Not Found

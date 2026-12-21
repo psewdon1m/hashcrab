@@ -1,0 +1,12 @@
+=== RUN   TestReusedRunBecomesCurrentAndFreezes
+--- PASS: TestReusedRunBecomesCurrentAndFreezes (0.52s)
+=== RUN   TestSharedPhysicalFileKeepsWindowScope
+--- PASS: TestSharedPhysicalFileKeepsWindowScope (0.56s)
+=== RUN   TestImportRejectsConflictingConfigBeforeAndAfterSnapshot
+--- PASS: TestImportRejectsConflictingConfigBeforeAndAfterSnapshot (0.48s)
+=== RUN   TestCleanIdleBucketsAndObservationGaps
+--- PASS: TestCleanIdleBucketsAndObservationGaps (0.56s)
+=== RUN   TestRouteAndWireRepresentationMustAgree
+--- PASS: TestRouteAndWireRepresentationMustAgree (0.53s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	2.668s

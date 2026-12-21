@@ -1,0 +1,17 @@
+package twins
+
+import (
+    "testing"
+    "time"
+)
+
+func TestAuditRetryAfter(t *testing.T) {
+    now := time.Date(2027,1,15,0,0,0,0,time.UTC)
+    for _, c := range []struct{seconds string; expected time.Duration}{
+        {"600", 600*time.Second}, {"86400",86400*time.Second}, {"86401",86401*time.Second},
+    } {
+        state, next := indexTransition(1, 429, c.seconds, now)
+        t.Logf("Retry-After=%s, state=%s, delay=%v",c.seconds,state,next.Sub(now))
+        if state=="retry" && next.Sub(now)<c.expected { t.Errorf("retry scheduled earlier than Retry-After=%s",c.seconds) }
+    }
+}

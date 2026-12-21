@@ -1,0 +1,99 @@
+package main
+
+import (
+	"context"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/hashcrab/hashcrab/internal/aggregate"
+	"github.com/hashcrab/hashcrab/internal/classify"
+	"github.com/hashcrab/hashcrab/internal/corpus"
+	"github.com/hashcrab/hashcrab/internal/events"
+	"github.com/hashcrab/hashcrab/internal/report"
+)
+
+func TestRepeatAuditBoundaryReplays(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "edges")
+	must(t, err)
+	defer l.db.Close()
+	p := s.pages("site-a", "machine")[0]
+	var raw []events.RawEdgeEvent
+	end := l.start.Add(28 * 24 * time.Hour)
+	for i, at := range []time.Time{l.start.Add(-time.Nanosecond), l.start, end.Add(-time.Nanosecond), end} {
+		e := s.event(i+1, 0, 1, p, "content_html")
+		e.Timestamp = at.Format(time.RFC3339Nano)
+		raw = append(raw, e)
+	}
+	ingest, err := l.ingest(ctx, raw)
+	must(t, err)
+	if ingest.Inserted != 4 {
+		t.Fatalf("invalid fixture: %+v", ingest)
+	}
+	must(t, l.classify(ctx))
+	original, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	outside, err := l.ingest(ctx, []events.RawEdgeEvent{raw[0], raw[3], raw[3]})
+	must(t, err)
+	after, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	if outside.Duplicates != 3 || original.RunID != after.RunID || original.InputWatermark != after.InputWatermark {
+		t.Fatal("replays outside window changed calculation")
+	}
+	inside, err := l.ingest(ctx, []events.RawEdgeEvent{raw[1], raw[1], raw[2]})
+	must(t, err)
+	if inside.Duplicates != 3 {
+		t.Fatal("lost replays")
+	}
+	if err := aggregate.Seal(ctx, l.db.DB, l.window, l.now); err == nil {
+		t.Fatal("stale rollup frozen")
+	}
+	final, err := aggregate.Run(ctx, l.db.DB, l.window)
+	must(t, err)
+	must(t, aggregate.Seal(ctx, l.db.DB, l.window, l.now))
+	result, err := report.Build(ctx, l.db.DB, l.window, true)
+	must(t, err)
+	q := result.Observation.Quality
+	t.Logf("runs=%d/%d/%d global duplicates=6 in-window lines=%d facts=%d duplicates=%d deliveries=%d", original.RunID, after.RunID, final.RunID, q.Lines, q.Inserted, q.Duplicates, result.Observation.Total.Deliveries)
+	if final.RunID == original.RunID || q.Lines != 5 || q.Inserted != 2 || q.Duplicates != 3 || q.Uncertain != 0 || result.Observation.Total.Deliveries != 2 {
+		t.Fatal("incorrect window scope")
+	}
+}
+
+func TestRepeatAuditRollbackAtLastArticle(t *testing.T) {
+	ctx := context.Background()
+	s := testSuite(t)
+	l, err := s.open(ctx, "prior")
+	must(t, err)
+	defer l.db.Close()
+	cfg := l.cfg
+	cfg.Experiment.SnapshotVersion += "-next"
+	cfg.Experiment.ID += "-next"
+	m, err := corpus.Generate(cfg, filepath.Join(t.TempDir(), "next"))
+	must(t, err)
+	before := catalogDigest(t, l.db.DB)
+	exec(t, l, `CREATE TRIGGER reject_last BEFORE INSERT ON observation_window_pages
+ WHEN NEW.window_id='next' AND (SELECT COUNT(*) FROM observation_window_pages WHERE window_id='next')=215
+ BEGIN SELECT RAISE(ABORT,'last article failure'); END`)
+	apply := func() error {
+		return corpus.ImportAndPrepareWindow(ctx, l.db.DB, cfg, m, "next", classify.Version, aggregate.Version, classify.SeedRegistryTx)
+	}
+	err = apply()
+	if err == nil || !strings.Contains(err.Error(), "last article failure") {
+		t.Fatalf("expected last article failure, got %v", err)
+	}
+	if catalogDigest(t, l.db.DB) != before {
+		t.Fatal("catalog, assignments, registry or window changed")
+	}
+	exec(t, l, "DROP TRIGGER reject_last")
+	must(t, apply())
+	var n int
+	must(t, l.db.DB.QueryRow("SELECT COUNT(*) FROM observation_window_pages WHERE window_id='next' AND eligible=1").Scan(&n))
+	if n != 216 {
+		t.Fatalf("eligible=%d", n)
+	}
+	t.Logf("rollback on 216th row: catalog unchanged, retry eligible=%d", n)
+}

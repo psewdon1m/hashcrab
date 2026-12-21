@@ -1,0 +1,1359 @@
+[
+  {
+    "id": "site-a-modal-inert",
+    "contentHash": "328c8d72624ff1246abbc06b5359f88243cd2f4db1a7255599764b356916f017",
+    "inputHash": "09ddd2460b9556bc154013d9fe0159fce4fd13177a8f147a02f40c08420616d9",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLDialogElement.showModal"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLElement.inert"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.display.block"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.selectors.has"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "html.elements.dialog"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for modal dialog with a styled surrounding form?",
+      "original": [
+        "html.elements.dialog",
+        "api.HTMLDialogElement.showModal",
+        "api.HTMLElement.inert",
+        "css.selectors.has"
+      ],
+      "alternate": [
+        "html.elements.dialog",
+        "api.HTMLDialogElement.showModal",
+        "api.HTMLElement.inert",
+        "css.properties.display.block"
+      ],
+      "action": "Use an explicit open-state class to set the surrounding display state. Keep showModal and inert for the behavior.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "105",
+            "limiting": [
+              "css.selectors.has"
+            ]
+          },
+          "alternate": {
+            "version": "102",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "121",
+            "limiting": [
+              "css.selectors.has"
+            ]
+          },
+          "alternate": {
+            "version": "112",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "15.5",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          },
+          "alternate": {
+            "version": "15.5",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "15.5",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          },
+          "alternate": {
+            "version": "15.5",
+            "limiting": [
+              "api.HTMLElement.inert"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-a-dialog-result",
+    "contentHash": "c8f0a49770e7739d7eb9513190625071f60ad947cf00651e1038f51520288ed7",
+    "inputHash": "5710c1861ac82027d473292f8c938c46e6e9c7f2149d8135ea10c3b8bfd856ae",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLDialogElement.close"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLDialogElement.returnValue"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLDialogElement.showModal"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for collect a confirmation result from a modal?",
+      "original": [
+        "api.HTMLDialogElement.showModal",
+        "api.HTMLDialogElement.close",
+        "api.HTMLDialogElement.returnValue"
+      ],
+      "alternate": [
+        "api.HTMLDialogElement.showModal",
+        "api.HTMLDialogElement.close"
+      ],
+      "action": "Remove the result return channel and handle the result in the initiating click handler. Closing the dialog alone no longer carries the value.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "37",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close",
+              "api.HTMLDialogElement.returnValue"
+            ]
+          },
+          "alternate": {
+            "version": "37",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "98",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close",
+              "api.HTMLDialogElement.returnValue"
+            ]
+          },
+          "alternate": {
+            "version": "98",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close",
+              "api.HTMLDialogElement.returnValue"
+            ]
+          },
+          "alternate": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close",
+              "api.HTMLDialogElement.returnValue"
+            ]
+          },
+          "alternate": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLDialogElement.showModal",
+              "api.HTMLDialogElement.close"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-a-container-heading",
+    "contentHash": "5abfa728d1640f7bf40309542b3dba7b373c8201a6dc350831b249c9168523bf",
+    "inputHash": "9a329b2296074cda0927152a9aa03d7fdfa1c463b69465139fce2e95c7e5dccf",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.at-rules.container"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.container-type"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.text-wrap.balance"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for balance a heading in a container-aware card?",
+      "original": [
+        "css.properties.container-type",
+        "css.at-rules.container",
+        "css.properties.text-wrap.balance"
+      ],
+      "alternate": [
+        "css.properties.container-type",
+        "css.at-rules.container"
+      ],
+      "action": "Use ordinary wrapping and keep container queries. The typography can leave a short final line.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "114",
+            "limiting": [
+              "css.properties.text-wrap.balance"
+            ]
+          },
+          "alternate": {
+            "version": "105",
+            "limiting": [
+              "css.properties.container-type",
+              "css.at-rules.container"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "121",
+            "limiting": [
+              "css.properties.text-wrap.balance"
+            ]
+          },
+          "alternate": {
+            "version": "110",
+            "limiting": [
+              "css.properties.container-type",
+              "css.at-rules.container"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "17.5",
+            "limiting": [
+              "css.properties.text-wrap.balance"
+            ]
+          },
+          "alternate": {
+            "version": "16",
+            "limiting": [
+              "css.properties.container-type",
+              "css.at-rules.container"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "17.5",
+            "limiting": [
+              "css.properties.text-wrap.balance"
+            ]
+          },
+          "alternate": {
+            "version": "16",
+            "limiting": [
+              "css.properties.container-type",
+              "css.at-rules.container"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-a-logical-inline",
+    "contentHash": "6633350a6173d0cf4031888bcaa31b06a0c6d773964e0567fd606fb8846a8154",
+    "inputHash": "55a18501516cfae7e73982e109c6d652e10496718506cd821b0a3ec8f68d71ad",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.border-start-start-radius"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.padding-block"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "css.properties.padding-block-start"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for apply logical padding and rounded corners to a card?",
+      "original": [
+        "css.properties.padding-block",
+        "css.properties.padding-block-start",
+        "css.properties.border-start-start-radius"
+      ],
+      "alternate": [
+        "css.properties.padding-block",
+        "css.properties.padding-block-start"
+      ],
+      "action": "Remove the accent corner if square corners suit both writing directions. The logical spacing stays.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "89",
+            "limiting": [
+              "css.properties.border-start-start-radius"
+            ]
+          },
+          "alternate": {
+            "version": "87",
+            "limiting": [
+              "css.properties.padding-block"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "66",
+            "limiting": [
+              "css.properties.padding-block",
+              "css.properties.border-start-start-radius"
+            ]
+          },
+          "alternate": {
+            "version": "66",
+            "limiting": [
+              "css.properties.padding-block"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "15",
+            "limiting": [
+              "css.properties.border-start-start-radius"
+            ]
+          },
+          "alternate": {
+            "version": "14.1",
+            "limiting": [
+              "css.properties.padding-block"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "15",
+            "limiting": [
+              "css.properties.border-start-start-radius"
+            ]
+          },
+          "alternate": {
+            "version": "14.5",
+            "limiting": [
+              "css.properties.padding-block"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-a-image-loading",
+    "contentHash": "be540ee8a0f8a6159277ffd5f524ae8068ed9e7e08a8ca8126783f0a5389db4c",
+    "inputHash": "0f2d9110064eeacf5dba5a64ea2a0508d4f89e8bafb38c6a4ee1d1e0d38e8a36",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLImageElement.decode"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "api.HTMLImageElement.loading"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "html.elements.img.srcset"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for a responsive gallery with delayed image decoding?",
+      "original": [
+        "html.elements.img.srcset",
+        "api.HTMLImageElement.loading",
+        "api.HTMLImageElement.decode"
+      ],
+      "alternate": [
+        "html.elements.img.srcset",
+        "api.HTMLImageElement.loading"
+      ],
+      "action": "Drop the script-controlled decode step and let the image paint normally. A coordinated transition is no longer guaranteed.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "77",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          },
+          "alternate": {
+            "version": "77",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "75",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          },
+          "alternate": {
+            "version": "75",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          },
+          "alternate": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          },
+          "alternate": {
+            "version": "15.4",
+            "limiting": [
+              "api.HTMLImageElement.loading"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-a-immutable-array",
+    "contentHash": "02985280e76881f97e66ae2a5c7f4970783610915e5b7308186dc388a9767f3c",
+    "inputHash": "096b6ea0981a18c1d987b6a03035ff39fefa613bd5a4688570de7b930fd793ab",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "javascript.builtins.Array.slice"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "javascript.builtins.Array.toReversed"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "javascript.builtins.Array.toSorted"
+      },
+      {
+        "sourceId": "mdn-bcd",
+        "locator": "javascript.builtins.Array.with"
+      }
+    ],
+    "verified": {
+      "question": "What browser versions does this implementation require for reorder a table without mutating its input array?",
+      "original": [
+        "javascript.builtins.Array.toSorted",
+        "javascript.builtins.Array.toReversed",
+        "javascript.builtins.Array.with"
+      ],
+      "alternate": [
+        "javascript.builtins.Array.toSorted",
+        "javascript.builtins.Array.toReversed",
+        "javascript.builtins.Array.slice"
+      ],
+      "action": "Make a private slice for the replacement row and assign the value in that copy. Keep toSorted and toReversed for the other operations.",
+      "thresholds": [
+        {
+          "browser": "chrome",
+          "original": {
+            "version": "110",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed",
+              "javascript.builtins.Array.with"
+            ]
+          },
+          "alternate": {
+            "version": "110",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed"
+            ]
+          }
+        },
+        {
+          "browser": "firefox",
+          "original": {
+            "version": "115",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed",
+              "javascript.builtins.Array.with"
+            ]
+          },
+          "alternate": {
+            "version": "115",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed"
+            ]
+          }
+        },
+        {
+          "browser": "safari",
+          "original": {
+            "version": "16",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed",
+              "javascript.builtins.Array.with"
+            ]
+          },
+          "alternate": {
+            "version": "16",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed"
+            ]
+          }
+        },
+        {
+          "browser": "safari_ios",
+          "original": {
+            "version": "16",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed",
+              "javascript.builtins.Array.with"
+            ]
+          },
+          "alternate": {
+            "version": "16",
+            "limiting": [
+              "javascript.builtins.Array.toSorted",
+              "javascript.builtins.Array.toReversed"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "site-b-transcript-appendix",
+    "contentHash": "74bc05b9d506c16848eb1ed11de747156c6ff4b9742adcce2c66ea77bd3e2dbc",
+    "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-context",
+        "locator": "context-window-overflow-behavior"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "What fits in one request for a long interview transcript and verbatim appendix?",
+      "rule": "Both limits apply. Effective output is the smaller of the output cap and context remaining after input.",
+      "input": 118500,
+      "output": [
+        70000,
+        48000
+      ],
+      "verdict": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "claude-haiku-4-5-20251001",
+          "200000",
+          "64000",
+          "11500",
+          "-6000",
+          "exceeds",
+          "fits"
+        ],
+        [
+          "claude-sonnet-4-6",
+          "1000000",
+          "128000",
+          "811500",
+          "58000",
+          "fits",
+          "fits"
+        ]
+      ],
+      "explanation": "The first model has 81500 tokens of context after the transcript, but can generate at most 64000. Reducing the appendix to 48000 is a direct test of the standalone output cap."
+    }
+  },
+  {
+    "id": "site-b-incident-timeline",
+    "contentHash": "34d7b3de9028add7b9e8a2676e33caa77cddb4b4f644f6c70d02141ce8749899",
+    "inputHash": "4666972ffb87ca1af99f1705de4af5017f7cd884de4e24af67815111a7ea527f",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-context",
+        "locator": "context-window-overflow-behavior"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "What fits in one request for an incident timeline beside the log dump?",
+      "rule": "Both limits apply. Effective output is the smaller of the output cap and context remaining after input.",
+      "input": 191800,
+      "output": [
+        14000,
+        7000
+      ],
+      "verdict": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "claude-haiku-4-5-20251001",
+          "200000",
+          "64000",
+          "-5800",
+          "50000",
+          "exceeds",
+          "fits"
+        ],
+        [
+          "claude-sonnet-4-6",
+          "1000000",
+          "128000",
+          "794200",
+          "114000",
+          "fits",
+          "fits"
+        ]
+      ],
+      "explanation": "The margin between required reconstruction and remaining context on Haiku 4.5 is -5800 tokens. Cut log volume or keep the shorter 7000-token reconstruction."
+    }
+  },
+  {
+    "id": "site-b-ticket-tags",
+    "contentHash": "a235dd693e42ab9986ac9ed4957ad6f32fb805bfad0e852efaaf393f2ea904d8",
+    "inputHash": "050f4ff580003d15db077baa35f08666b7941d3f22d04578430f722bc44732ef",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-pricing",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-pricing",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "What do ticket tagging and escalation cost?",
+      "rule": "Compare output and total capacity first. Multiply billed tokens by each USD rate, sum exact charges, then round half up to cents.",
+      "workloads": [
+        [
+          850,
+          30,
+          12000
+        ],
+        [
+          2100,
+          130,
+          12000
+        ]
+      ],
+      "totals": [
+        [
+          "12.00",
+          "36.00"
+        ],
+        [
+          "33.00",
+          "99.00"
+        ]
+      ],
+      "rows": [
+        [
+          "A",
+          "claude-haiku-4-5-20251001",
+          "12000",
+          "850",
+          "30",
+          "1",
+          "5",
+          "10.20",
+          "1.80",
+          "12.00"
+        ],
+        [
+          "A",
+          "claude-sonnet-4-6",
+          "12000",
+          "850",
+          "30",
+          "3",
+          "15",
+          "30.60",
+          "5.40",
+          "36.00"
+        ],
+        [
+          "B",
+          "claude-haiku-4-5-20251001",
+          "12000",
+          "2100",
+          "130",
+          "1",
+          "5",
+          "25.20",
+          "7.80",
+          "33.00"
+        ],
+        [
+          "B",
+          "claude-sonnet-4-6",
+          "12000",
+          "2100",
+          "130",
+          "3",
+          "15",
+          "75.60",
+          "23.40",
+          "99.00"
+        ]
+      ],
+      "explanation": "If one ticket in ten needs escalation, use a mixed queue estimate. At this blend, Haiku 4.5 consumes $0.001175 per ticket before tools."
+    }
+  },
+  {
+    "id": "site-b-strict-inventory",
+    "contentHash": "963c8ec525faf71f1898e0b4934fabb8bcf773a65a165ca5582ab8830ab16b8a",
+    "inputHash": "cbbf53ef71fde21164c85489b193d6aca191295a445101fb447da93f236fd419",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-structured",
+        "locator": "feature-compatibility"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "Which models support stock lookup with strict arguments and a JSON inventory card?",
+      "rule": "strict",
+      "scenarios": [
+        0,
+        1
+      ],
+      "verdict": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "rows": [
+        [
+          "claude-haiku-4-5-20251001",
+          "Does not meet condition",
+          "Meets condition"
+        ],
+        [
+          "claude-sonnet-4-6",
+          "Does not meet condition",
+          "Meets condition"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-b-review-deadline",
+    "contentHash": "e68e0e4c2840e00e40f19c697906462033bdf65c3f6ea2b0a2a01102b4552c64",
+    "inputHash": "55dc40010d1ac2072a5c051d517b801fa26f2c0ee840667fe66069da0e98de2e",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-batch",
+        "locator": "batch-limitations"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "What changes for an urgent asynchronous review?",
+      "rule": "deadline",
+      "scenarios": [
+        3,
+        30
+      ],
+      "decisions": [
+        [
+          {
+            "eligible": false,
+            "hours": 24
+          },
+          {
+            "eligible": true,
+            "hours": 24
+          }
+        ],
+        [
+          {
+            "eligible": false,
+            "hours": 24
+          },
+          {
+            "eligible": true,
+            "hours": 24
+          }
+        ]
+      ],
+      "rows": [
+        [
+          "claude-haiku-4-5-20251001",
+          "Shorter than the 24-hour expiry window",
+          "Covers the 24-hour expiry window"
+        ],
+        [
+          "claude-sonnet-4-6",
+          "Shorter than the 24-hour expiry window",
+          "Covers the 24-hour expiry window"
+        ]
+      ],
+      "explanation": "Compare the deadline before taking the batch rate into account. The expiry time is a processing bound. It does not guarantee a successful response by the deadline."
+    }
+  },
+  {
+    "id": "site-b-reused-glossary",
+    "contentHash": "0b27b2b88b0d58afd5da3686328cd9dddf10719f5f0ee3a42aebbb90d48dbe63",
+    "inputHash": "cfb60fa7f22d5c72fe942bed0f4ecf6fd8b0b9ba28bd88797dcaaea2b045f848",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "claude-cache",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-cache",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-limits",
+        "locator": "claude-sonnet-4-6"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-haiku-4-5-20251001"
+      },
+      {
+        "sourceId": "claude-versions",
+        "locator": "claude-sonnet-4-6"
+      }
+    ],
+    "verified": {
+      "question": "What changes for prefix caching for a shared translation glossary?",
+      "rule": "minimum",
+      "scenarios": [
+        2000,
+        4300
+      ],
+      "decisions": [
+        [
+          {
+            "eligible": false,
+            "minimum": 4096
+          },
+          {
+            "eligible": true,
+            "minimum": 4096
+          }
+        ],
+        [
+          {
+            "eligible": true,
+            "minimum": 1024
+          },
+          {
+            "eligible": true,
+            "minimum": 1024
+          }
+        ]
+      ],
+      "rows": [
+        [
+          "claude-haiku-4-5-20251001",
+          "Below the 4096-token minimum",
+          "Eligible at 4096-token minimum"
+        ],
+        [
+          "claude-sonnet-4-6",
+          "Eligible at 1024-token minimum",
+          "Eligible at 1024-token minimum"
+        ]
+      ],
+      "explanation": "Put the fixed glossary before request-specific text. The no-cache case bills the full input at standard rates. A short prefix is processed without caching."
+    }
+  },
+  {
+    "id": "site-c-anchorage-04-temperature",
+    "contentHash": "35a3bb6f09c48685d07d593bab4d7cfc65cf85c23d04bf2576c0c7204f177a90",
+    "inputHash": "3a8c2ef41244ea4601b22d3d63e7336471dbeaf7a036980867ce86aa6314e126",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00026451",
+        "locator": "DATE=04"
+      },
+      {
+        "sourceId": "noaa-usw00026451",
+        "locator": "DATE=05"
+      }
+    ],
+    "verified": {
+      "question": "Anchorage in April: Road trip packing",
+      "answer": "At station USW00026451, the mean is 37.5 °F (3.1 °C). The difference from April to May is 10.6 °F (5.9 °C as a difference).",
+      "calculation": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+      "rows": [
+        [
+          "Anchorage in April",
+          "USW00026451",
+          "37.5",
+          "3.1",
+          "0.43",
+          "10.9",
+          "4.9"
+        ],
+        [
+          "Anchorage in May",
+          "USW00026451",
+          "48.1",
+          "8.9",
+          "0.65",
+          "16.5",
+          "6.5"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-c-minneapolis-10-temperature",
+    "contentHash": "a6237c38b0adc41abe22c776cbd686d2ead514b3473addd3684f7e0ca408ee40",
+    "inputHash": "5262c9f7957da961c1351158bee7aae368fae63fc8d9bbf46c2f58013e6de293",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00014922",
+        "locator": "DATE=10"
+      },
+      {
+        "sourceId": "noaa-usw00014922",
+        "locator": "DATE=11"
+      }
+    ],
+    "verified": {
+      "question": "Minneapolis in October: Late-season bike travel",
+      "answer": "At station USW00014922, the mean is 49.5 °F (9.7 °C). The difference from October to November is -14.7 °F (-8.2 °C as a difference).",
+      "calculation": "Compare the published monthly means directly, taking the second month minus the first. The sign tracks the order shown.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+      "rows": [
+        [
+          "Minneapolis in October",
+          "USW00014922",
+          "49.5",
+          "9.7",
+          "2.58",
+          "65.5",
+          "9.5"
+        ],
+        [
+          "Minneapolis in November",
+          "USW00014922",
+          "34.8",
+          "1.6",
+          "1.61",
+          "40.9",
+          "8.3"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-c-seattle-11-rain-days",
+    "contentHash": "2523fcd89a394efbd77839417d0aaeb3adf094af988b4465720c5110fe98d2ca",
+    "inputHash": "eceac53d2156601947f2b1c23cbd2b0dc92f3c47015bf8540c26f3b2ae36446c",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00024233",
+        "locator": "DATE=11"
+      }
+    ],
+    "verified": {
+      "question": "Seattle in November: Choosing a month with fewer rainy days",
+      "answer": "Station USW00024233 reports 6.31 inches and 18.4 days with at least 0.01 inches. Relative to a 30-day calendar month this is 61.3% of days.",
+      "calculation": "The frequency threshold is 0.01 inches (0.254 mm); this includes qualifying precipitation types. For the calendar arithmetic February uses 28 days.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+      "rows": [
+        [
+          "Seattle in November",
+          "USW00024233",
+          "46.5",
+          "8.1",
+          "6.31",
+          "160.3",
+          "18.4"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-c-tampa-07-rain-days",
+    "contentHash": "ac2ce661898af0cbb88a0f534bd89d1325caf17342c320ac43eb386f43725fa8",
+    "inputHash": "b5ba5d3a1e9bd06630d7bfb9f2ced072225736869e53390b3374cda9345a1204",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00012842",
+        "locator": "DATE=07"
+      }
+    ],
+    "verified": {
+      "question": "Tampa in July: Separating total volume from wet-day frequency",
+      "answer": "Station USW00012842 reports 7.75 inches and 16.6 days with at least 0.01 inches. The ratio of the two monthly normals is 0.467 inches per threshold day.",
+      "calculation": "Divide the published total by the published count, with no daily data in this calculation. The numerator can include precipitation below the day-count threshold.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city. The ratio or frequency of monthly normals does not predict the probability or intensity of an individual event.",
+      "rows": [
+        [
+          "Tampa in July",
+          "USW00012842",
+          "83.8",
+          "28.8",
+          "7.75",
+          "196.8",
+          "16.6"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-c-tucson-06-shift",
+    "contentHash": "a8345d687cb0255ed1e3dea370b64a470c6e6282252a400608489a841a6f8833",
+    "inputHash": "c73bb9716ab4fa4b09350b57d2c8abb6b31c73cab233f57a2ee0021a52d90fad",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=01"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=02"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=03"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=04"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=05"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=06"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=07"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=08"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=09"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=10"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=11"
+      },
+      {
+        "sourceId": "noaa-usw00023160",
+        "locator": "DATE=12"
+      }
+    ],
+    "verified": {
+      "question": "Tucson in June: Summer share of annual precipitation",
+      "answer": "At station USW00023160, June has 86.1 °F mean and 0.23 inches. The June–July–August normals sum to 4.42 inches, or 41.7% of the 10.61-inch sum of all monthly normals.",
+      "calculation": "Use three calendar months for the seasonal subtotal and every month from this station for the denominator. The denominator sums already-rounded monthly values.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+      "rows": [
+        [
+          "Tucson in June",
+          "USW00023160",
+          "86.1",
+          "30.1",
+          "0.23",
+          "5.8",
+          "1.6"
+        ],
+        [
+          "Tucson in July",
+          "USW00023160",
+          "88.2",
+          "31.2",
+          "2.21",
+          "56.1",
+          "8.8"
+        ],
+        [
+          "Tucson in August",
+          "USW00023160",
+          "86.9",
+          "30.5",
+          "1.98",
+          "50.3",
+          "8.5"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "site-c-seattle-new-york-11",
+    "contentHash": "0c81308903922e3aea4aa0199818a812dd71b0b08e6368fe5fd6a0d3bc5b60f9",
+    "inputHash": "c7064da7d6e8f9bb4d8f08da873791f42071cf26a70d0345b7ba9aa02007f0dd",
+    "method": "independent-calculation.v3",
+    "check": "Independently verified the complete answer, scenario, tables, limitations and cited calculations.",
+    "inputs": [
+      {
+        "sourceId": "noaa-usw00024233",
+        "locator": "DATE=11"
+      },
+      {
+        "sourceId": "noaa-usw00094728",
+        "locator": "DATE=11"
+      }
+    ],
+    "verified": {
+      "question": "Seattle and New York in November: Compare rain frequency and volume",
+      "answer": "For Seattle (USW00024233) and New York (USW00094728), Seattle minus New York is 9.2 wet days and 2.73 inches.",
+      "calculation": "Amount and frequency agree in direction for this month. Compare the two gaps separately to see which quantity matters to the decision.",
+      "limitation": "These values describe the named station in the NOAA 1991–2020 climate normal period. They are historical averages and cannot predict conditions for a particular day or cover every part of the city.",
+      "rows": [
+        [
+          "Seattle in November",
+          "USW00024233",
+          "46.5",
+          "8.1",
+          "6.31",
+          "160.3",
+          "18.4"
+        ],
+        [
+          "New York in November",
+          "USW00094728",
+          "48.0",
+          "8.9",
+          "3.58",
+          "90.9",
+          "9.2"
+        ]
+      ]
+    }
+  }
+]

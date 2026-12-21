@@ -1,0 +1,1 @@
+CLI and HTTPS API agree for window A, run 1, SHA-256 78a47c15e716d42390e10c5acf03b689e8fb715aebec2ae01296466542ab8c62

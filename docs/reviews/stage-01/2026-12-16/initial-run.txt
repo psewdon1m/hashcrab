@@ -1,0 +1,24 @@
+=== RUN   TestReviewReconciliationRecovered
+    independent_review_test.go:38: RunIDs: 1 -> 2 -> 1, report reads run #2, mismatches=1, freeze=window input changed after aggregation; aggregate again before freezing
+    independent_review_test.go:40: recovered state not selected
+--- FAIL: TestReviewReconciliationRecovered (0.56s)
+=== RUN   TestReviewRepeatImport
+    independent_review_test.go:53: reimport silently accepted a different publication batch
+    independent_review_test.go:58: reimport silently accepted a different seed
+    independent_review_test.go:63: reimport silently accepted a different hostname
+--- FAIL: TestReviewRepeatImport (0.54s)
+=== RUN   TestReviewTrafficQuality
+    independent_review_test.go:95: only the second experiment gained a clean record, first window cannot close: window input changed after aggregation; aggregate again before freezing
+/api/control/v1/traffic?window=observe&range=window&site=site-a&purpose=ai_search requests 2 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+    independent_review_test.go:112: another experiment shown in selected window drilldown
+/api/control/v1/traffic?window=window-two&range=window&site=site-a&purpose=ai_search requests 2 available true buckets 28 lastCheck 2026-09-30T00:00:00Z
+    independent_review_test.go:112: another experiment shown in selected window drilldown
+/api/control/v1/traffic?window=observe&range=1h requests 0 available true buckets 12 lastCheck 2026-09-30T00:00:00Z
+    independent_review_test.go:115: interval without evidence of ingestion reported as available
+--- FAIL: TestReviewTrafficQuality (0.61s)
+=== RUN   TestReviewMachineFormatMismatch
+    independent_review_test.go:136: content_json with representation=html counted as machine adoption 1/1, inconsistent=0
+--- FAIL: TestReviewMachineFormatMismatch (0.51s)
+FAIL
+FAIL	github.com/hashcrab/hashcrab/cmd/stage01-check	2.243s
+FAIL

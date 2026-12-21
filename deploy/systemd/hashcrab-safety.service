@@ -1,0 +1,17 @@
+[Unit]
+Description=Hashcrab disk pressure safety evaluation
+
+[Service]
+Type=oneshot
+User=hashcrab
+Group=hashcrab
+EnvironmentFile=/etc/hashcrab/secrets.env
+ExecStart=/opt/hashcrab/bin/hashcrab safety --config /etc/hashcrab/lab.yaml --nginx-include /run/hashcrab/safety/current.conf
+ExecStartPost=+/usr/sbin/nginx -t
+ExecStartPost=+/bin/systemctl reload nginx.service
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hashcrab /run/hashcrab

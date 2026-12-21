@@ -1,0 +1,15 @@
+[Unit]
+Description=HashCrab twins HTTP log ingestion and classification
+After=hashcrab-twins-edge.service
+
+[Service]
+Type=oneshot
+User=hashcrab-twins
+Group=hashcrab-published
+EnvironmentFile=/etc/hashcrab/twins-secrets.env
+ExecStart=/srv/hashcrab/twins/bin/hashcrab ingest --config /srv/hashcrab/twins/config.yaml --all-files
+ExecStart=/srv/hashcrab/twins/bin/hashcrab classify --config /srv/hashcrab/twins/config.yaml
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/hashcrab/twins/private

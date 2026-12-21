@@ -1,0 +1,17 @@
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	70.041s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.477s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.054s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.549s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.033s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.696s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	30.312s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.055s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.153s
+ok  	github.com/hashcrab/hashcrab/internal/ops	4.115s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.060s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.613s
+ok  	github.com/hashcrab/hashcrab/internal/store	2.967s
+ok  	github.com/hashcrab/hashcrab/internal/stress	7.594s
+?   	github.com/hashcrab/hashcrab/web	[no test files]

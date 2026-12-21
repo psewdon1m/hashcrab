@@ -1,0 +1,61 @@
+----- node-offline -----
+{"mode":"pilot","planned":216,"records":18,"networkCalls":0,"llmCalls":0,"elapsedMs":149}
+{"mode":"full","planned":216,"records":216,"networkCalls":0,"llmCalls":0,"elapsedMs":302}
+{"mode":"verify","planned":216,"records":216,"networkCalls":0,"llmCalls":0,"elapsedMs":327}
+PASS conditional BCD
+PASS output cap exceeded
+PASS pricing unit lost
+PASS unknown feature combination
+PASS swapped station
+PASS swapped month
+PASS missing replaced with zero
+PASS wrong climate unit
+PASS wrong answer with correct price table
+PASS wrong feasibility answer with correct capacity table
+PASS false streaming answer with correct file-only table
+PASS changed scope despite equal table
+PASS wrong alternative dependency at an equal version maximum
+PASS wrong tied limiting name at a fixed maximum
+PASS original browser floors, exact fractional USD and file-only delivery
+
+----- tests -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	14.924s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.911s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.144s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.210s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.048s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.197s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	8.633s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.040s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.148s
+ok  	github.com/hashcrab/hashcrab/internal/ops	0.366s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.037s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.092s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.228s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.808s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- race -----
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	69.908s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.650s
+ok  	github.com/hashcrab/hashcrab/internal/audit	2.193s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.749s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.093s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.796s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	31.233s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.050s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	2.211s
+ok  	github.com/hashcrab/hashcrab/internal/ops	4.365s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.045s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.658s
+ok  	github.com/hashcrab/hashcrab/internal/store	3.182s
+ok  	github.com/hashcrab/hashcrab/internal/stress	7.925s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+----- browser -----
+{"screens":18,"browser":"159.0.4402.55"}
+

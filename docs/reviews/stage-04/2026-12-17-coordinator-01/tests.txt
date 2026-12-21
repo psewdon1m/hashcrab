@@ -1,0 +1,57 @@
+Windows go test -mod=readonly -count=1 ./... exit=0
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	12.460s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+?   	github.com/hashcrab/hashcrab/cmd/stage04-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	0.566s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.108s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.148s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.032s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.159s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	6.189s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.035s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.123s
+ok  	github.com/hashcrab/hashcrab/internal/ops	3.188s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.032s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.076s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.180s
+ok  	github.com/hashcrab/hashcrab/internal/stress	0.617s
+ok  	github.com/hashcrab/hashcrab/internal/twins	31.573s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Windows go vet -mod=readonly ./... exit=0
+Linux go test -race -mod=readonly -count=1 ./... exit=0
+go: downloading golang.org/x/crypto v0.55.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading modernc.org/sqlite v1.57.0
+go: downloading modernc.org/libc v1.74.4
+go: downloading golang.org/x/sys v0.47.0
+go: downloading modernc.org/memory v1.11.0
+go: downloading github.com/dustin/go-humanize v1.0.1
+go: downloading modernc.org/mathutil v1.7.1
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+?   	github.com/hashcrab/hashcrab/cmd/hashcrab	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	70.457s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+?   	github.com/hashcrab/hashcrab/cmd/stage04-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	3.020s
+ok  	github.com/hashcrab/hashcrab/internal/audit	1.881s
+ok  	github.com/hashcrab/hashcrab/internal/classify	2.289s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.053s
+ok  	github.com/hashcrab/hashcrab/internal/control	2.398s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	23.961s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.030s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	1.921s
+ok  	github.com/hashcrab/hashcrab/internal/ops	24.363s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.021s
+ok  	github.com/hashcrab/hashcrab/internal/report	1.473s
+ok  	github.com/hashcrab/hashcrab/internal/store	2.634s
+ok  	github.com/hashcrab/hashcrab/internal/stress	6.683s
+ok  	github.com/hashcrab/hashcrab/internal/twins	239.089s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+stage04-check exit=1
+stage 4 has unresolved acceptance criteria
+exit status 1
+

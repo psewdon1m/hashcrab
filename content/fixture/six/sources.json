@@ -1,0 +1,72 @@
+[
+  {
+    "schema": "hashcrab-source.v1",
+    "sourceId": "fixture-latency",
+    "publisher": "HashCrab test data",
+    "title": "Synthetic latency worksheet",
+    "url": "https://web.hashcrab.example/methodology/",
+    "version": "fixture.v1",
+    "terms": "Project test fixture",
+    "termsUrl": "https://web.hashcrab.example/methodology/",
+    "attribution": "Artificial data for local tests.",
+    "retrievedAt": "2026-12-16T00:00:00Z",
+    "verification": "verified",
+    "factsHash": "4812ec4fa0611180aa5efda58672c4d78ee3f39327ac66ef31b15f2dc29690fc",
+    "facts": {
+      "median-latency": {
+        "values": [
+          10,
+          25,
+          80
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      },
+      "latency-span": {
+        "values": [
+          12,
+          42,
+          93
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      },
+      "end-to-end": {
+        "values": [
+          8,
+          11,
+          20
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      },
+      "parallel-time": {
+        "values": [
+          80,
+          95,
+          53
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      },
+      "fixed-overhead": {
+        "values": [
+          160,
+          30,
+          0
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      },
+      "tail-bound": {
+        "values": [
+          114,
+          100,
+          60
+        ],
+        "unit": "ms",
+        "data": "synthetic"
+      }
+    }
+  }
+]

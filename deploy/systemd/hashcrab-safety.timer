@@ -1,0 +1,11 @@
+[Unit]
+Description=Evaluate Hashcrab disk safety every minute
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

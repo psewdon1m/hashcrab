@@ -1,0 +1,3978 @@
+{
+  "schema": "hashcrab-content-quality.v1",
+  "mode": "editorial",
+  "publishable": true,
+  "decisionId": "directions-2026-12-16-v1",
+  "decisionHash": "ea04bed289874676e6538a8bd0644ce391e52e8b4d52b472678580209a44b652",
+  "articles": 216,
+  "siteArticles": {
+    "site-a": 72,
+    "site-b": 72,
+    "site-c": 72
+  },
+  "sources": 40,
+  "verifiedReviews": 216,
+  "complexityVersion": "words-sections-tables-sources.v1",
+  "complexity": {
+    "site-a-abort-media-fetch": {
+      "words": 134,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 304,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-a-array-sort-groups": {
+      "words": 133,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 303,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-audio-position": {
+      "words": 119,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 289,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-backdrop": {
+      "words": 116,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 286,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-bigint-total": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-blob-preview": {
+      "words": 121,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 291,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-canvas-state": {
+      "words": 144,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 314,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-canvas-thumbnail": {
+      "words": 131,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 301,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-a-clamped-font": {
+      "words": 133,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 303,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-color-value": {
+      "words": 121,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 291,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-container-heading": {
+      "words": 130,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 300,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-dark-controls": {
+      "words": 113,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 283,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-date-field": {
+      "words": 121,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 291,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-date-ranges": {
+      "words": 133,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 303,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-details-faq": {
+      "words": 128,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 298,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-dialog-escape": {
+      "words": 117,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 287,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-dialog-result": {
+      "words": 127,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 297,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-display-names": {
+      "words": 134,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 304,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-entry-list": {
+      "words": 124,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 294,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-file-choice": {
+      "words": 131,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 301,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-flatten-rows": {
+      "words": 141,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 311,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-flex-actions": {
+      "words": 130,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 300,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-form-submitter": {
+      "words": 111,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 281,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-formdata-event": {
+      "words": 145,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 315,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-grid-minmax": {
+      "words": 122,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 292,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-grid-subgrid": {
+      "words": 132,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 302,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-has-caption": {
+      "words": 135,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 305,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-hero-picture": {
+      "words": 136,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 306,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-image-loading": {
+      "words": 121,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 291,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-immutable-array": {
+      "words": 122,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 292,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-intersection-permissions": {
+      "words": 117,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 287,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-intrinsic-reserve": {
+      "words": 126,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 296,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-a-is-hover-focus": {
+      "words": 112,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 282,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-json-source-context": {
+      "words": 134,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 304,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-labels": {
+      "words": 124,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 294,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-letter-emphasis": {
+      "words": 116,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 286,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-line-wrap": {
+      "words": 132,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 302,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-locale-numbers": {
+      "words": 119,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 289,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-logical-inline": {
+      "words": 128,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 298,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-microtask-finally": {
+      "words": 128,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 298,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-modal-inert": {
+      "words": 118,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 288,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-multiline-breaks": {
+      "words": 113,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 283,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-muted-preview": {
+      "words": 127,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 297,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-a-notification-channel": {
+      "words": 135,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 305,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-number-step": {
+      "words": 116,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 286,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-object-index": {
+      "words": 138,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 308,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-observe-visibility": {
+      "words": 137,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 307,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-optional-properties": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-popover-actions": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-popover-toggle": {
+      "words": 119,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 289,
+      "tier": "low",
+      "block": "site-a/forms-dialogs/low/baseline-01"
+    },
+    "site-a-progress-count": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-promise-availability": {
+      "words": 112,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 282,
+      "tier": "low",
+      "block": "site-a/javascript/low/baseline-01"
+    },
+    "site-a-reduced-motion": {
+      "words": 145,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 315,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-remember-choice": {
+      "words": 146,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 316,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-request-submit": {
+      "words": 142,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 312,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-responsive-aspect": {
+      "words": 134,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 304,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-responsive-player": {
+      "words": 138,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 308,
+      "tier": "high",
+      "block": "site-a/media-apis/high/baseline-01"
+    },
+    "site-a-scroll-snap": {
+      "words": 124,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 294,
+      "tier": "medium",
+      "block": "site-a/layout-typography/medium/baseline-01"
+    },
+    "site-a-search-clear": {
+      "words": 125,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 295,
+      "tier": "medium",
+      "block": "site-a/forms-dialogs/medium/baseline-01"
+    },
+    "site-a-seek-events": {
+      "words": 120,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 290,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-slice-at-end": {
+      "words": 137,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 307,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-sticky-heading": {
+      "words": 117,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 287,
+      "tier": "low",
+      "block": "site-a/layout-typography/low/baseline-01"
+    },
+    "site-a-sticky-table": {
+      "words": 133,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 303,
+      "tier": "high",
+      "block": "site-a/layout-typography/high/baseline-01"
+    },
+    "site-a-trim-and-pad": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-typed-binary-reads": {
+      "words": 137,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 307,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-unicode-replace": {
+      "words": 143,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 313,
+      "tier": "high",
+      "block": "site-a/javascript/high/baseline-01"
+    },
+    "site-a-unique-tags": {
+      "words": 129,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 299,
+      "tier": "medium",
+      "block": "site-a/javascript/medium/baseline-01"
+    },
+    "site-a-url-search-filter": {
+      "words": 131,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 301,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-a-validation-state": {
+      "words": 143,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 313,
+      "tier": "high",
+      "block": "site-a/forms-dialogs/high/baseline-01"
+    },
+    "site-a-video-captions": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-video-inline": {
+      "words": 123,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 293,
+      "tier": "low",
+      "block": "site-a/media-apis/low/baseline-01"
+    },
+    "site-a-webshare-link": {
+      "words": 133,
+      "sections": 3,
+      "tables": 2,
+      "sources": 1,
+      "score": 303,
+      "tier": "medium",
+      "block": "site-a/media-apis/medium/baseline-01"
+    },
+    "site-b-archive-provenance": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 237,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-archive-upload-limit": {
+      "words": 92,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 202,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-asset-citations": {
+      "words": 65,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 175,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-board-packet": {
+      "words": 63,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 173,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-cache-price-controls": {
+      "words": 132,
+      "sections": 1,
+      "tables": 1,
+      "sources": 5,
+      "score": 272,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-caption-redrafts": {
+      "words": 123,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 258,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-catalog-first-hit": {
+      "words": 101,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 211,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-catalog-qa": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 259,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-catalog-reconciliation": {
+      "words": 103,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 238,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-chapter-index": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 237,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-cited-evidence": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 178,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-b-cli-examples": {
+      "words": 138,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 273,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-completed-file": {
+      "words": 95,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 205,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-contract-cards": {
+      "words": 130,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 265,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-contract-retrieval": {
+      "words": 99,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 234,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-daily-schema-batch": {
+      "words": 91,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 201,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-daily-structured-stream": {
+      "words": 78,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 188,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-data-dictionary": {
+      "words": 125,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 260,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-doc-tables": {
+      "words": 129,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 264,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-drawings-request": {
+      "words": 62,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 172,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-during-shift": {
+      "words": 99,
+      "sections": 1,
+      "tables": 1,
+      "sources": 4,
+      "score": 224,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-field-manual": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 237,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-glossary-refresh": {
+      "words": 125,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 260,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-grants": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 259,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-image-alt-budget": {
+      "words": 127,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 262,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-incident-reports": {
+      "words": 121,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 256,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-incident-timeline": {
+      "words": 101,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 236,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-labeled-examples": {
+      "words": 104,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 239,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-large-import-batch": {
+      "words": 102,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 212,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-legal-clauses": {
+      "words": 94,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 229,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-localized-ui": {
+      "words": 123,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 258,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-long-form-storyboard": {
+      "words": 104,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 239,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-manual-appendix": {
+      "words": 67,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 177,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-b-meeting-followup": {
+      "words": 117,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 252,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-metadata-reruns": {
+      "words": 122,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 257,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-migration-diffs": {
+      "words": 96,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 231,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-minimum-exact-edge": {
+      "words": 88,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 198,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-museum-scan-size": {
+      "words": 66,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 176,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-nested-client-lookup": {
+      "words": 82,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 192,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-one-hour-workflow": {
+      "words": 107,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 217,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-ontology": {
+      "words": 100,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 235,
+      "tier": "low",
+      "block": "site-b/context-output/low/baseline-01"
+    },
+    "site-b-overnight-format": {
+      "words": 79,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 189,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-oversize-legal-pdf": {
+      "words": 63,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 173,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-parallel-briefs": {
+      "words": 111,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 246,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-policy-extract": {
+      "words": 132,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 267,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-prefix-rewrite": {
+      "words": 64,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 174,
+      "tier": "low",
+      "block": "site-b/tools-formats/low/baseline-01"
+    },
+    "site-b-prewarm-offline": {
+      "words": 89,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 199,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-queued-stream": {
+      "words": 66,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 176,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-b-recheck-spacing": {
+      "words": 102,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 212,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-record-linkage": {
+      "words": 128,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 263,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-regional-audit": {
+      "words": 84,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 194,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-release-diagnostics": {
+      "words": 111,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 246,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-reuse-window-lost": {
+      "words": 100,
+      "sections": 1,
+      "tables": 1,
+      "sources": 4,
+      "score": 225,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-reused-glossary": {
+      "words": 87,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 197,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-review-deadline": {
+      "words": 94,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 204,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-reviewer-annotations": {
+      "words": 108,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 243,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-schema-unions": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 178,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-b-shared-policy-cache": {
+      "words": 130,
+      "sections": 1,
+      "tables": 1,
+      "sources": 5,
+      "score": 270,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-short-static-instructions": {
+      "words": 88,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 198,
+      "tier": "low",
+      "block": "site-b/batch-cache/low/baseline-01"
+    },
+    "site-b-strict-inventory": {
+      "words": 73,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 183,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-strict-tool-payload": {
+      "words": 89,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 199,
+      "tier": "high",
+      "block": "site-b/tools-formats/high/baseline-01"
+    },
+    "site-b-style-glossary": {
+      "words": 108,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 243,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-summaries": {
+      "words": 126,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 261,
+      "tier": "medium",
+      "block": "site-b/workload-costs/medium/baseline-01"
+    },
+    "site-b-ticket-history": {
+      "words": 110,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 245,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-ticket-tags": {
+      "words": 118,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 253,
+      "tier": "low",
+      "block": "site-b/workload-costs/low/baseline-01"
+    },
+    "site-b-transcript-appendix": {
+      "words": 108,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 243,
+      "tier": "high",
+      "block": "site-b/context-output/high/baseline-01"
+    },
+    "site-b-transcript-index": {
+      "words": 129,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 264,
+      "tier": "high",
+      "block": "site-b/workload-costs/high/baseline-01"
+    },
+    "site-b-transcript-schema-prefix": {
+      "words": 67,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 177,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-b-triage-break-even": {
+      "words": 99,
+      "sections": 1,
+      "tables": 1,
+      "sources": 4,
+      "score": 224,
+      "tier": "high",
+      "block": "site-b/batch-cache/high/baseline-01"
+    },
+    "site-b-two-day-backfill": {
+      "words": 104,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 214,
+      "tier": "medium",
+      "block": "site-b/batch-cache/medium/baseline-01"
+    },
+    "site-b-validation-notes": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 3,
+      "score": 237,
+      "tier": "medium",
+      "block": "site-b/context-output/medium/baseline-01"
+    },
+    "site-b-vendor-schema": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 3,
+      "score": 178,
+      "tier": "medium",
+      "block": "site-b/tools-formats/medium/baseline-01"
+    },
+    "site-c-albuquerque-07-shift": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 207,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-albuquerque-08-temperature": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 207,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-anchorage-04-temperature": {
+      "words": 104,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 209,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-anchorage-fairbanks-09": {
+      "words": 70,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 165,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-atlanta-03-rain-days": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 229,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-atlanta-05-shift": {
+      "words": 95,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 200,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-atlanta-charlotte-02": {
+      "words": 70,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 165,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-boston-02-shift": {
+      "words": 102,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 207,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-boston-03-temperature": {
+      "words": 106,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 211,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-boston-10-rain-days": {
+      "words": 120,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 225,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    },
+    "site-c-boston-washington-03": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 163,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-buffalo-01-temperature": {
+      "words": 101,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 206,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-chicago-01-rain-days": {
+      "words": 118,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 223,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    },
+    "site-c-chicago-02-temperature": {
+      "words": 93,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 198,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-chicago-11-shift": {
+      "words": 106,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 211,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-chicago-dallas-05": {
+      "words": 73,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 168,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-cleveland-08-temperature": {
+      "words": 107,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 212,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-cleveland-12-shift": {
+      "words": 91,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 196,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-cleveland-buffalo-12": {
+      "words": 79,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 174,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-dallas-05-rain-days": {
+      "words": 128,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 233,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-dallas-10-shift": {
+      "words": 108,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 213,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-dallas-11-temperature": {
+      "words": 101,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 206,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-detroit-03-shift": {
+      "words": 107,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 212,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-detroit-05-temperature": {
+      "words": 100,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 205,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-fairbanks-03-rain-days": {
+      "words": 121,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 226,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    },
+    "site-c-fairbanks-07-shift": {
+      "words": 109,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 214,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-fairbanks-09-temperature": {
+      "words": 92,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 197,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-honolulu-01-temperature": {
+      "words": 97,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 202,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-honolulu-08-shift": {
+      "words": 94,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 199,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-honolulu-12-rain-days": {
+      "words": 122,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 227,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    },
+    "site-c-honolulu-los-angeles-04": {
+      "words": 70,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 165,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-houston-09-rain-days": {
+      "words": 126,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 231,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-houston-dallas-06": {
+      "words": 83,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 178,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-kansas-city-04-rain-days": {
+      "words": 123,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 228,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-kansas-city-st-louis-07": {
+      "words": 70,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 165,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-las-vegas-06-rain-days": {
+      "words": 131,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 236,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-las-vegas-albuquerque-08": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 163,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-los-angeles-08-rain-days": {
+      "words": 128,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 233,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-los-angeles-12-shift": {
+      "words": 110,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 215,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-los-angeles-fairbanks-06": {
+      "words": 72,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 167,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-memphis-nashville-11": {
+      "words": 79,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 174,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-minneapolis-04-shift": {
+      "words": 110,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 215,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-minneapolis-10-temperature": {
+      "words": 96,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 201,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-minneapolis-detroit-01": {
+      "words": 68,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 163,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-nashville-10-rain-days": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 229,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-new-york-12-temperature": {
+      "words": 100,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 205,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-orlando-02-temperature": {
+      "words": 100,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 205,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-orlando-06-rain-days": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 229,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-orlando-09-shift": {
+      "words": 105,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 210,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-orlando-tampa-09": {
+      "words": 70,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 165,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-phoenix-07-temperature": {
+      "words": 105,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 210,
+      "tier": "high",
+      "block": "site-c/monthly-temperature/high/baseline-01"
+    },
+    "site-c-phoenix-08-rain-days": {
+      "words": 150,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 255,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-phoenix-08-shift": {
+      "words": 99,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 204,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-portland-03-shift": {
+      "words": 101,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 206,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-portland-12-rain-days": {
+      "words": 120,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 225,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    },
+    "site-c-portland-seattle-10": {
+      "words": 79,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 174,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-reno-01-shift": {
+      "words": 105,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 210,
+      "tier": "medium",
+      "block": "site-c/seasonal-shifts/medium/baseline-01"
+    },
+    "site-c-reno-09-temperature": {
+      "words": 99,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 204,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-reno-salt-lake-city-04": {
+      "words": 72,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 167,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-salt-lake-city-06-temperature": {
+      "words": 95,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 200,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-seattle-05-temperature": {
+      "words": 98,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 203,
+      "tier": "low",
+      "block": "site-c/monthly-temperature/low/baseline-01"
+    },
+    "site-c-seattle-09-shift": {
+      "words": 101,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 206,
+      "tier": "low",
+      "block": "site-c/seasonal-shifts/low/baseline-01"
+    },
+    "site-c-seattle-11-rain-days": {
+      "words": 128,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 233,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-seattle-dallas-07": {
+      "words": 83,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 178,
+      "tier": "high",
+      "block": "site-c/city-comparisons/high/baseline-01"
+    },
+    "site-c-seattle-new-york-11": {
+      "words": 72,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 167,
+      "tier": "medium",
+      "block": "site-c/city-comparisons/medium/baseline-01"
+    },
+    "site-c-tampa-05-shift": {
+      "words": 109,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 214,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-tampa-07-rain-days": {
+      "words": 130,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 235,
+      "tier": "high",
+      "block": "site-c/rain-days/high/baseline-01"
+    },
+    "site-c-tucson-06-shift": {
+      "words": 114,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 219,
+      "tier": "high",
+      "block": "site-c/seasonal-shifts/high/baseline-01"
+    },
+    "site-c-tucson-07-rain-days": {
+      "words": 124,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 229,
+      "tier": "medium",
+      "block": "site-c/rain-days/medium/baseline-01"
+    },
+    "site-c-tucson-10-temperature": {
+      "words": 98,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 203,
+      "tier": "medium",
+      "block": "site-c/monthly-temperature/medium/baseline-01"
+    },
+    "site-c-tucson-phoenix-08": {
+      "words": 66,
+      "sections": 1,
+      "tables": 1,
+      "sources": 2,
+      "score": 161,
+      "tier": "low",
+      "block": "site-c/city-comparisons/low/baseline-01"
+    },
+    "site-c-washington-05-rain-days": {
+      "words": 121,
+      "sections": 2,
+      "tables": 1,
+      "sources": 1,
+      "score": 226,
+      "tier": "low",
+      "block": "site-c/rain-days/low/baseline-01"
+    }
+  },
+  "deepReview": {
+    "site-a/forms-dialogs/high/baseline-01": "site-a-details-faq",
+    "site-a/forms-dialogs/low/baseline-01": "site-a-popover-toggle",
+    "site-a/forms-dialogs/medium/baseline-01": "site-a-entry-list",
+    "site-a/javascript/high/baseline-01": "site-a-object-index",
+    "site-a/javascript/low/baseline-01": "site-a-locale-numbers",
+    "site-a/javascript/medium/baseline-01": "site-a-array-sort-groups",
+    "site-a/layout-typography/high/baseline-01": "site-a-responsive-aspect",
+    "site-a/layout-typography/low/baseline-01": "site-a-backdrop",
+    "site-a/layout-typography/medium/baseline-01": "site-a-flex-actions",
+    "site-a/media-apis/high/baseline-01": "site-a-remember-choice",
+    "site-a/media-apis/low/baseline-01": "site-a-seek-events",
+    "site-a/media-apis/medium/baseline-01": "site-a-muted-preview",
+    "site-b/batch-cache/high/baseline-01": "site-b-triage-break-even",
+    "site-b/batch-cache/low/baseline-01": "site-b-archive-upload-limit",
+    "site-b/batch-cache/medium/baseline-01": "site-b-recheck-spacing",
+    "site-b/context-output/high/baseline-01": "site-b-parallel-briefs",
+    "site-b/context-output/low/baseline-01": "site-b-archive-provenance",
+    "site-b/context-output/medium/baseline-01": "site-b-labeled-examples",
+    "site-b/tools-formats/high/baseline-01": "site-b-nested-client-lookup",
+    "site-b/tools-formats/low/baseline-01": "site-b-board-packet",
+    "site-b/tools-formats/medium/baseline-01": "site-b-manual-appendix",
+    "site-b/workload-costs/high/baseline-01": "site-b-record-linkage",
+    "site-b/workload-costs/low/baseline-01": "site-b-metadata-reruns",
+    "site-b/workload-costs/medium/baseline-01": "site-b-glossary-refresh",
+    "site-c/city-comparisons/high/baseline-01": "site-c-houston-dallas-06",
+    "site-c/city-comparisons/low/baseline-01": "site-c-las-vegas-albuquerque-08",
+    "site-c/city-comparisons/medium/baseline-01": "site-c-orlando-tampa-09",
+    "site-c/monthly-temperature/high/baseline-01": "site-c-phoenix-07-temperature",
+    "site-c/monthly-temperature/low/baseline-01": "site-c-chicago-02-temperature",
+    "site-c/monthly-temperature/medium/baseline-01": "site-c-buffalo-01-temperature",
+    "site-c/rain-days/high/baseline-01": "site-c-seattle-11-rain-days",
+    "site-c/rain-days/low/baseline-01": "site-c-fairbanks-03-rain-days",
+    "site-c/rain-days/medium/baseline-01": "site-c-tucson-07-rain-days",
+    "site-c/seasonal-shifts/high/baseline-01": "site-c-los-angeles-12-shift",
+    "site-c/seasonal-shifts/low/baseline-01": "site-c-honolulu-08-shift",
+    "site-c/seasonal-shifts/medium/baseline-01": "site-c-albuquerque-07-shift"
+  },
+  "similarity": {
+    "version": "word-jaccard-four-scores.v2",
+    "threshold": 0.75,
+    "pairs": 23220,
+    "flagged": [
+      {
+        "first": "site-c-albuquerque-07-shift",
+        "second": "site-c-albuquerque-08-temperature",
+        "textJaccard": 0.2834008097165992,
+        "maskedJaccard": 0.2600896860986547,
+        "questionJaccard": 0,
+        "tableJaccard": 0.9111111111111111,
+        "exact": false,
+        "decision": "The station and two months coincide. The seasonal question measures precipitation changes from July to August (-0.33 in and -0.4 threshold days). The temperature question measures August against the annual temperature peak (76.9 °F, or 2.0 °F below the July peak). The results use different NOAA columns and support different decisions."
+      },
+      {
+        "first": "site-c-tucson-06-shift",
+        "second": "site-c-tucson-07-rain-days",
+        "textJaccard": 0.23920265780730898,
+        "maskedJaccard": 0.21641791044776118,
+        "questionJaccard": 0,
+        "tableJaccard": 0.7543859649122807,
+        "exact": false,
+        "decision": "The seasonal question sums June–August precipitation (4.42 in) and divides by the annual total (41.7%). The wet-day question compares July with August (-0.23 in and -0.3 threshold days). They share July and August source rows; the observations, time window and calculation are distinct."
+      }
+    ],
+    "nearest": {
+      "site-a-abort-media-fetch": {
+        "first": "site-a-abort-media-fetch",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2732732732732733,
+        "maskedJaccard": 0.5141700404858299,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.1414141414141414,
+        "exact": false
+      },
+      "site-a-array-sort-groups": {
+        "first": "site-a-array-sort-groups",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2782874617737003,
+        "maskedJaccard": 0.4900398406374502,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.14,
+        "exact": false
+      },
+      "site-a-audio-position": {
+        "first": "site-a-audio-position",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.3568904593639576,
+        "maskedJaccard": 0.5042372881355932,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.21518987341772153,
+        "exact": false
+      },
+      "site-a-backdrop": {
+        "first": "site-a-backdrop",
+        "second": "site-a-modal-inert",
+        "textJaccard": 0.4444444444444444,
+        "maskedJaccard": 0.5497835497835498,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.5,
+        "exact": false
+      },
+      "site-a-bigint-total": {
+        "first": "site-a-bigint-total",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.34256055363321797,
+        "maskedJaccard": 0.46558704453441296,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.17073170731707318,
+        "exact": false
+      },
+      "site-a-blob-preview": {
+        "first": "site-a-blob-preview",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.34375,
+        "maskedJaccard": 0.4779116465863454,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.16470588235294117,
+        "exact": false
+      },
+      "site-a-canvas-state": {
+        "first": "site-a-canvas-state",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.24863387978142076,
+        "maskedJaccard": 0.375,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.14285714285714285,
+        "exact": false
+      },
+      "site-a-canvas-thumbnail": {
+        "first": "site-a-canvas-thumbnail",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2826086956521739,
+        "maskedJaccard": 0.4765625,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.14736842105263157,
+        "exact": false
+      },
+      "site-a-clamped-font": {
+        "first": "site-a-clamped-font",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.28353658536585363,
+        "maskedJaccard": 0.5120967741935484,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.16831683168316833,
+        "exact": false
+      },
+      "site-a-color-value": {
+        "first": "site-a-color-value",
+        "second": "site-a-number-step",
+        "textJaccard": 0.33440514469453375,
+        "maskedJaccard": 0.5168067226890757,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.25287356321839083,
+        "exact": false
+      },
+      "site-a-container-heading": {
+        "first": "site-a-container-heading",
+        "second": "site-a-line-wrap",
+        "textJaccard": 0.4161073825503356,
+        "maskedJaccard": 0.5726141078838174,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.4155844155844156,
+        "exact": false
+      },
+      "site-a-dark-controls": {
+        "first": "site-a-dark-controls",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.36823104693140796,
+        "maskedJaccard": 0.5107296137339056,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.1744186046511628,
+        "exact": false
+      },
+      "site-a-date-field": {
+        "first": "site-a-date-field",
+        "second": "site-a-number-step",
+        "textJaccard": 0.3687707641196013,
+        "maskedJaccard": 0.49586776859504134,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.27380952380952384,
+        "exact": false
+      },
+      "site-a-date-ranges": {
+        "first": "site-a-date-ranges",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2708333333333333,
+        "maskedJaccard": 0.48616600790513836,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.14,
+        "exact": false
+      },
+      "site-a-details-faq": {
+        "first": "site-a-details-faq",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.27575757575757576,
+        "maskedJaccard": 0.488,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.13861386138613863,
+        "exact": false
+      },
+      "site-a-dialog-escape": {
+        "first": "site-a-dialog-escape",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.3568904593639576,
+        "maskedJaccard": 0.5063829787234042,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.225,
+        "exact": false
+      },
+      "site-a-dialog-result": {
+        "first": "site-a-dialog-result",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.3378839590443686,
+        "maskedJaccard": 0.4857142857142857,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.18072289156626506,
+        "exact": false
+      },
+      "site-a-display-names": {
+        "first": "site-a-display-names",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2716417910447761,
+        "maskedJaccard": 0.484251968503937,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.14,
+        "exact": false
+      },
+      "site-a-entry-list": {
+        "first": "site-a-entry-list",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.339041095890411,
+        "maskedJaccard": 0.4773662551440329,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.16470588235294117,
+        "exact": false
+      },
+      "site-a-file-choice": {
+        "first": "site-a-file-choice",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.28440366972477066,
+        "maskedJaccard": 0.4645669291338583,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.1414141414141414,
+        "exact": false
+      },
+      "site-a-flatten-rows": {
+        "first": "site-a-flatten-rows",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2740963855421687,
+        "maskedJaccard": 0.508,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.14583333333333334,
+        "exact": false
+      },
+      "site-a-flex-actions": {
+        "first": "site-a-flex-actions",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.27596439169139464,
+        "maskedJaccard": 0.516260162601626,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.16037735849056603,
+        "exact": false
+      },
+      "site-a-form-submitter": {
+        "first": "site-a-backdrop",
+        "second": "site-a-form-submitter",
+        "textJaccard": 0.3713235294117647,
+        "maskedJaccard": 0.5330396475770925,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.1875,
+        "exact": false
+      },
+      "site-a-formdata-event": {
+        "first": "site-a-formdata-event",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2708333333333333,
+        "maskedJaccard": 0.49609375,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.14432989690721648,
+        "exact": false
+      },
+      "site-a-grid-minmax": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-grid-minmax",
+        "textJaccard": 0.33222591362126247,
+        "maskedJaccard": 0.46586345381526106,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.15555555555555556,
+        "exact": false
+      },
+      "site-a-grid-subgrid": {
+        "first": "site-a-grid-subgrid",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2743362831858407,
+        "maskedJaccard": 0.496,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.17,
+        "exact": false
+      },
+      "site-a-has-caption": {
+        "first": "site-a-has-caption",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2782874617737003,
+        "maskedJaccard": 0.5183673469387755,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.14285714285714285,
+        "exact": false
+      },
+      "site-a-hero-picture": {
+        "first": "site-a-hero-picture",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2782874617737003,
+        "maskedJaccard": 0.4763779527559055,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.14285714285714285,
+        "exact": false
+      },
+      "site-a-image-loading": {
+        "first": "site-a-image-loading",
+        "second": "site-a-intrinsic-reserve",
+        "textJaccard": 0.3885135135135135,
+        "maskedJaccard": 0.516260162601626,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.3924050632911392,
+        "exact": false
+      },
+      "site-a-immutable-array": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-immutable-array",
+        "textJaccard": 0.3413793103448276,
+        "maskedJaccard": 0.49377593360995853,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.16470588235294117,
+        "exact": false
+      },
+      "site-a-intersection-permissions": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-intersection-permissions",
+        "textJaccard": 0.35231316725978645,
+        "maskedJaccard": 0.5129310344827587,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.17073170731707318,
+        "exact": false
+      },
+      "site-a-intrinsic-reserve": {
+        "first": "site-a-intrinsic-reserve",
+        "second": "site-a-responsive-aspect",
+        "textJaccard": 0.3312883435582822,
+        "maskedJaccard": 0.4770992366412214,
+        "questionJaccard": 0.5294117647058824,
+        "tableJaccard": 0.35555555555555557,
+        "exact": false
+      },
+      "site-a-is-hover-focus": {
+        "first": "site-a-is-hover-focus",
+        "second": "site-a-letter-emphasis",
+        "textJaccard": 0.4810606060606061,
+        "maskedJaccard": 0.5274261603375527,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.5692307692307692,
+        "exact": false
+      },
+      "site-a-json-source-context": {
+        "first": "site-a-json-source-context",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2676470588235294,
+        "maskedJaccard": 0.48249027237354086,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.15151515151515152,
+        "exact": false
+      },
+      "site-a-labels": {
+        "first": "site-a-is-hover-focus",
+        "second": "site-a-labels",
+        "textJaccard": 0.30363036303630364,
+        "maskedJaccard": 0.472,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.15384615384615385,
+        "exact": false
+      },
+      "site-a-letter-emphasis": {
+        "first": "site-a-is-hover-focus",
+        "second": "site-a-letter-emphasis",
+        "textJaccard": 0.4810606060606061,
+        "maskedJaccard": 0.5274261603375527,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.5692307692307692,
+        "exact": false
+      },
+      "site-a-line-wrap": {
+        "first": "site-a-container-heading",
+        "second": "site-a-line-wrap",
+        "textJaccard": 0.4161073825503356,
+        "maskedJaccard": 0.5726141078838174,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.4155844155844156,
+        "exact": false
+      },
+      "site-a-locale-numbers": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-locale-numbers",
+        "textJaccard": 0.3473684210526316,
+        "maskedJaccard": 0.4978902953586498,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.1686746987951807,
+        "exact": false
+      },
+      "site-a-logical-inline": {
+        "first": "site-a-flex-actions",
+        "second": "site-a-logical-inline",
+        "textJaccard": 0.3029411764705882,
+        "maskedJaccard": 0.4883720930232558,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.3125,
+        "exact": false
+      },
+      "site-a-microtask-finally": {
+        "first": "site-a-microtask-finally",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.28,
+        "maskedJaccard": 0.5313807531380753,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.14,
+        "exact": false
+      },
+      "site-a-modal-inert": {
+        "first": "site-a-backdrop",
+        "second": "site-a-modal-inert",
+        "textJaccard": 0.4444444444444444,
+        "maskedJaccard": 0.5497835497835498,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.5,
+        "exact": false
+      },
+      "site-a-multiline-breaks": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-multiline-breaks",
+        "textJaccard": 0.37174721189591076,
+        "maskedJaccard": 0.5217391304347826,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.175,
+        "exact": false
+      },
+      "site-a-muted-preview": {
+        "first": "site-a-is-hover-focus",
+        "second": "site-a-muted-preview",
+        "textJaccard": 0.28,
+        "maskedJaccard": 0.4517374517374517,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.13725490196078433,
+        "exact": false
+      },
+      "site-a-notification-channel": {
+        "first": "site-a-notification-channel",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2898089171974522,
+        "maskedJaccard": 0.5185185185185185,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.15730337078651685,
+        "exact": false
+      },
+      "site-a-number-step": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-number-step",
+        "textJaccard": 0.3665480427046263,
+        "maskedJaccard": 0.5283842794759825,
+        "questionJaccard": 0.35294117647058826,
+        "tableJaccard": 0.20987654320987653,
+        "exact": false
+      },
+      "site-a-object-index": {
+        "first": "site-a-object-index",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.26608187134502925,
+        "maskedJaccard": 0.5019762845849802,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.13333333333333333,
+        "exact": false
+      },
+      "site-a-observe-visibility": {
+        "first": "site-a-observe-visibility",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.27627627627627627,
+        "maskedJaccard": 0.484251968503937,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.13861386138613863,
+        "exact": false
+      },
+      "site-a-optional-properties": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-optional-properties",
+        "textJaccard": 0.34494773519163763,
+        "maskedJaccard": 0.49372384937238495,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.1744186046511628,
+        "exact": false
+      },
+      "site-a-popover-actions": {
+        "first": "site-a-popover-actions",
+        "second": "site-a-popover-toggle",
+        "textJaccard": 0.5017921146953405,
+        "maskedJaccard": 0.488,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.5352112676056338,
+        "exact": false
+      },
+      "site-a-popover-toggle": {
+        "first": "site-a-popover-actions",
+        "second": "site-a-popover-toggle",
+        "textJaccard": 0.5017921146953405,
+        "maskedJaccard": 0.488,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.5352112676056338,
+        "exact": false
+      },
+      "site-a-progress-count": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-progress-count",
+        "textJaccard": 0.3574007220216607,
+        "maskedJaccard": 0.49377593360995853,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.18181818181818182,
+        "exact": false
+      },
+      "site-a-promise-availability": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-promise-availability",
+        "textJaccard": 0.3639705882352941,
+        "maskedJaccard": 0.5242290748898678,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.1728395061728395,
+        "exact": false
+      },
+      "site-a-reduced-motion": {
+        "first": "site-a-reduced-motion",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.28012048192771083,
+        "maskedJaccard": 0.49606299212598426,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.18085106382978725,
+        "exact": false
+      },
+      "site-a-remember-choice": {
+        "first": "site-a-remember-choice",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.25895316804407714,
+        "maskedJaccard": 0.48134328358208955,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.11965811965811966,
+        "exact": false
+      },
+      "site-a-request-submit": {
+        "first": "site-a-request-submit",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.27002967359050445,
+        "maskedJaccard": 0.503968253968254,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.13592233009708737,
+        "exact": false
+      },
+      "site-a-responsive-aspect": {
+        "first": "site-a-intrinsic-reserve",
+        "second": "site-a-responsive-aspect",
+        "textJaccard": 0.3312883435582822,
+        "maskedJaccard": 0.4770992366412214,
+        "questionJaccard": 0.5294117647058824,
+        "tableJaccard": 0.35555555555555557,
+        "exact": false
+      },
+      "site-a-responsive-player": {
+        "first": "site-a-responsive-player",
+        "second": "site-a-scroll-snap",
+        "textJaccard": 0.2577903682719547,
+        "maskedJaccard": 0.47126436781609193,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.13392857142857142,
+        "exact": false
+      },
+      "site-a-scroll-snap": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-url-search-filter",
+        "textJaccard": 0.28353658536585363,
+        "maskedJaccard": 0.5352697095435685,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.15151515151515152,
+        "exact": false
+      },
+      "site-a-search-clear": {
+        "first": "site-a-number-step",
+        "second": "site-a-search-clear",
+        "textJaccard": 0.33653846153846156,
+        "maskedJaccard": 0.5102880658436214,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.23255813953488372,
+        "exact": false
+      },
+      "site-a-seek-events": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-seek-events",
+        "textJaccard": 0.3402061855670103,
+        "maskedJaccard": 0.49377593360995853,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.16470588235294117,
+        "exact": false
+      },
+      "site-a-slice-at-end": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-slice-at-end",
+        "textJaccard": 0.27492447129909364,
+        "maskedJaccard": 0.5141700404858299,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.1414141414141414,
+        "exact": false
+      },
+      "site-a-sticky-heading": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-sticky-heading",
+        "textJaccard": 0.3473684210526316,
+        "maskedJaccard": 0.5063829787234042,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.16666666666666666,
+        "exact": false
+      },
+      "site-a-sticky-table": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-sticky-table",
+        "textJaccard": 0.28353658536585363,
+        "maskedJaccard": 0.524390243902439,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.15151515151515152,
+        "exact": false
+      },
+      "site-a-trim-and-pad": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-trim-and-pad",
+        "textJaccard": 0.3498233215547703,
+        "maskedJaccard": 0.5,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.175,
+        "exact": false
+      },
+      "site-a-typed-binary-reads": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-typed-binary-reads",
+        "textJaccard": 0.2740963855421687,
+        "maskedJaccard": 0.44485294117647056,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.1346153846153846,
+        "exact": false
+      },
+      "site-a-unicode-replace": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-unicode-replace",
+        "textJaccard": 0.2692307692307692,
+        "maskedJaccard": 0.4806201550387597,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.14,
+        "exact": false
+      },
+      "site-a-unique-tags": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-unique-tags",
+        "textJaccard": 0.3246753246753247,
+        "maskedJaccard": 0.48,
+        "questionJaccard": 0.3,
+        "tableJaccard": 0.15217391304347827,
+        "exact": false
+      },
+      "site-a-url-search-filter": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-url-search-filter",
+        "textJaccard": 0.28353658536585363,
+        "maskedJaccard": 0.5352697095435685,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.15151515151515152,
+        "exact": false
+      },
+      "site-a-validation-state": {
+        "first": "site-a-scroll-snap",
+        "second": "site-a-validation-state",
+        "textJaccard": 0.27596439169139464,
+        "maskedJaccard": 0.5098814229249012,
+        "questionJaccard": 0.2608695652173913,
+        "tableJaccard": 0.13861386138613863,
+        "exact": false
+      },
+      "site-a-video-captions": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-video-captions",
+        "textJaccard": 0.37407407407407406,
+        "maskedJaccard": 0.48739495798319327,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.22972972972972974,
+        "exact": false
+      },
+      "site-a-video-inline": {
+        "first": "site-a-form-submitter",
+        "second": "site-a-video-inline",
+        "textJaccard": 0.37318840579710144,
+        "maskedJaccard": 0.5148936170212766,
+        "questionJaccard": 0.3157894736842105,
+        "tableJaccard": 0.22077922077922077,
+        "exact": false
+      },
+      "site-a-webshare-link": {
+        "first": "site-a-url-search-filter",
+        "second": "site-a-webshare-link",
+        "textJaccard": 0.3018292682926829,
+        "maskedJaccard": 0.5303643724696356,
+        "questionJaccard": 0.2727272727272727,
+        "tableJaccard": 0.25,
+        "exact": false
+      },
+      "site-b-archive-provenance": {
+        "first": "site-b-archive-provenance",
+        "second": "site-b-ontology",
+        "textJaccard": 0.3181818181818182,
+        "maskedJaccard": 0.42408376963350786,
+        "questionJaccard": 0.3125,
+        "tableJaccard": 0.6842105263157895,
+        "exact": false
+      },
+      "site-b-archive-upload-limit": {
+        "first": "site-b-archive-upload-limit",
+        "second": "site-b-daily-schema-batch",
+        "textJaccard": 0.3597560975609756,
+        "maskedJaccard": 0.56,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.4594594594594595,
+        "exact": false
+      },
+      "site-b-asset-citations": {
+        "first": "site-b-asset-citations",
+        "second": "site-b-cited-evidence",
+        "textJaccard": 0.544,
+        "maskedJaccard": 0.6320754716981132,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.6153846153846154,
+        "exact": false
+      },
+      "site-b-board-packet": {
+        "first": "site-b-board-packet",
+        "second": "site-b-oversize-legal-pdf",
+        "textJaccard": 0.39285714285714285,
+        "maskedJaccard": 0.6330275229357798,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.3611111111111111,
+        "exact": false
+      },
+      "site-b-cache-price-controls": {
+        "first": "site-b-cache-price-controls",
+        "second": "site-b-shared-policy-cache",
+        "textJaccard": 0.2421875,
+        "maskedJaccard": 0.6428571428571429,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.08653846153846154,
+        "exact": false
+      },
+      "site-b-caption-redrafts": {
+        "first": "site-b-caption-redrafts",
+        "second": "site-b-meeting-followup",
+        "textJaccard": 0.29651162790697677,
+        "maskedJaccard": 0.592964824120603,
+        "questionJaccard": 0,
+        "tableJaccard": 0.28688524590163933,
+        "exact": false
+      },
+      "site-b-catalog-first-hit": {
+        "first": "site-b-catalog-first-hit",
+        "second": "site-b-one-hour-workflow",
+        "textJaccard": 0.1091703056768559,
+        "maskedJaccard": 0.11538461538461539,
+        "questionJaccard": 0.16666666666666666,
+        "tableJaccard": 0.05,
+        "exact": false
+      },
+      "site-b-catalog-qa": {
+        "first": "site-b-catalog-qa",
+        "second": "site-b-meeting-followup",
+        "textJaccard": 0.2849002849002849,
+        "maskedJaccard": 0.59,
+        "questionJaccard": 0,
+        "tableJaccard": 0.24812030075187969,
+        "exact": false
+      },
+      "site-b-catalog-reconciliation": {
+        "first": "site-b-catalog-reconciliation",
+        "second": "site-b-legal-clauses",
+        "textJaccard": 0.34418604651162793,
+        "maskedJaccard": 0.5227272727272727,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-chapter-index": {
+        "first": "site-b-chapter-index",
+        "second": "site-b-field-manual",
+        "textJaccard": 0.3185840707964602,
+        "maskedJaccard": 0.4473684210526316,
+        "questionJaccard": 0.2777777777777778,
+        "tableJaccard": 0.6086956521739131,
+        "exact": false
+      },
+      "site-b-cited-evidence": {
+        "first": "site-b-asset-citations",
+        "second": "site-b-cited-evidence",
+        "textJaccard": 0.544,
+        "maskedJaccard": 0.6320754716981132,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.6153846153846154,
+        "exact": false
+      },
+      "site-b-cli-examples": {
+        "first": "site-b-cli-examples",
+        "second": "site-b-grants",
+        "textJaccard": 0.2601626016260163,
+        "maskedJaccard": 0.5596330275229358,
+        "questionJaccard": 0,
+        "tableJaccard": 0.26229508196721313,
+        "exact": false
+      },
+      "site-b-completed-file": {
+        "first": "site-b-completed-file",
+        "second": "site-b-review-deadline",
+        "textJaccard": 0.39263803680981596,
+        "maskedJaccard": 0.6141732283464567,
+        "questionJaccard": 0.08333333333333333,
+        "tableJaccard": 0.3157894736842105,
+        "exact": false
+      },
+      "site-b-contract-cards": {
+        "first": "site-b-contract-cards",
+        "second": "site-b-incident-reports",
+        "textJaccard": 0.31896551724137934,
+        "maskedJaccard": 0.600896860986547,
+        "questionJaccard": 0,
+        "tableJaccard": 0.32231404958677684,
+        "exact": false
+      },
+      "site-b-contract-retrieval": {
+        "first": "site-b-catalog-reconciliation",
+        "second": "site-b-contract-retrieval",
+        "textJaccard": 0.30973451327433627,
+        "maskedJaccard": 0.4444444444444444,
+        "questionJaccard": 0.35714285714285715,
+        "tableJaccard": 0.574468085106383,
+        "exact": false
+      },
+      "site-b-daily-schema-batch": {
+        "first": "site-b-archive-upload-limit",
+        "second": "site-b-daily-schema-batch",
+        "textJaccard": 0.3597560975609756,
+        "maskedJaccard": 0.56,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.4594594594594595,
+        "exact": false
+      },
+      "site-b-daily-structured-stream": {
+        "first": "site-b-daily-structured-stream",
+        "second": "site-b-overnight-format",
+        "textJaccard": 0.22839506172839505,
+        "maskedJaccard": 0.2328767123287671,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.25806451612903225,
+        "exact": false
+      },
+      "site-b-data-dictionary": {
+        "first": "site-b-data-dictionary",
+        "second": "site-b-glossary-refresh",
+        "textJaccard": 0.2631578947368421,
+        "maskedJaccard": 0.569377990430622,
+        "questionJaccard": 0,
+        "tableJaccard": 0.24242424242424243,
+        "exact": false
+      },
+      "site-b-doc-tables": {
+        "first": "site-b-doc-tables",
+        "second": "site-b-incident-reports",
+        "textJaccard": 0.3132183908045977,
+        "maskedJaccard": 0.5344827586206896,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3114754098360656,
+        "exact": false
+      },
+      "site-b-drawings-request": {
+        "first": "site-b-asset-citations",
+        "second": "site-b-drawings-request",
+        "textJaccard": 0.3381294964028777,
+        "maskedJaccard": 0.2868217054263566,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.5555555555555556,
+        "exact": false
+      },
+      "site-b-during-shift": {
+        "first": "site-b-during-shift",
+        "second": "site-b-triage-break-even",
+        "textJaccard": 0.14345991561181434,
+        "maskedJaccard": 0.3356164383561644,
+        "questionJaccard": 0.125,
+        "tableJaccard": 0.15492957746478872,
+        "exact": false
+      },
+      "site-b-field-manual": {
+        "first": "site-b-field-manual",
+        "second": "site-b-reviewer-annotations",
+        "textJaccard": 0.29535864978902954,
+        "maskedJaccard": 0.4271356783919598,
+        "questionJaccard": 0.29411764705882354,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-glossary-refresh": {
+        "first": "site-b-data-dictionary",
+        "second": "site-b-glossary-refresh",
+        "textJaccard": 0.2631578947368421,
+        "maskedJaccard": 0.569377990430622,
+        "questionJaccard": 0,
+        "tableJaccard": 0.24242424242424243,
+        "exact": false
+      },
+      "site-b-grants": {
+        "first": "site-b-data-dictionary",
+        "second": "site-b-grants",
+        "textJaccard": 0.2631578947368421,
+        "maskedJaccard": 0.569377990430622,
+        "questionJaccard": 0,
+        "tableJaccard": 0.24615384615384617,
+        "exact": false
+      },
+      "site-b-image-alt-budget": {
+        "first": "site-b-image-alt-budget",
+        "second": "site-b-meeting-followup",
+        "textJaccard": 0.28653295128939826,
+        "maskedJaccard": 0.5812807881773399,
+        "questionJaccard": 0,
+        "tableJaccard": 0.264,
+        "exact": false
+      },
+      "site-b-incident-reports": {
+        "first": "site-b-incident-reports",
+        "second": "site-b-transcript-index",
+        "textJaccard": 0.3217391304347826,
+        "maskedJaccard": 0.6063348416289592,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3277310924369748,
+        "exact": false
+      },
+      "site-b-incident-timeline": {
+        "first": "site-b-incident-timeline",
+        "second": "site-b-labeled-examples",
+        "textJaccard": 0.35874439461883406,
+        "maskedJaccard": 0.5274725274725275,
+        "questionJaccard": 0.23529411764705882,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-labeled-examples": {
+        "first": "site-b-incident-timeline",
+        "second": "site-b-labeled-examples",
+        "textJaccard": 0.35874439461883406,
+        "maskedJaccard": 0.5274725274725275,
+        "questionJaccard": 0.23529411764705882,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-large-import-batch": {
+        "first": "site-b-large-import-batch",
+        "second": "site-b-two-day-backfill",
+        "textJaccard": 0.30857142857142855,
+        "maskedJaccard": 0.5625,
+        "questionJaccard": 0.15384615384615385,
+        "tableJaccard": 0.1836734693877551,
+        "exact": false
+      },
+      "site-b-legal-clauses": {
+        "first": "site-b-catalog-reconciliation",
+        "second": "site-b-legal-clauses",
+        "textJaccard": 0.34418604651162793,
+        "maskedJaccard": 0.5227272727272727,
+        "questionJaccard": 0.2857142857142857,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-localized-ui": {
+        "first": "site-b-localized-ui",
+        "second": "site-b-meeting-followup",
+        "textJaccard": 0.2914285714285714,
+        "maskedJaccard": 0.5841584158415841,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2755905511811024,
+        "exact": false
+      },
+      "site-b-long-form-storyboard": {
+        "first": "site-b-incident-timeline",
+        "second": "site-b-long-form-storyboard",
+        "textJaccard": 0.36160714285714285,
+        "maskedJaccard": 0.532967032967033,
+        "questionJaccard": 0.2222222222222222,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-manual-appendix": {
+        "first": "site-b-manual-appendix",
+        "second": "site-b-nested-client-lookup",
+        "textJaccard": 0.296969696969697,
+        "maskedJaccard": 0.25161290322580643,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.5161290322580645,
+        "exact": false
+      },
+      "site-b-meeting-followup": {
+        "first": "site-b-meeting-followup",
+        "second": "site-b-ticket-tags",
+        "textJaccard": 0.2932551319648094,
+        "maskedJaccard": 0.6082474226804123,
+        "questionJaccard": 0,
+        "tableJaccard": 0.25384615384615383,
+        "exact": false
+      },
+      "site-b-metadata-reruns": {
+        "first": "site-b-meeting-followup",
+        "second": "site-b-metadata-reruns",
+        "textJaccard": 0.28653295128939826,
+        "maskedJaccard": 0.5959595959595959,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2558139534883721,
+        "exact": false
+      },
+      "site-b-migration-diffs": {
+        "first": "site-b-chapter-index",
+        "second": "site-b-migration-diffs",
+        "textJaccard": 0.34684684684684686,
+        "maskedJaccard": 0.46774193548387094,
+        "questionJaccard": 0.2777777777777778,
+        "tableJaccard": 0.574468085106383,
+        "exact": false
+      },
+      "site-b-minimum-exact-edge": {
+        "first": "site-b-minimum-exact-edge",
+        "second": "site-b-short-static-instructions",
+        "textJaccard": 0.38922155688622756,
+        "maskedJaccard": 0.680327868852459,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.30434782608695654,
+        "exact": false
+      },
+      "site-b-museum-scan-size": {
+        "first": "site-b-drawings-request",
+        "second": "site-b-museum-scan-size",
+        "textJaccard": 0.25,
+        "maskedJaccard": 0.38333333333333336,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.05128205128205128,
+        "exact": false
+      },
+      "site-b-nested-client-lookup": {
+        "first": "site-b-nested-client-lookup",
+        "second": "site-b-regional-audit",
+        "textJaccard": 0.5333333333333333,
+        "maskedJaccard": 0.627906976744186,
+        "questionJaccard": 0.125,
+        "tableJaccard": 0.6428571428571429,
+        "exact": false
+      },
+      "site-b-one-hour-workflow": {
+        "first": "site-b-one-hour-workflow",
+        "second": "site-b-recheck-spacing",
+        "textJaccard": 0.2676767676767677,
+        "maskedJaccard": 0.4110429447852761,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.24074074074074073,
+        "exact": false
+      },
+      "site-b-ontology": {
+        "first": "site-b-archive-provenance",
+        "second": "site-b-ontology",
+        "textJaccard": 0.3181818181818182,
+        "maskedJaccard": 0.42408376963350786,
+        "questionJaccard": 0.3125,
+        "tableJaccard": 0.6842105263157895,
+        "exact": false
+      },
+      "site-b-overnight-format": {
+        "first": "site-b-museum-scan-size",
+        "second": "site-b-overnight-format",
+        "textJaccard": 0.22929936305732485,
+        "maskedJaccard": 0.19863013698630136,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.3103448275862069,
+        "exact": false
+      },
+      "site-b-oversize-legal-pdf": {
+        "first": "site-b-board-packet",
+        "second": "site-b-oversize-legal-pdf",
+        "textJaccard": 0.39285714285714285,
+        "maskedJaccard": 0.6330275229357798,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.3611111111111111,
+        "exact": false
+      },
+      "site-b-parallel-briefs": {
+        "first": "site-b-archive-provenance",
+        "second": "site-b-parallel-briefs",
+        "textJaccard": 0.2974137931034483,
+        "maskedJaccard": 0.4816753926701571,
+        "questionJaccard": 0.29411764705882354,
+        "tableJaccard": 0.5609756097560976,
+        "exact": false
+      },
+      "site-b-policy-extract": {
+        "first": "site-b-incident-reports",
+        "second": "site-b-policy-extract",
+        "textJaccard": 0.31988472622478387,
+        "maskedJaccard": 0.6026785714285714,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3333333333333333,
+        "exact": false
+      },
+      "site-b-prefix-rewrite": {
+        "first": "site-b-prefix-rewrite",
+        "second": "site-b-transcript-schema-prefix",
+        "textJaccard": 0.417910447761194,
+        "maskedJaccard": 0.5981308411214953,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.3225806451612903,
+        "exact": false
+      },
+      "site-b-prewarm-offline": {
+        "first": "site-b-prewarm-offline",
+        "second": "site-b-short-static-instructions",
+        "textJaccard": 0.1262135922330097,
+        "maskedJaccard": 0.13736263736263737,
+        "questionJaccard": 0.06666666666666667,
+        "tableJaccard": 0.061224489795918366,
+        "exact": false
+      },
+      "site-b-queued-stream": {
+        "first": "site-b-drawings-request",
+        "second": "site-b-queued-stream",
+        "textJaccard": 0.1411764705882353,
+        "maskedJaccard": 0.152317880794702,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.06521739130434782,
+        "exact": false
+      },
+      "site-b-recheck-spacing": {
+        "first": "site-b-one-hour-workflow",
+        "second": "site-b-recheck-spacing",
+        "textJaccard": 0.2676767676767677,
+        "maskedJaccard": 0.4110429447852761,
+        "questionJaccard": 0.25,
+        "tableJaccard": 0.24074074074074073,
+        "exact": false
+      },
+      "site-b-record-linkage": {
+        "first": "site-b-meeting-followup",
+        "second": "site-b-record-linkage",
+        "textJaccard": 0.28895184135977336,
+        "maskedJaccard": 0.5784313725490197,
+        "questionJaccard": 0,
+        "tableJaccard": 0.26717557251908397,
+        "exact": false
+      },
+      "site-b-regional-audit": {
+        "first": "site-b-nested-client-lookup",
+        "second": "site-b-regional-audit",
+        "textJaccard": 0.5333333333333333,
+        "maskedJaccard": 0.627906976744186,
+        "questionJaccard": 0.125,
+        "tableJaccard": 0.6428571428571429,
+        "exact": false
+      },
+      "site-b-release-diagnostics": {
+        "first": "site-b-catalog-reconciliation",
+        "second": "site-b-release-diagnostics",
+        "textJaccard": 0.2875,
+        "maskedJaccard": 0.4158415841584158,
+        "questionJaccard": 0.35714285714285715,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-reuse-window-lost": {
+        "first": "site-b-reuse-window-lost",
+        "second": "site-b-triage-break-even",
+        "textJaccard": 0.3,
+        "maskedJaccard": 0.592,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.24242424242424243,
+        "exact": false
+      },
+      "site-b-reused-glossary": {
+        "first": "site-b-reused-glossary",
+        "second": "site-b-short-static-instructions",
+        "textJaccard": 0.3468208092485549,
+        "maskedJaccard": 0.6370967741935484,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.2608695652173913,
+        "exact": false
+      },
+      "site-b-review-deadline": {
+        "first": "site-b-completed-file",
+        "second": "site-b-review-deadline",
+        "textJaccard": 0.39263803680981596,
+        "maskedJaccard": 0.6141732283464567,
+        "questionJaccard": 0.08333333333333333,
+        "tableJaccard": 0.3157894736842105,
+        "exact": false
+      },
+      "site-b-reviewer-annotations": {
+        "first": "site-b-field-manual",
+        "second": "site-b-reviewer-annotations",
+        "textJaccard": 0.29535864978902954,
+        "maskedJaccard": 0.4271356783919598,
+        "questionJaccard": 0.29411764705882354,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-schema-unions": {
+        "first": "site-b-schema-unions",
+        "second": "site-b-strict-inventory",
+        "textJaccard": 0.2883435582822086,
+        "maskedJaccard": 0.24503311258278146,
+        "questionJaccard": 0.05263157894736842,
+        "tableJaccard": 0.4411764705882353,
+        "exact": false
+      },
+      "site-b-shared-policy-cache": {
+        "first": "site-b-cache-price-controls",
+        "second": "site-b-shared-policy-cache",
+        "textJaccard": 0.2421875,
+        "maskedJaccard": 0.6428571428571429,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.08653846153846154,
+        "exact": false
+      },
+      "site-b-short-static-instructions": {
+        "first": "site-b-minimum-exact-edge",
+        "second": "site-b-short-static-instructions",
+        "textJaccard": 0.38922155688622756,
+        "maskedJaccard": 0.680327868852459,
+        "questionJaccard": 0.07692307692307693,
+        "tableJaccard": 0.30434782608695654,
+        "exact": false
+      },
+      "site-b-strict-inventory": {
+        "first": "site-b-schema-unions",
+        "second": "site-b-strict-inventory",
+        "textJaccard": 0.2883435582822086,
+        "maskedJaccard": 0.24503311258278146,
+        "questionJaccard": 0.05263157894736842,
+        "tableJaccard": 0.4411764705882353,
+        "exact": false
+      },
+      "site-b-strict-tool-payload": {
+        "first": "site-b-cited-evidence",
+        "second": "site-b-strict-tool-payload",
+        "textJaccard": 0.2774566473988439,
+        "maskedJaccard": 0.2331288343558282,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.5172413793103449,
+        "exact": false
+      },
+      "site-b-style-glossary": {
+        "first": "site-b-style-glossary",
+        "second": "site-b-validation-notes",
+        "textJaccard": 0.34934497816593885,
+        "maskedJaccard": 0.5053191489361702,
+        "questionJaccard": 0.29411764705882354,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-summaries": {
+        "first": "site-b-meeting-followup",
+        "second": "site-b-summaries",
+        "textJaccard": 0.28735632183908044,
+        "maskedJaccard": 0.5841584158415841,
+        "questionJaccard": 0,
+        "tableJaccard": 0.264,
+        "exact": false
+      },
+      "site-b-ticket-history": {
+        "first": "site-b-catalog-reconciliation",
+        "second": "site-b-ticket-history",
+        "textJaccard": 0.31196581196581197,
+        "maskedJaccard": 0.4365482233502538,
+        "questionJaccard": 0.3333333333333333,
+        "tableJaccard": 0.6086956521739131,
+        "exact": false
+      },
+      "site-b-ticket-tags": {
+        "first": "site-b-meeting-followup",
+        "second": "site-b-ticket-tags",
+        "textJaccard": 0.2932551319648094,
+        "maskedJaccard": 0.6082474226804123,
+        "questionJaccard": 0,
+        "tableJaccard": 0.25384615384615383,
+        "exact": false
+      },
+      "site-b-transcript-appendix": {
+        "first": "site-b-incident-timeline",
+        "second": "site-b-transcript-appendix",
+        "textJaccard": 0.3568281938325991,
+        "maskedJaccard": 0.521505376344086,
+        "questionJaccard": 0.2222222222222222,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-transcript-index": {
+        "first": "site-b-incident-reports",
+        "second": "site-b-transcript-index",
+        "textJaccard": 0.3217391304347826,
+        "maskedJaccard": 0.6063348416289592,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3277310924369748,
+        "exact": false
+      },
+      "site-b-transcript-schema-prefix": {
+        "first": "site-b-cited-evidence",
+        "second": "site-b-transcript-schema-prefix",
+        "textJaccard": 0.3448275862068966,
+        "maskedJaccard": 0.2962962962962963,
+        "questionJaccard": 0.06666666666666667,
+        "tableJaccard": 0.6153846153846154,
+        "exact": false
+      },
+      "site-b-triage-break-even": {
+        "first": "site-b-reuse-window-lost",
+        "second": "site-b-triage-break-even",
+        "textJaccard": 0.3,
+        "maskedJaccard": 0.592,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.24242424242424243,
+        "exact": false
+      },
+      "site-b-two-day-backfill": {
+        "first": "site-b-large-import-batch",
+        "second": "site-b-two-day-backfill",
+        "textJaccard": 0.30857142857142855,
+        "maskedJaccard": 0.5625,
+        "questionJaccard": 0.15384615384615385,
+        "tableJaccard": 0.1836734693877551,
+        "exact": false
+      },
+      "site-b-validation-notes": {
+        "first": "site-b-style-glossary",
+        "second": "site-b-validation-notes",
+        "textJaccard": 0.34934497816593885,
+        "maskedJaccard": 0.5053191489361702,
+        "questionJaccard": 0.29411764705882354,
+        "tableJaccard": 0.6444444444444445,
+        "exact": false
+      },
+      "site-b-vendor-schema": {
+        "first": "site-b-schema-unions",
+        "second": "site-b-vendor-schema",
+        "textJaccard": 0.25,
+        "maskedJaccard": 0.4330708661417323,
+        "questionJaccard": 0.125,
+        "tableJaccard": 0.14634146341463414,
+        "exact": false
+      },
+      "site-c-albuquerque-07-shift": {
+        "first": "site-c-albuquerque-07-shift",
+        "second": "site-c-albuquerque-08-temperature",
+        "textJaccard": 0.2834008097165992,
+        "maskedJaccard": 0.2600896860986547,
+        "questionJaccard": 0,
+        "tableJaccard": 0.9111111111111111,
+        "exact": false,
+        "decision": "The station and two months coincide. The seasonal question measures precipitation changes from July to August (-0.33 in and -0.4 threshold days). The temperature question measures August against the annual temperature peak (76.9 °F, or 2.0 °F below the July peak). The results use different NOAA columns and support different decisions."
+      },
+      "site-c-albuquerque-08-temperature": {
+        "first": "site-c-albuquerque-07-shift",
+        "second": "site-c-albuquerque-08-temperature",
+        "textJaccard": 0.2834008097165992,
+        "maskedJaccard": 0.2600896860986547,
+        "questionJaccard": 0,
+        "tableJaccard": 0.9111111111111111,
+        "exact": false,
+        "decision": "The station and two months coincide. The seasonal question measures precipitation changes from July to August (-0.33 in and -0.4 threshold days). The temperature question measures August against the annual temperature peak (76.9 °F, or 2.0 °F below the July peak). The results use different NOAA columns and support different decisions."
+      },
+      "site-c-anchorage-04-temperature": {
+        "first": "site-c-anchorage-04-temperature",
+        "second": "site-c-fairbanks-09-temperature",
+        "textJaccard": 0.3191489361702128,
+        "maskedJaccard": 0.4702702702702703,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-anchorage-fairbanks-09": {
+        "first": "site-c-anchorage-fairbanks-09",
+        "second": "site-c-los-angeles-fairbanks-06",
+        "textJaccard": 0.44970414201183434,
+        "maskedJaccard": 0.6991869918699187,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.20833333333333334,
+        "exact": false
+      },
+      "site-c-atlanta-03-rain-days": {
+        "first": "site-c-atlanta-03-rain-days",
+        "second": "site-c-dallas-05-rain-days",
+        "textJaccard": 0.47844827586206895,
+        "maskedJaccard": 0.605,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-atlanta-05-shift": {
+        "first": "site-c-atlanta-05-shift",
+        "second": "site-c-cleveland-12-shift",
+        "textJaccard": 0.28957528957528955,
+        "maskedJaccard": 0.41708542713567837,
+        "questionJaccard": 0,
+        "tableJaccard": 0.15463917525773196,
+        "exact": false
+      },
+      "site-c-atlanta-charlotte-02": {
+        "first": "site-c-anchorage-fairbanks-09",
+        "second": "site-c-atlanta-charlotte-02",
+        "textJaccard": 0.4578313253012048,
+        "maskedJaccard": 0.6612903225806451,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-boston-02-shift": {
+        "first": "site-c-boston-02-shift",
+        "second": "site-c-boston-03-temperature",
+        "textJaccard": 0.23166023166023167,
+        "maskedJaccard": 0.2391304347826087,
+        "questionJaccard": 0,
+        "tableJaccard": 0.5357142857142857,
+        "exact": false
+      },
+      "site-c-boston-03-temperature": {
+        "first": "site-c-boston-03-temperature",
+        "second": "site-c-detroit-05-temperature",
+        "textJaccard": 0.37554585152838427,
+        "maskedJaccard": 0.5380434782608695,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-boston-10-rain-days": {
+        "first": "site-c-boston-10-rain-days",
+        "second": "site-c-nashville-10-rain-days",
+        "textJaccard": 0.44298245614035087,
+        "maskedJaccard": 0.6263157894736842,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-boston-washington-03": {
+        "first": "site-c-boston-washington-03",
+        "second": "site-c-minneapolis-detroit-01",
+        "textJaccard": 0.4723926380368098,
+        "maskedJaccard": 0.6585365853658537,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-buffalo-01-temperature": {
+        "first": "site-c-buffalo-01-temperature",
+        "second": "site-c-cleveland-buffalo-12",
+        "textJaccard": 0.26,
+        "maskedJaccard": 0.2682926829268293,
+        "questionJaccard": 0,
+        "tableJaccard": 0.5342465753424658,
+        "exact": false
+      },
+      "site-c-chicago-01-rain-days": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-fairbanks-03-rain-days",
+        "textJaccard": 0.4798206278026906,
+        "maskedJaccard": 0.6170212765957447,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-chicago-02-temperature": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-chicago-02-temperature",
+        "textJaccard": 0.21561338289962825,
+        "maskedJaccard": 0.21518987341772153,
+        "questionJaccard": 0,
+        "tableJaccard": 0.5087719298245614,
+        "exact": false
+      },
+      "site-c-chicago-11-shift": {
+        "first": "site-c-chicago-11-shift",
+        "second": "site-c-detroit-03-shift",
+        "textJaccard": 0.3076923076923077,
+        "maskedJaccard": 0.5096153846153846,
+        "questionJaccard": 0,
+        "tableJaccard": 0.10638297872340426,
+        "exact": false
+      },
+      "site-c-chicago-dallas-05": {
+        "first": "site-c-chicago-dallas-05",
+        "second": "site-c-dallas-05-rain-days",
+        "textJaccard": 0.2163265306122449,
+        "maskedJaccard": 0.2062780269058296,
+        "questionJaccard": 0.058823529411764705,
+        "tableJaccard": 0.6,
+        "exact": false
+      },
+      "site-c-cleveland-08-temperature": {
+        "first": "site-c-cleveland-08-temperature",
+        "second": "site-c-detroit-05-temperature",
+        "textJaccard": 0.3815789473684211,
+        "maskedJaccard": 0.546448087431694,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-cleveland-12-shift": {
+        "first": "site-c-cleveland-12-shift",
+        "second": "site-c-cleveland-buffalo-12",
+        "textJaccard": 0.26171875,
+        "maskedJaccard": 0.27941176470588236,
+        "questionJaccard": 0,
+        "tableJaccard": 0.4588235294117647,
+        "exact": false
+      },
+      "site-c-cleveland-buffalo-12": {
+        "first": "site-c-buffalo-01-temperature",
+        "second": "site-c-cleveland-buffalo-12",
+        "textJaccard": 0.26,
+        "maskedJaccard": 0.2682926829268293,
+        "questionJaccard": 0,
+        "tableJaccard": 0.5342465753424658,
+        "exact": false
+      },
+      "site-c-dallas-05-rain-days": {
+        "first": "site-c-atlanta-03-rain-days",
+        "second": "site-c-dallas-05-rain-days",
+        "textJaccard": 0.47844827586206895,
+        "maskedJaccard": 0.605,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-dallas-10-shift": {
+        "first": "site-c-dallas-10-shift",
+        "second": "site-c-reno-01-shift",
+        "textJaccard": 0.2935153583617747,
+        "maskedJaccard": 0.5317073170731708,
+        "questionJaccard": 0,
+        "tableJaccard": 0.13274336283185842,
+        "exact": false
+      },
+      "site-c-dallas-11-temperature": {
+        "first": "site-c-dallas-11-temperature",
+        "second": "site-c-minneapolis-10-temperature",
+        "textJaccard": 0.31645569620253167,
+        "maskedJaccard": 0.4972677595628415,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-detroit-03-shift": {
+        "first": "site-c-chicago-11-shift",
+        "second": "site-c-detroit-03-shift",
+        "textJaccard": 0.3076923076923077,
+        "maskedJaccard": 0.5096153846153846,
+        "questionJaccard": 0,
+        "tableJaccard": 0.10638297872340426,
+        "exact": false
+      },
+      "site-c-detroit-05-temperature": {
+        "first": "site-c-cleveland-08-temperature",
+        "second": "site-c-detroit-05-temperature",
+        "textJaccard": 0.3815789473684211,
+        "maskedJaccard": 0.546448087431694,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-fairbanks-03-rain-days": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-fairbanks-03-rain-days",
+        "textJaccard": 0.4798206278026906,
+        "maskedJaccard": 0.6170212765957447,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-fairbanks-07-shift": {
+        "first": "site-c-fairbanks-07-shift",
+        "second": "site-c-tucson-06-shift",
+        "textJaccard": 0.2975778546712803,
+        "maskedJaccard": 0.5190476190476191,
+        "questionJaccard": 0,
+        "tableJaccard": 0.15306122448979592,
+        "exact": false
+      },
+      "site-c-fairbanks-09-temperature": {
+        "first": "site-c-fairbanks-09-temperature",
+        "second": "site-c-reno-09-temperature",
+        "textJaccard": 0.33624454148471616,
+        "maskedJaccard": 0.5141242937853108,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-honolulu-01-temperature": {
+        "first": "site-c-chicago-02-temperature",
+        "second": "site-c-honolulu-01-temperature",
+        "textJaccard": 0.3020408163265306,
+        "maskedJaccard": 0.4838709677419355,
+        "questionJaccard": 0,
+        "tableJaccard": 0.17647058823529413,
+        "exact": false
+      },
+      "site-c-honolulu-08-shift": {
+        "first": "site-c-honolulu-01-temperature",
+        "second": "site-c-honolulu-08-shift",
+        "textJaccard": 0.22900763358778625,
+        "maskedJaccard": 0.2544642857142857,
+        "questionJaccard": 0,
+        "tableJaccard": 0.45454545454545453,
+        "exact": false
+      },
+      "site-c-honolulu-12-rain-days": {
+        "first": "site-c-boston-10-rain-days",
+        "second": "site-c-honolulu-12-rain-days",
+        "textJaccard": 0.47533632286995514,
+        "maskedJaccard": 0.609375,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-honolulu-los-angeles-04": {
+        "first": "site-c-boston-washington-03",
+        "second": "site-c-honolulu-los-angeles-04",
+        "textJaccard": 0.463855421686747,
+        "maskedJaccard": 0.6428571428571429,
+        "questionJaccard": 0.06666666666666667,
+        "tableJaccard": 0.20833333333333334,
+        "exact": false
+      },
+      "site-c-houston-09-rain-days": {
+        "first": "site-c-boston-10-rain-days",
+        "second": "site-c-houston-09-rain-days",
+        "textJaccard": 0.43722943722943725,
+        "maskedJaccard": 0.6,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-houston-dallas-06": {
+        "first": "site-c-houston-dallas-06",
+        "second": "site-c-seattle-dallas-07",
+        "textJaccard": 0.4888888888888889,
+        "maskedJaccard": 0.7443609022556391,
+        "questionJaccard": 0.045454545454545456,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-kansas-city-04-rain-days": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-kansas-city-04-rain-days",
+        "textJaccard": 0.4396551724137931,
+        "maskedJaccard": 0.6041666666666666,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3409090909090909,
+        "exact": false
+      },
+      "site-c-kansas-city-st-louis-07": {
+        "first": "site-c-kansas-city-st-louis-07",
+        "second": "site-c-tucson-phoenix-08",
+        "textJaccard": 0.4457831325301205,
+        "maskedJaccard": 0.6190476190476191,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2054794520547945,
+        "exact": false
+      },
+      "site-c-las-vegas-06-rain-days": {
+        "first": "site-c-las-vegas-06-rain-days",
+        "second": "site-c-los-angeles-08-rain-days",
+        "textJaccard": 0.4583333333333333,
+        "maskedJaccard": 0.5804878048780487,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3333333333333333,
+        "exact": false
+      },
+      "site-c-las-vegas-albuquerque-08": {
+        "first": "site-c-las-vegas-albuquerque-08",
+        "second": "site-c-tucson-phoenix-08",
+        "textJaccard": 0.4539877300613497,
+        "maskedJaccard": 0.6611570247933884,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.20833333333333334,
+        "exact": false
+      },
+      "site-c-los-angeles-08-rain-days": {
+        "first": "site-c-las-vegas-06-rain-days",
+        "second": "site-c-los-angeles-08-rain-days",
+        "textJaccard": 0.4583333333333333,
+        "maskedJaccard": 0.5804878048780487,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3333333333333333,
+        "exact": false
+      },
+      "site-c-los-angeles-12-shift": {
+        "first": "site-c-los-angeles-12-shift",
+        "second": "site-c-reno-01-shift",
+        "textJaccard": 0.3049645390070922,
+        "maskedJaccard": 0.5343137254901961,
+        "questionJaccard": 0,
+        "tableJaccard": 0.15625,
+        "exact": false
+      },
+      "site-c-los-angeles-fairbanks-06": {
+        "first": "site-c-anchorage-fairbanks-09",
+        "second": "site-c-los-angeles-fairbanks-06",
+        "textJaccard": 0.44970414201183434,
+        "maskedJaccard": 0.6991869918699187,
+        "questionJaccard": 0.07142857142857142,
+        "tableJaccard": 0.20833333333333334,
+        "exact": false
+      },
+      "site-c-memphis-nashville-11": {
+        "first": "site-c-cleveland-buffalo-12",
+        "second": "site-c-memphis-nashville-11",
+        "textJaccard": 0.3446808510638298,
+        "maskedJaccard": 0.515527950310559,
+        "questionJaccard": 0,
+        "tableJaccard": 0.12,
+        "exact": false
+      },
+      "site-c-minneapolis-04-shift": {
+        "first": "site-c-chicago-11-shift",
+        "second": "site-c-minneapolis-04-shift",
+        "textJaccard": 0.2925170068027211,
+        "maskedJaccard": 0.45794392523364486,
+        "questionJaccard": 0.06666666666666667,
+        "tableJaccard": 0.11811023622047244,
+        "exact": false
+      },
+      "site-c-minneapolis-10-temperature": {
+        "first": "site-c-minneapolis-10-temperature",
+        "second": "site-c-tucson-10-temperature",
+        "textJaccard": 0.3783783783783784,
+        "maskedJaccard": 0.6144578313253012,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-minneapolis-detroit-01": {
+        "first": "site-c-boston-washington-03",
+        "second": "site-c-minneapolis-detroit-01",
+        "textJaccard": 0.4723926380368098,
+        "maskedJaccard": 0.6585365853658537,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-nashville-10-rain-days": {
+        "first": "site-c-boston-10-rain-days",
+        "second": "site-c-nashville-10-rain-days",
+        "textJaccard": 0.44298245614035087,
+        "maskedJaccard": 0.6263157894736842,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-new-york-12-temperature": {
+        "first": "site-c-new-york-12-temperature",
+        "second": "site-c-seattle-05-temperature",
+        "textJaccard": 0.37264150943396224,
+        "maskedJaccard": 0.563953488372093,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3409090909090909,
+        "exact": false
+      },
+      "site-c-orlando-02-temperature": {
+        "first": "site-c-orlando-02-temperature",
+        "second": "site-c-seattle-05-temperature",
+        "textJaccard": 0.37264150943396224,
+        "maskedJaccard": 0.563953488372093,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-orlando-06-rain-days": {
+        "first": "site-c-orlando-06-rain-days",
+        "second": "site-c-tucson-07-rain-days",
+        "textJaccard": 0.37735849056603776,
+        "maskedJaccard": 0.5424528301886793,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-orlando-09-shift": {
+        "first": "site-c-orlando-09-shift",
+        "second": "site-c-seattle-09-shift",
+        "textJaccard": 0.3403361344537815,
+        "maskedJaccard": 0.56353591160221,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-orlando-tampa-09": {
+        "first": "site-c-anchorage-fairbanks-09",
+        "second": "site-c-orlando-tampa-09",
+        "textJaccard": 0.4578313253012048,
+        "maskedJaccard": 0.6885245901639344,
+        "questionJaccard": 0.06666666666666667,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-phoenix-07-temperature": {
+        "first": "site-c-phoenix-07-temperature",
+        "second": "site-c-phoenix-08-rain-days",
+        "textJaccard": 0.19078947368421054,
+        "maskedJaccard": 0.18214285714285713,
+        "questionJaccard": 0,
+        "tableJaccard": 0.6744186046511628,
+        "exact": false
+      },
+      "site-c-phoenix-08-rain-days": {
+        "first": "site-c-phoenix-07-temperature",
+        "second": "site-c-phoenix-08-rain-days",
+        "textJaccard": 0.19078947368421054,
+        "maskedJaccard": 0.18214285714285713,
+        "questionJaccard": 0,
+        "tableJaccard": 0.6744186046511628,
+        "exact": false
+      },
+      "site-c-phoenix-08-shift": {
+        "first": "site-c-phoenix-08-rain-days",
+        "second": "site-c-phoenix-08-shift",
+        "textJaccard": 0.2012987012987013,
+        "maskedJaccard": 0.19855595667870035,
+        "questionJaccard": 0.058823529411764705,
+        "tableJaccard": 0.5636363636363636,
+        "exact": false
+      },
+      "site-c-portland-03-shift": {
+        "first": "site-c-boston-02-shift",
+        "second": "site-c-portland-03-shift",
+        "textJaccard": 0.32217573221757323,
+        "maskedJaccard": 0.48148148148148145,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-portland-12-rain-days": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-portland-12-rain-days",
+        "textJaccard": 0.47767857142857145,
+        "maskedJaccard": 0.6137566137566137,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-portland-seattle-10": {
+        "first": "site-c-memphis-nashville-11",
+        "second": "site-c-portland-seattle-10",
+        "textJaccard": 0.3446808510638298,
+        "maskedJaccard": 0.515527950310559,
+        "questionJaccard": 0,
+        "tableJaccard": 0.11811023622047244,
+        "exact": false
+      },
+      "site-c-reno-01-shift": {
+        "first": "site-c-los-angeles-12-shift",
+        "second": "site-c-reno-01-shift",
+        "textJaccard": 0.3049645390070922,
+        "maskedJaccard": 0.5343137254901961,
+        "questionJaccard": 0,
+        "tableJaccard": 0.15625,
+        "exact": false
+      },
+      "site-c-reno-09-temperature": {
+        "first": "site-c-fairbanks-09-temperature",
+        "second": "site-c-reno-09-temperature",
+        "textJaccard": 0.33624454148471616,
+        "maskedJaccard": 0.5141242937853108,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-reno-salt-lake-city-04": {
+        "first": "site-c-honolulu-los-angeles-04",
+        "second": "site-c-reno-salt-lake-city-04",
+        "textJaccard": 0.4476744186046512,
+        "maskedJaccard": 0.6384615384615384,
+        "questionJaccard": 0.05555555555555555,
+        "tableJaccard": 0.20270270270270271,
+        "exact": false
+      },
+      "site-c-salt-lake-city-06-temperature": {
+        "first": "site-c-phoenix-07-temperature",
+        "second": "site-c-salt-lake-city-06-temperature",
+        "textJaccard": 0.3392070484581498,
+        "maskedJaccard": 0.5536723163841808,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2542372881355932,
+        "exact": false
+      },
+      "site-c-seattle-05-temperature": {
+        "first": "site-c-new-york-12-temperature",
+        "second": "site-c-seattle-05-temperature",
+        "textJaccard": 0.37264150943396224,
+        "maskedJaccard": 0.563953488372093,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3409090909090909,
+        "exact": false
+      },
+      "site-c-seattle-09-shift": {
+        "first": "site-c-orlando-09-shift",
+        "second": "site-c-seattle-09-shift",
+        "textJaccard": 0.3403361344537815,
+        "maskedJaccard": 0.56353591160221,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-seattle-11-rain-days": {
+        "first": "site-c-seattle-11-rain-days",
+        "second": "site-c-seattle-new-york-11",
+        "textJaccard": 0.2375,
+        "maskedJaccard": 0.23148148148148148,
+        "questionJaccard": 0,
+        "tableJaccard": 0.6590909090909091,
+        "exact": false
+      },
+      "site-c-seattle-dallas-07": {
+        "first": "site-c-houston-dallas-06",
+        "second": "site-c-seattle-dallas-07",
+        "textJaccard": 0.4888888888888889,
+        "maskedJaccard": 0.7443609022556391,
+        "questionJaccard": 0.045454545454545456,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-seattle-new-york-11": {
+        "first": "site-c-seattle-11-rain-days",
+        "second": "site-c-seattle-new-york-11",
+        "textJaccard": 0.2375,
+        "maskedJaccard": 0.23148148148148148,
+        "questionJaccard": 0,
+        "tableJaccard": 0.6590909090909091,
+        "exact": false
+      },
+      "site-c-tampa-05-shift": {
+        "first": "site-c-fairbanks-07-shift",
+        "second": "site-c-tampa-05-shift",
+        "textJaccard": 0.28762541806020064,
+        "maskedJaccard": 0.5165876777251185,
+        "questionJaccard": 0,
+        "tableJaccard": 0.13392857142857142,
+        "exact": false
+      },
+      "site-c-tampa-07-rain-days": {
+        "first": "site-c-atlanta-03-rain-days",
+        "second": "site-c-tampa-07-rain-days",
+        "textJaccard": 0.47844827586206895,
+        "maskedJaccard": 0.605,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      },
+      "site-c-tucson-06-shift": {
+        "first": "site-c-tucson-06-shift",
+        "second": "site-c-tucson-07-rain-days",
+        "textJaccard": 0.23920265780730898,
+        "maskedJaccard": 0.21641791044776118,
+        "questionJaccard": 0,
+        "tableJaccard": 0.7543859649122807,
+        "exact": false,
+        "decision": "The seasonal question sums June–August precipitation (4.42 in) and divides by the annual total (41.7%). The wet-day question compares July with August (-0.23 in and -0.3 threshold days). They share July and August source rows; the observations, time window and calculation are distinct."
+      },
+      "site-c-tucson-07-rain-days": {
+        "first": "site-c-tucson-06-shift",
+        "second": "site-c-tucson-07-rain-days",
+        "textJaccard": 0.23920265780730898,
+        "maskedJaccard": 0.21641791044776118,
+        "questionJaccard": 0,
+        "tableJaccard": 0.7543859649122807,
+        "exact": false,
+        "decision": "The seasonal question sums June–August precipitation (4.42 in) and divides by the annual total (41.7%). The wet-day question compares July with August (-0.23 in and -0.3 threshold days). They share July and August source rows; the observations, time window and calculation are distinct."
+      },
+      "site-c-tucson-10-temperature": {
+        "first": "site-c-minneapolis-10-temperature",
+        "second": "site-c-tucson-10-temperature",
+        "textJaccard": 0.3783783783783784,
+        "maskedJaccard": 0.6144578313253012,
+        "questionJaccard": 0,
+        "tableJaccard": 0.2112676056338028,
+        "exact": false
+      },
+      "site-c-tucson-phoenix-08": {
+        "first": "site-c-las-vegas-albuquerque-08",
+        "second": "site-c-tucson-phoenix-08",
+        "textJaccard": 0.4539877300613497,
+        "maskedJaccard": 0.6611570247933884,
+        "questionJaccard": 0.0625,
+        "tableJaccard": 0.20833333333333334,
+        "exact": false
+      },
+      "site-c-washington-05-rain-days": {
+        "first": "site-c-chicago-01-rain-days",
+        "second": "site-c-washington-05-rain-days",
+        "textJaccard": 0.47767857142857145,
+        "maskedJaccard": 0.6137566137566137,
+        "questionJaccard": 0,
+        "tableJaccard": 0.3488372093023256,
+        "exact": false
+      }
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,77 @@
+Windows · go test -mod=readonly -count=1 ./... · exit 0
+ok  	github.com/hashcrab/hashcrab/cmd/hashcrab	0.123s
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	26.394s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage04-check	0.194s
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	2.243s
+ok  	github.com/hashcrab/hashcrab/internal/audit	0.384s
+ok  	github.com/hashcrab/hashcrab/internal/classify	0.425s
+ok  	github.com/hashcrab/hashcrab/internal/config	0.166s
+ok  	github.com/hashcrab/hashcrab/internal/control	0.678s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	18.644s
+ok  	github.com/hashcrab/hashcrab/internal/events	0.183s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	0.515s
+ok  	github.com/hashcrab/hashcrab/internal/ops	21.812s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	0.152s
+ok  	github.com/hashcrab/hashcrab/internal/report	0.280s
+ok  	github.com/hashcrab/hashcrab/internal/store	0.804s
+ok  	github.com/hashcrab/hashcrab/internal/stress	1.459s
+ok  	github.com/hashcrab/hashcrab/internal/twins	76.975s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Windows · go vet -mod=readonly ./... · exit 0
+Linux · go test -race -mod=readonly -count=1 ./... · exit 0 · local Go module cache only
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading golang.org/x/crypto v0.55.0
+go: downloading modernc.org/sqlite v1.57.0
+go: downloading modernc.org/libc v1.74.4
+go: downloading golang.org/x/sys v0.47.0
+go: downloading modernc.org/memory v1.11.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/dustin/go-humanize v1.0.1
+go: downloading modernc.org/mathutil v1.7.1
+go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+ok  	github.com/hashcrab/hashcrab/cmd/hashcrab	1.023s
+ok  	github.com/hashcrab/hashcrab/cmd/stage01-check	88.132s
+?   	github.com/hashcrab/hashcrab/cmd/stage03-check	[no test files]
+ok  	github.com/hashcrab/hashcrab/cmd/stage04-check	1.096s
+ok  	github.com/hashcrab/hashcrab/internal/aggregate	4.571s
+ok  	github.com/hashcrab/hashcrab/internal/audit	3.180s
+ok  	github.com/hashcrab/hashcrab/internal/classify	4.027s
+ok  	github.com/hashcrab/hashcrab/internal/config	1.078s
+ok  	github.com/hashcrab/hashcrab/internal/control	4.233s
+ok  	github.com/hashcrab/hashcrab/internal/corpus	31.252s
+ok  	github.com/hashcrab/hashcrab/internal/events	1.038s
+ok  	github.com/hashcrab/hashcrab/internal/ingest	3.098s
+ok  	github.com/hashcrab/hashcrab/internal/ops	77.065s
+ok  	github.com/hashcrab/hashcrab/internal/privacy	1.069s
+ok  	github.com/hashcrab/hashcrab/internal/report	2.066s
+ok  	github.com/hashcrab/hashcrab/internal/store	4.724s
+ok  	github.com/hashcrab/hashcrab/internal/stress	9.697s
+ok  	github.com/hashcrab/hashcrab/internal/twins	481.112s
+?   	github.com/hashcrab/hashcrab/web	[no test files]
+
+Stage 4 additional fixture replays · exit 0
+=== RUN   TestCapturedHTTPSFixture
+    edge_fixture_test.go:27: replayed HTTPS with intake={Public:4022 Accepted:4022 Classified:4022 Rejected:0 Public404:445 Control200:1 RejectedHost:1 Scope:OBSERVED Decision:INSUFFICIENT_DATA Delta:0 ObserverRecovered:true} and costs=map[v0:{Requests:144 CPUUsec:181964 MemoryBytes:33284096 PeakMemoryBytes:65425408 WireBytes:248102 P50MS:6.2889 P95MS:10.7269 P99MS:12.678} v1:{Requests:144 CPUUsec:194493 MemoryBytes:33349632 PeakMemoryBytes:65425408 WireBytes:347322 P50MS:7.1769 P95MS:11.3647 P99MS:12.7624}]
+--- PASS: TestCapturedHTTPSFixture (58.32s)
+=== RUN   TestArchiveReplayFixture
+--- PASS: TestArchiveReplayFixture (49.42s)
+=== RUN   TestPanelReplayFixture
+--- PASS: TestPanelReplayFixture (5.28s)
+=== RUN   TestAcceptanceVerdictCanPassAndRejectsMissingEvidence
+--- PASS: TestAcceptanceVerdictCanPassAndRejectsMissingEvidence (0.01s)
+PASS
+ok  	github.com/hashcrab/hashcrab/cmd/stage04-check	113.056s
+
+go run -mod=readonly ./cmd/stage04-check --config config/lab.twins.yaml --out <new> · exit 0
+{
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "PASS": 17
+  },
+  "schema": "twins-local-acceptance.v1",
+  "vps": "VPS_PENDING"
+}
+

@@ -1,0 +1,84 @@
+{
+  "pages": {
+    "bodyMatches": 81,
+    "approvedArticles": 72,
+    "articlesWithSameTitleAndDescription": 0,
+    "sameTitleAcrossTwins": 72,
+    "llmsArticles": 72,
+    "missingTrustPages": []
+  },
+  "mapping": {
+    "repeatImportExit": 1,
+    "metricExit": 1,
+    "incorrectRows": 1
+  },
+  "outsidePeriod": {
+    "windowStart": "2027-01-15T00:00:00Z",
+    "sourcePeriod": [
+      "2000-01-01",
+      "2000-01-02"
+    ],
+    "importExit": 1
+  },
+  "logInput": "reconstructed",
+  "articleOnly": {
+    "lines": 1,
+    "inserted": 1,
+    "rejected": [],
+    "scope": "OBSERVED",
+    "decision": "INSUFFICIENT_DATA"
+  },
+  "articleAndAdmin": {
+    "lines": 2,
+    "inserted": 1,
+    "rejected": [
+      {
+        "reason": "MISSING_FIELD: siteId"
+      }
+    ],
+    "scope": "DEGRADED",
+    "decision": "INVALID"
+  },
+  "listPublications": {
+    "limit": {
+      "maximum": 36,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "cases": [
+      {
+        "args": {},
+        "status": 200,
+        "items": 7
+      },
+      {
+        "args": {
+          "limit": 1
+        },
+        "status": 200,
+        "items": 1
+      },
+      {
+        "args": {
+          "limit": 0
+        },
+        "status": 400,
+        "code": -32602
+      },
+      {
+        "args": {
+          "limit": null
+        },
+        "status": 400,
+        "code": -32602
+      },
+      {
+        "args": {
+          "limit": 37
+        },
+        "status": 400,
+        "code": -32602
+      }
+    ]
+  }
+}

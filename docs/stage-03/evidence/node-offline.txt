@@ -1,0 +1,17 @@
+{"mode":"verify","planned":216,"records":216,"networkCalls":0,"llmCalls":0,"elapsedMs":941}
+PASS conditional BCD
+PASS output cap exceeded
+PASS pricing unit lost
+PASS unknown feature combination
+PASS swapped station
+PASS swapped month
+PASS missing replaced with zero
+PASS wrong climate unit
+PASS wrong answer with correct price table
+PASS wrong feasibility answer with correct capacity table
+PASS false streaming answer with correct file-only table
+PASS changed scope despite equal table
+PASS wrong alternative dependency at an equal version maximum
+PASS wrong tied limiting name at a fixed maximum
+PASS original browser floors, exact fractional USD and file-only delivery
+PASS 72 approved control articles and 10 draft renderer failures

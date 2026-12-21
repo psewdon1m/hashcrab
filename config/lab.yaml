@@ -1,0 +1,131 @@
+version: baseline-config.v1
+
+database:
+  path: runtime/hashcrab.db
+  busy_timeout_ms: 5000
+
+paths:
+  raw_log: runtime/edge.jsonl
+  generated: dist
+  backup_dir: runtime/backups
+  safety_state: runtime/safety-state.json
+
+server:
+  listen: 127.0.0.1:8080
+  public_base_url: https://api.hashcrab.example
+  session_ttl_minutes: 60
+
+security:
+  encryption_key_env: HASHCRAB_ENCRYPTION_KEY
+  fingerprint_key_env: HASHCRAB_FINGERPRINT_KEY
+  previous_fingerprint_key_env: HASHCRAB_PREVIOUS_FINGERPRINT_KEY
+  session_key_env: HASHCRAB_SESSION_KEY
+  owner_password_hash_env: HASHCRAB_OWNER_PASSWORD_HASH
+  readonly_password_hash_env: HASHCRAB_READONLY_PASSWORD_HASH
+  internal_token_env: HASHCRAB_INTERNAL_TOKEN
+  key_epoch: "2026-08"
+  previous_key_epoch: ""
+  fingerprint_version: endpoint-fp.v1
+
+experiment:
+  id: machine-packages-v2
+  protocol_version: baseline-protocol.v2
+  seed: hashcrab-baseline-seed-v1
+  publication_batch: baseline-01
+  snapshot_version: baseline-content.v2
+  generator_version: corpus-generator.v1
+  planned_published_at: "2026-09-01T00:00:00Z"
+  llms_txt_enabled: false
+
+retention:
+  raw_days: 7
+  private_days: 30
+  facts_days: 90
+  audit_days: 30
+  audit_count: 10000
+  audit_bytes: 67108864
+
+limits:
+  max_event_bytes: 65536
+  ingestion_batch: 250
+  classification_batch: 250
+  queue_capacity: 10000
+  disk_warning_percent: 70
+  disk_limited_percent: 80
+  disk_safety_percent: 85
+  disk_critical_percent: 90
+  max_backup_bytes: 1073741824
+
+sites:
+  - id: site-a
+    name: Evergreen Reference
+    topic_type: evergreen
+    language: en
+    public_hostname: web.hashcrab.example
+    agent_hostname: agent-web.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: foundations
+        title: Web Foundations
+      - id: protocols
+        title: Internet Protocols
+      - id: data
+        title: Structured Data
+      - id: reliability
+        title: Reliability Patterns
+  - id: site-b
+    name: Live Systems Almanac
+    topic_type: live-data
+    language: en
+    public_hostname: models.hashcrab.example
+    agent_hostname: agent-models.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: signals
+        title: Operational Signals
+      - id: changes
+        title: Change Records
+      - id: metrics
+        title: Measurement Notes
+      - id: timelines
+        title: System Timelines
+  - id: site-c
+    name: Open Archive Notes
+    topic_type: archive
+    language: en
+    public_hostname: climate.hashcrab.example
+    agent_hostname: agent-climate.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: catalogs
+        title: Catalog Methods
+      - id: provenance
+        title: Provenance Records
+      - id: preservation
+        title: Digital Preservation
+      - id: retrieval
+        title: Archive Retrieval
+
+registry:
+  version: registry.v1
+  providers:
+    - id: example-search
+      name: Example Search
+      agents:
+        - id: example-search:crawler
+          canonical_name: ExampleSearchBot
+          purpose: classic_search
+          user_agent_pattern: '(?i)\bExampleSearchBot\b'
+      networks:
+        - cidr: 192.0.2.0/24
+          agent_id: example-search:crawler
+    - id: controlled
+      name: Controlled Reference Clients
+      agents:
+        - id: controlled:reference
+          canonical_name: HashCrabReference
+          purpose: internal_test
+          user_agent_pattern: '(?i)\bHashCrabReference\b'
+      networks:
+        - cidr: 127.0.0.0/8
+          agent_id: controlled:reference

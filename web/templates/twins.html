@@ -1,0 +1,131 @@
+{{with .Twins}}
+<section class="collection" aria-label="Twins window">
+{{if .Windows}}
+<form class="filters" method="get" action="/twins">
+  <label>Window <select name="window">{{range .Windows}}<option {{if eq $.Twins.Window .}}selected{{end}}>{{.}}</option>{{end}}</select></label>
+  <label>Article <input name="q" maxlength="100" value="{{.Search}}"></label>
+  <label>Topic <input name="hub" maxlength="64" value="{{.Hub}}"></label>
+  <label>Provider <input name="provider" maxlength="64" value="{{.Provider}}"></label>
+  <label>Agent purpose <input name="purpose" maxlength="64" value="{{.Purpose}}"></label>
+  <label>Canonical result <input name="canonical" maxlength="64" value="{{.Canonical}}"></label>
+  <label>Coverage
+    <select name="coverage">
+      <option value="">All</option>
+      <option value="both" {{if eq .Distribution "both"}}selected{{end}}>Both</option>
+      <option value="v1" {{if eq .Distribution "v1"}}selected{{end}}>V1 only</option>
+      <option value="v0" {{if eq .Distribution "v0"}}selected{{end}}>V0 only</option>
+      <option value="neither" {{if eq .Distribution "neither"}}selected{{end}}>Neither</option>
+    </select>
+  </label>
+  <label>Sort <select name="sort">
+    <option value="source" {{if eq .Sort "source"}}selected{{end}}>Article</option>
+    <option value="requests" {{if eq .Sort "requests"}}selected{{end}}>Requests</option>
+  </select></label>
+  <button type="submit">Apply filters</button>
+</form>
+{{else}}<p>No twins window has been imported.</p>{{end}}
+{{with .Report}}
+  <p><strong>{{.Window.State}}</strong> · {{.Window.Start.Format "2006-01-02 15:04"}}–{{.Window.End.Format "2006-01-02 15:04"}} UTC
+  {{if .Preliminary}}· Preliminary{{end}}</p>
+  <details><summary>Report provenance</summary>
+    <p>Manifest <code>{{.Manifest}}</code></p>
+    <p>{{.Schema}} · {{.Policy}} · {{.Window.Classifier}} · {{.Window.Registry}}</p>
+  </details>
+  {{if ne .Quality.Scope "UNOBSERVED"}}
+  <p>Both {{.Coverage.Cells.Both}} · V1 only {{.Coverage.Cells.V1}} · V0 only {{.Coverage.Cells.V0}} · Neither {{.Coverage.Cells.Neither}}</p>
+  <p>Reconciled files {{.Quality.Files}} · Duplicates {{.Quality.Duplicates}} · Collisions {{.Quality.Collisions}}</p>
+  {{if .ProviderDependent}}<p>The direction depends on which provider is included.</p>{{end}}
+  {{if .Checkpoints}}
+  <details><summary>Cumulative coverage</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Day</th><th scope="col">V1 articles</th><th scope="col">V0 articles</th></tr></thead>
+      <tbody>{{range .Daily}}<tr><th scope="row">{{.Day}}</th><td>{{.V1}}</td><td>{{.V0}}</td></tr>{{end}}</tbody>
+    </table></div>
+  </details>
+  {{end}}
+  {{if .Providers}}
+  <details><summary>Provider contributions</summary>
+    <ul>{{range .Providers}}<li>{{.Provider}} · V1 {{.Coverage.V1}} · V0 {{.Coverage.V0}} · Δ without provider {{printf "%+.2f" .Without.Delta}} pp</li>{{end}}</ul>
+  </details>
+  {{end}}
+  {{if .Discovery}}
+  <details><summary>Time to first delivery</summary>
+    <ul>{{range $name,$discovery := .Discovery}}
+      <li>{{$name}} · Unreached {{$discovery.Unreached}} · Restricted average {{printf "%.1f" $discovery.RestrictedMeanHours}} h
+      {{with $discovery.MedianHours}} · Median {{.}} h{{end}}
+      · Repeat on another UTC day {{$discovery.RepeatedOnAnotherDay}}</li>
+    {{end}}</ul>
+  </details>
+  {{end}}
+  {{with .Secondary}}
+  <details><summary>Article formats and traffic costs</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Edition</th><th scope="col">HTML articles</th><th scope="col">HTML or full machine format</th><th scope="col">Release bytes</th><th scope="col">Response bytes</th><th scope="col">Total HTTP latency (ms)</th></tr></thead>
+      <tbody>{{range $variant,$stats:=.Variants}}<tr>
+        <th scope="row">{{$variant}}</th><td>{{$stats.HTMLArticles}}</td><td>{{$stats.CompleteArticleUnion}}</td><td>{{$stats.ReleaseBytes}}</td><td>{{$stats.Bytes}}</td><td>{{$stats.LatencyMS}}</td>
+      </tr>{{end}}</tbody>
+    </table></div>
+    <p>Machine routes apply to V1. Evidence fragments and discovery files are tracked separately from whole articles.</p>
+    <ul>{{range $variant,$channels:=.Channels}}{{range $channel,$stats:=$channels}}
+      <li>{{$variant}} · {{$channel}} · {{$stats.Successful}} successful · {{$stats.NotModified}} conditional · {{$stats.ClientErrors}} client errors · {{$stats.ServerErrors}} server errors</li>
+    {{end}}{{end}}</ul>
+  </details>
+  <details><summary>HTML traffic by day, topic and agent purpose</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">UTC day</th><th scope="col">Edition</th><th scope="col">Topic</th><th scope="col">Provider / purpose</th><th scope="col">First / repeat</th><th scope="col">304 / 4xx / 5xx</th><th scope="col">Bytes</th></tr></thead>
+      <tbody>{{range .HTMLSlices}}<tr><th scope="row">{{.Day}}</th><td>{{.Variant}}</td><td>{{.Hub}}</td><td>{{.Provider}} {{.Purpose}}</td><td>{{.FirstLoads}} / {{.RepeatLoads}}</td><td>{{.NotModified}} / {{.ClientErrors}} / {{.ServerErrors}}</td><td>{{.Bytes}}</td></tr>{{end}}</tbody>
+    </table></div>
+  </details>
+  <details><summary>MCP requests and results</summary>
+    <ul>{{range $method,$stats:=.MCP}}<li>{{$method}} · {{$stats.Requests}} requests · {{$stats.Results}} results · {{$stats.LatencyMS}} ms total</li>{{else}}<li>No successful calls recorded.</li>{{end}}</ul>
+  </details>
+  <details><summary>AI service referrals</summary>
+    <ul>{{range $variant,$signs:=.Referrals}}{{range $source,$count:=$signs}}<li>{{$variant}} · {{$source}} · {{$count}} full HTML deliveries</li>{{end}}{{end}}</ul>
+  </details>
+  {{end}}
+  {{end}}
+{{end}}
+{{if .Report}}
+<details><summary>IndexNow notification queue</summary>
+{{if .QueueError}}<p>Queue state is temporarily unavailable.</p>{{else}}<ul>{{range .Queue}}<li>{{.State}} · {{.Count}} URLs · {{.Attempts}} attempts</li>{{else}}<li>No notifications queued.</li>{{end}}</ul>{{end}}
+</details>
+{{end}}
+{{if .ExternalError}}<p>External measurements are temporarily unavailable.</p>{{end}}
+{{if .Sources}}
+<details><summary>External observations</summary>
+<p>Both URLs inspected in {{.InspectedPairs}} of 72 pairs.</p>
+<ul>{{range $name, $source := .Sources}}
+  <li>{{$name}} · {{$source.State}}{{if $source.Issue}} ({{$source.Issue}}){{end}}{{if $source.Stale}} · Stale{{end}}
+  {{if not $source.Received.IsZero}} · {{$source.Received.Format "2006-01-02 15:04 MST"}} · {{$source.From}}–{{$source.Until}} ({{$source.Timezone}}, {{$source.Scope}}){{end}}
+  {{with $source.Impressions}} · Impressions {{.}}{{end}}{{with $source.Clicks}} · Clicks {{.}}{{end}}{{with $source.Citations}} · Citations {{.}}{{end}}
+  </li>
+{{end}}</ul>
+</details>
+{{end}}
+{{if .Pairs}}
+  <div class="collection-command-bar"><h2>Article pairs</h2><a class="export-link" href="{{.Export}}">Download CSV</a></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Pair</th><th scope="col">Topic</th><th scope="col">V1</th><th scope="col">V0</th><th scope="col">Canonical result</th></tr></thead>
+    <tbody>{{range .Pairs}}<tr>
+      <th scope="row"><a href="/twins?window={{$.Twins.Window}}&amp;pair={{.ID}}">{{.Source}}</a></th>
+      <td>{{.Hub}}</td>
+      <td><a href="{{.V1.URL}}">V1 article</a>{{if .V1.First}} · {{.V1.Requests}}<br>First {{.V1.First.Format "2006-01-02 15:04"}} UTC<br>Last {{.V1.Last.Format "2006-01-02 15:04"}} UTC{{end}}
+      {{if $.Twins.Pair}}{{template "twins-inspection" .V1Inspection}}{{end}}</td>
+      <td><a href="{{.V0.URL}}">V0 article</a>{{if .V0.First}} · {{.V0.Requests}}<br>First {{.V0.First.Format "2006-01-02 15:04"}} UTC<br>Last {{.V0.Last.Format "2006-01-02 15:04"}} UTC{{end}}
+      {{if $.Twins.Pair}}{{template "twins-inspection" .V0Inspection}}{{end}}</td>
+      <td>{{.Canonical}}</td>
+    </tr>{{end}}</tbody>
+  </table></div>
+{{else if .Report}}<p>No pairs match these filters.</p>{{end}}
+</section>
+{{end}}
+{{define "twins-inspection"}}
+{{with .}}
+<p>Canonical selection {{.Selection}} · checked {{.CheckedAt.Format "2006-01-02 15:04 MST"}}</p>
+{{with .Selected}}<p>Selected URL <a href="{{.}}">{{.}}</a></p>{{end}}
+{{with .UserCanonical}}<p>Declared URL <a href="{{.}}">{{.}}</a></p>{{end}}
+{{if not .LastCrawl.IsZero}}<p>Last crawl {{.LastCrawl.Format "2006-01-02 15:04 MST"}}</p>{{end}}
+{{with .Reason}}<p>{{.}}</p>{{end}}
+{{else}}<p>No inspection for this URL.</p>{{end}}
+{{end}}
+

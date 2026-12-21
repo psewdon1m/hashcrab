@@ -1,0 +1,53 @@
+{
+  "manifestHash": "6fd264f70cc3437d5949cdb03f892fa2225a13f0f64390311eb4aa1924416eab",
+  "snapshot": "editorial-content.v3",
+  "sourceFilesChecked": 40,
+  "mdnStatusRows": 210,
+  "mdnBrowserEntries": 840,
+  "noaaValues": 1080,
+  "webVersionCalculations": 576,
+  "fitDecisions": 72,
+  "standardPriceRows": 72,
+  "climateTableRows": 150,
+  "conversionIssues": [],
+  "wrongRequestPlural": [],
+  "balancedBlocks": 36,
+  "deepChecks": 36,
+  "expandedBlocks": 22,
+  "articlesChecked": 216,
+  "pairCount": 23220,
+  "nearestVerified": 216,
+  "exactDuplicates": [],
+  "scoreOrder": [
+    "question",
+    "table",
+    "text",
+    "masked"
+  ],
+  "flagged": [
+    {
+      "ids": [
+        "site-c-tucson-06-shift",
+        "site-c-tucson-07-rain-days"
+      ],
+      "scores": [
+        0,
+        0.7543859649122807,
+        0.23920265780730898,
+        0.21641791044776118
+      ]
+    },
+    {
+      "ids": [
+        "site-c-albuquerque-07-shift",
+        "site-c-albuquerque-08-temperature"
+      ],
+      "scores": [
+        0,
+        0.9111111111111111,
+        0.2834008097165992,
+        0.2600896860986547
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+# Local workspaces, chat logs and imported attachments
+/.forge/
+/.history/
+/assets/asset-*
+
+# Keep the engineering guides. Server notes and archives stay local.
+/.docs/*
+!/.docs/UNIFICATION_SPECIFICATION.md
+!/.docs/PART_*.md
+!/.docs/SEO and GEO.md
+
+# Generated sites, runtime state and release bundles
+/dist/
+/runtime/
+/release/
+/backups/
+/logs/
+/tmp/
+/bin/
+/hashcrab
+/hashcrab-linux-*
+/hashcrab-*.zip
+/hashcrab-*.zip.sha256
+/hashcrab-*.tar.gz
+/stage0*-check
+/*.exe
+*.test
+*.prof
+/coverage.out
+/coverage.html
+
+# Local dependencies for browser and MCP checks
+node_modules/
+npm-debug.log*
+/playwright-report/
+/test-results/
+
+# Credentials and local overrides. Keep example files for operators.
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+!.env.sample
+!*.env.sample
+.envrc
+.npmrc
+.ssh/
+*.local.yaml
+*.local.yml
+/config/lab.production.yaml
+/config/lab.twins.production.yaml
+/secrets/
+/certs/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+indexnow.txt
+indexnow-key.txt
+
+# SQLite, rotated logs and raw observations
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.bak
+*.log
+*.log.*
+*.jsonl
+*.jsonl.*
+*.ndjson
+*.ndjson.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Hashcrab classification every fifteen seconds
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=15s
+AccuracySec=2s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

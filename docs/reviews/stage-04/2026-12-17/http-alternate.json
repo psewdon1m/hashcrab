@@ -1,0 +1,15 @@
+{
+  "routes": 855,
+  "identicalBodies": 81,
+  "forbidden": 442,
+  "conditional": 855,
+  "compressed": 846,
+  "redirects": 324,
+  "agentHostFiles": 4,
+  "hostMismatch": 421,
+  "unknownSniRejected": true,
+  "markerRedacted": true,
+  "readerStaticFallback": false,
+  "controlLogin": 200,
+  "lifecycleChecks": 10
+}

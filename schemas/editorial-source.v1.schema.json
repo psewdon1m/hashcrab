@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HashCrab primary-source facts",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["schema", "sourceId", "publisher", "title", "url", "version", "retrievedAt", "terms", "termsUrl", "attribution", "verification", "factsHash", "facts"],
+    "properties": {
+      "schema": {"const": "hashcrab-source.v1"},
+      "sourceId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+      "publisher": {"$ref": "#/$defs/text"},
+      "title": {"$ref": "#/$defs/text"},
+      "url": {"$ref": "#/$defs/https"},
+      "version": {"$ref": "#/$defs/text"},
+      "retrievedAt": {"type": "string", "format": "date-time"},
+      "terms": {"$ref": "#/$defs/text"},
+      "termsUrl": {"$ref": "#/$defs/https"},
+      "attribution": {"$ref": "#/$defs/text"},
+      "verification": {"const": "verified"},
+      "originalHash": {"$ref": "#/$defs/sha256"},
+      "factsHash": {"$ref": "#/$defs/sha256"},
+      "facts": {"type": "object", "minProperties": 1, "additionalProperties": {"not": {"type": "null"}}}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "https": {"type": "string", "format": "uri", "pattern": "^https://[^/]+"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

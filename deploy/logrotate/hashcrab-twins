@@ -1,0 +1,12 @@
+/srv/hashcrab/twins/logs/edge.ndjson /srv/hashcrab/twins/logs/twins-operations.ndjson {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    nocompress
+    sharedscripts
+    create 0640 www-data hashcrab-published
+    postrotate
+        /usr/sbin/nginx -c /srv/hashcrab/twins/nginx.conf -s reopen
+    endscript
+}

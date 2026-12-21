@@ -1,0 +1,27 @@
+{
+  "manifestHash": "3a0e412f8334dc9bbbb8fe0ca21437e84371951c52ea3eac658b7146d6270ab8",
+  "releaseIndexHash": "8492298ad4651d493e3918009e9df00f4d0ee4748038594952ffa5635c47bd72",
+  "snapshot": "baseline-content.v1",
+  "sites": 3,
+  "pages": 243,
+  "articles": 216,
+  "treatments": {
+    "base": 72,
+    "gateway": 72,
+    "machine": 72
+  },
+  "artifacts": 675,
+  "inboundLinked": 240,
+  "checks": [
+    "balanced-randomization",
+    "gateway-off",
+    "html-contract",
+    "immutable-artifact-hashes",
+    "internal-links",
+    "machine-treatment-boundary",
+    "manifest-hash",
+    "nginx-route-map",
+    "release-index",
+    "robots-sitemap-rss"
+  ]
+}

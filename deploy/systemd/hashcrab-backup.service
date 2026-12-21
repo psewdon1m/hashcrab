@@ -1,0 +1,15 @@
+[Unit]
+Description=Create and verify Hashcrab backup
+
+[Service]
+Type=oneshot
+User=hashcrab
+Group=hashcrab
+EnvironmentFile=/etc/hashcrab/secrets.env
+ExecStart=/opt/hashcrab/bin/hashcrab backup --config /etc/hashcrab/lab.yaml
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hashcrab

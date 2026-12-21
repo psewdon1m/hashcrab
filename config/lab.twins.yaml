@@ -1,0 +1,240 @@
+version: baseline-config.v1
+profile: seo-geo-twins.v1
+twins:
+  plan: ../content/twins/twin-plan.json
+  public_listen: 127.0.0.1:8094
+  mcp_enabled: true
+  max_body_bytes: 16384
+  max_concurrent: 12
+  requests_per_second: 60
+  timeout_ms: 2000
+
+database:
+  path: runtime/twins/observation.db
+  busy_timeout_ms: 5000
+
+paths:
+  raw_log: runtime/twins/edge.jsonl
+  generated: dist/twins
+  backup_dir: runtime/twins/backups
+  safety_state: runtime/twins/safety.json
+
+server:
+  listen: 127.0.0.1:8080
+  public_base_url: https://api.hashcrab.example
+  session_ttl_minutes: 60
+
+security:
+  encryption_key_env: HASHCRAB_ENCRYPTION_KEY
+  fingerprint_key_env: HASHCRAB_FINGERPRINT_KEY
+  previous_fingerprint_key_env: HASHCRAB_PREVIOUS_FINGERPRINT_KEY
+  session_key_env: HASHCRAB_SESSION_KEY
+  owner_password_hash_env: HASHCRAB_OWNER_PASSWORD_HASH
+  readonly_password_hash_env: HASHCRAB_READONLY_PASSWORD_HASH
+  internal_token_env: HASHCRAB_INTERNAL_TOKEN
+  key_epoch: "2026-08"
+  previous_key_epoch: ""
+  fingerprint_version: endpoint-fp.v1
+
+experiment:
+  id: climate-twins-v1
+  protocol_version: seo-geo-twins.v1
+  seed: hashcrab-seo-geo-pilot-2026-12-17-v1
+  publication_batch: baseline-01
+  snapshot_version: editorial-twins.v1
+  generator_version: twins-generator.v1
+  planned_published_at: "2027-01-15T00:00:00Z"
+  llms_txt_enabled: true
+
+retention:
+  raw_days: 7
+  private_days: 30
+  facts_days: 90
+  audit_days: 30
+  audit_count: 10000
+  audit_bytes: 67108864
+
+limits:
+  max_event_bytes: 65536
+  ingestion_batch: 250
+  classification_batch: 250
+  queue_capacity: 10000
+  disk_warning_percent: 70
+  disk_limited_percent: 80
+  disk_safety_percent: 85
+  disk_critical_percent: 90
+  max_backup_bytes: 1073741824
+
+content:
+  mode: editorial
+  directory: ../content/editorial
+
+sites:
+  - id: site-a
+    name: Web Compatibility Guide
+    topic_type: evergreen
+    language: en
+    public_hostname: web.hashcrab.example
+    agent_hostname: agent-web.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: forms-dialogs
+        title: Forms and Dialogs
+      - id: layout-typography
+        title: Layout and Typography
+      - id: media-apis
+        title: Media and Browser APIs
+      - id: javascript
+        title: JavaScript Data and Async Operations
+  - id: site-b
+    name: Language Model Comparisons
+    topic_type: live-data
+    language: en
+    public_hostname: models.hashcrab.example
+    agent_hostname: agent-models.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: context-output
+        title: Context and Output Limits
+      - id: workload-costs
+        title: Workload Costs
+      - id: tools-formats
+        title: Tools and Data Formats
+      - id: batch-cache
+        title: Batch Processing and Caching
+  - id: site-c
+    name: US Monthly Climate Guide
+    topic_type: archive
+    language: en
+    public_hostname: climate-a.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: monthly-temperature
+        title: Monthly Temperatures
+      - id: rain-days
+        title: Precipitation Amount and Frequency
+      - id: seasonal-shifts
+        title: Seasonal Changes
+      - id: city-comparisons
+        title: City Comparisons by Month
+  - id: site-d
+    name: US Monthly Climate Guide
+    topic_type: archive
+    language: en
+    public_hostname: climate-b.hashcrab.example
+    author: HashCrab Research
+    hubs:
+      - id: monthly-temperature
+        title: Monthly Temperatures
+      - id: rain-days
+        title: Precipitation Amount and Frequency
+      - id: seasonal-shifts
+        title: Seasonal Changes
+      - id: city-comparisons
+        title: City Comparisons by Month
+
+registry:
+  version: twins-registry.v1
+  unambiguous_role: true
+  providers:
+    - id: google
+      name: Google
+      agents:
+        - id: google:googlebot
+          canonical_name: Googlebot
+          purpose: classic_search
+          user_agent_pattern: '(?i)\bGooglebot(?:/|\b)'
+      dns_suffixes: ['.googlebot.com', '.geo.googlebot.com', '.google.com']
+      sources:
+        - url: https://developers.google.com/crawling/ipranges/common-crawlers.json
+          agent_id: google:googlebot
+          format: prefixes_json
+    - id: openai
+      name: OpenAI
+      agents:
+        - id: openai:oai-searchbot
+          canonical_name: OAI-SearchBot
+          purpose: ai_search
+          user_agent_pattern: '(?i)\bOAI-SearchBot\b'
+        - id: openai:gptbot
+          canonical_name: GPTBot
+          purpose: ai_training
+          user_agent_pattern: '(?i)\bGPTBot\b'
+        - id: openai:chatgpt-user
+          canonical_name: ChatGPT-User
+          purpose: user_triggered_fetch
+          user_agent_pattern: '(?i)\bChatGPT-User\b'
+      sources:
+        - url: https://openai.com/searchbot.json
+          agent_id: openai:oai-searchbot
+          format: prefixes_json
+        - url: https://openai.com/gptbot.json
+          agent_id: openai:gptbot
+          format: prefixes_json
+        - url: https://openai.com/chatgpt-user.json
+          agent_id: openai:chatgpt-user
+          format: prefixes_json
+    - id: perplexity
+      name: Perplexity
+      agents:
+        - id: perplexity:bot
+          canonical_name: PerplexityBot
+          purpose: ai_search
+          user_agent_pattern: '(?i)\bPerplexityBot\b'
+        - id: perplexity:user
+          canonical_name: Perplexity-User
+          purpose: user_triggered_fetch
+          user_agent_pattern: '(?i)\bPerplexity-User\b'
+      sources:
+        - url: https://www.perplexity.ai/perplexitybot.json
+          agent_id: perplexity:bot
+          format: prefixes_json
+        - url: https://www.perplexity.ai/perplexity-user.json
+          agent_id: perplexity:user
+          format: prefixes_json
+    - id: microsoft
+      name: Microsoft
+      agents:
+        - id: microsoft:bingbot
+          canonical_name: bingbot
+          purpose: classic_search
+          user_agent_pattern: '(?i)\bbingbot\b'
+      dns_suffixes: ['.search.msn.com']
+    - id: common-crawl
+      name: Common Crawl
+      sources:
+        - url: https://index.commoncrawl.org/ccbot.json
+          agent_id: common-crawl:ccbot
+          format: prefixes_json
+      agents:
+        - id: common-crawl:ccbot
+          canonical_name: CCBot
+          purpose: public_archive
+          user_agent_pattern: '(?i)\bCCBot\b'
+    - id: anthropic
+      name: Anthropic
+      sources:
+        - url: https://claude.com/crawling/bots.json
+          format: prefixes_json
+      agents:
+        - id: anthropic:claudebot
+          canonical_name: ClaudeBot
+          purpose: ai_training
+          user_agent_pattern: '(?i)\bClaudeBot\b'
+        - id: anthropic:claude-searchbot
+          canonical_name: Claude-SearchBot
+          purpose: ai_search
+          user_agent_pattern: '(?i)\bClaude-SearchBot\b'
+        - id: anthropic:claude-user
+          canonical_name: Claude-User
+          purpose: user_triggered_fetch
+          user_agent_pattern: '(?i)\bClaude-User\b'
+    - id: controlled
+      name: Controlled Reference Clients
+      agents:
+        - id: controlled:reference
+          canonical_name: HashCrabReference
+          purpose: internal_test
+          user_agent_pattern: '(?i)\bHashCrabReference\b'
+      networks:
+        - {cidr: 127.0.0.0/8, agent_id: 'controlled:reference'}
