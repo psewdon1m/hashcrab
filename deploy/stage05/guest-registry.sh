@@ -15,12 +15,17 @@ install -m 0644 "$root/tls.crt" /etc/docker/certs.d/ghcr.io/ca.crt
 install -m 0644 "$root/tls.crt" /usr/local/share/ca-certificates/hc-fixture-registry.crt
 update-ca-certificates
 printf '\n127.0.0.1 ghcr.io\n' >> /etc/hosts
-test "$(getent ahostsv4 ghcr.io | awk '{print $1}' | sort -u)" = 127.0.0.1
+test "$(getent ahosts ghcr.io | awk '{print $1}' | sort -u)" = 127.0.0.1
+# Reload both trust stores before the first request to the fixture registry.
+systemctl stop docker.service docker.socket
+systemctl restart containerd.service
+systemctl start docker.service
 docker run -d --name hashcrab-fixture-registry -p 127.0.0.1:443:5000 \
     -v "$root/tls.crt:/certs/cert:ro" -v "$root/tls.key:/certs/key:ro" \
     -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/cert -e REGISTRY_HTTP_TLS_KEY=/certs/key "$official"
 for attempt in $(seq 1 30); do
-    if curl --noproxy '*' -fsS --max-time 3 --cacert "$root/tls.crt" https://ghcr.io/v2/ >/dev/null; then break; fi
+    if registry_ip=$(curl --noproxy '*' -fsS --max-time 3 -o /dev/null -w '%{remote_ip}' https://ghcr.io/v2/) &&
+        [[ $registry_ip == 127.0.0.1 ]]; then break; fi
     test "$attempt" -lt 30
     sleep 1
 done

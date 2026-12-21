@@ -11,7 +11,7 @@ mkdir -p "$out"
 work=$(mktemp -d)
 pid="$work/guest.pid"
 cleanup() {
-    if test -s "$pid"; then sudo kill "$(cat "$pid")" || true; fi
+    if sudo test -s "$pid"; then sudo kill "$(sudo cat "$pid")" || true; fi
 }
 trap cleanup EXIT
 if [[ -c /dev/kvm ]]; then
