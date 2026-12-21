@@ -145,6 +145,14 @@ for pair in "owner:$owner" "readonly:$visitor"; do
 done
 test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/mcp")" = 405
 test "$(request climate-b -o /dev/null -w '%{http_code}' "https://climate-b.$zone:$port/mcp")" = 404
+mcp_version=2026-07-28
+jq -n --arg version "$mcp_version" '{jsonrpc:"2.0",id:1,method:"server/discover",
+    params:{_meta:{"io.modelcontextprotocol/protocolVersion":$version}}}' > "$scratch/discover.json"
+request climate-a --fail -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -H "MCP-Protocol-Version: $mcp_version" -H 'Mcp-Method: server/discover' \
+    --data-binary "@$scratch/discover.json" "https://climate-a.$zone:$port/mcp" > "$evidence/mcp-discovery.json"
+jq -e --arg version "$mcp_version" '.id==1 and .result.resultType=="complete" and
+    .result.supportedVersions==[$version] and .result.cacheScope=="public"' "$evidence/mcp-discovery.json" >/dev/null
 test "$(request api -o /dev/null -w '%{http_code}' "https://api.$zone:$port/api/control/v1/twins")" = 401
 live=$(jq -er .version "$root/active.json")
 live="$root/releases/$live"

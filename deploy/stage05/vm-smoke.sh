@@ -18,7 +18,7 @@ if [[ -c /dev/kvm ]]; then
     acceleration=(-accel kvm -cpu host)
     printf '%s\n' kvm > "$out/acceleration.txt"
 else
-    acceleration=(-accel tcg,thread=multi -cpu max)
+    acceleration=(-accel 'tcg,thread=multi' -cpu max)
     printf '%s\n' tcg > "$out/acceleration.txt"
 fi
 sudo apt-get update -qq
@@ -83,7 +83,7 @@ ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'set -eu
     trap "sudo rm -f /var/tmp/hc-five-disk-fault" EXIT
     if sudo "$root/deploy.sh" doctor; then exit 1; fi
     test "$before" = "$(sudo sha256sum "$root/active.json")"
-    printf "%s\n" "{"lowDiskRejected":true,"activePreserved":true}" > /home/ubuntu/result/low-disk.json'
+    printf "%s\n" "{\"lowDiskRejected\":true,\"activePreserved\":true}" > /home/ubuntu/result/low-disk.json'
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 \
     'avail=$(df -B1 --output=avail / | tail -n1); target=$((16*1024*1024*1024)); if [ "$avail" -gt "$target" ]; then sudo fallocate -l "$((avail-target+1048576))" /var/tmp/hc-five-disk-budget; fi; sudo python3 scripts/load.py /home/ubuntu/result'
 boot=$(ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 cat /proc/sys/kernel/random/boot_id)
