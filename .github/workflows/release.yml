@@ -182,11 +182,14 @@ jobs:
         with:
           name: exact-candidate
       - name: Verify published latest from a fresh read-only recipient
+        env:
+          HASHCRAB_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq nginx
           python3 artifacts/bootstrap.sh --version latest --out public-kit
+          unset HASHCRAB_GITHUB_API_TOKEN
           cmp artifacts/deployment.json public-kit/deployment.json
           export DOCKER_CONFIG
           DOCKER_CONFIG=$(mktemp -d)

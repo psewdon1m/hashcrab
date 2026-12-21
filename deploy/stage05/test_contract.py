@@ -4,9 +4,10 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from host import parse, encode, safe_path
-from release_contract import SOURCE, asset_digest, checked_https, extract_package, manifest, semver
+from release_contract import API, SOURCE, BoundedRedirects, asset_digest, checked_https, extract_package, manifest, response, semver
 
 
 def example():
@@ -76,6 +77,18 @@ class DeploymentContracts(unittest.TestCase):
             file = folder / "kit/deploy.sh"
             self.assertEqual(file.read_bytes(), b"test")
             self.assertEqual(file.stat().st_mode & 0o7777, 0o755)
+
+    def test_metadata_token_is_never_sent_to_assets_or_redirects(self):
+        cdn = "https://release-assets.githubusercontent.com/test"
+        with patch.dict("os.environ", {"HASHCRAB_GITHUB_API_TOKEN": "unit_test_only"}), patch("release_contract.build_opener") as opener:
+            response(API + "/releases/latest")
+            api = opener.return_value.open.call_args.args[0]
+            self.assertEqual(api.get_header("Authorization"), "Bearer unit_test_only")
+            redirected = BoundedRedirects().redirect_request(api, None, 302, "", {}, cdn)
+            self.assertIsNone(redirected.get_header("Authorization"))
+            for url in (SOURCE + "/releases/download/v0.0.2/bootstrap.sh", cdn, "https://api.github.com/repos/other/repo"):
+                response(url)
+                self.assertIsNone(opener.return_value.open.call_args.args[0].get_header("Authorization"))
 
     def test_dotenv_has_no_shell_expansion(self):
         value = {"PASSWORD_HASH": "$2a$10$literal", "OPTION": "$(false)"}

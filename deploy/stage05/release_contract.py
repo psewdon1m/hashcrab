@@ -1,6 +1,7 @@
 """Release discovery and input validation shared by bootstrap, deploy and CI."""
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import tarfile
@@ -53,10 +54,17 @@ def checked_https(url):
 def response(url):
     checked_https(url)
     req = Request(url, headers={"User-Agent": "HashCrab-release-client", "Accept": "application/vnd.github+json"})
+    if url.startswith(API + "/"):
+        token = os.environ.get("HASHCRAB_GITHUB_API_TOKEN")
+        if token:
+            require(re.fullmatch(r"[A-Za-z0-9_\-]+", token), "invalid GitHub API token format")
+            req.add_unredirected_header("Authorization", "Bearer " + token)
     try:
         return build_opener(BoundedRedirects()).open(req, timeout=30)
     except HTTPError as error:
-        raise ValueError(f"GitHub returned HTTP {error.code} for the requested release resource") from error
+        limited = error.headers is not None and error.headers.get("X-RateLimit-Remaining") == "0"
+        detail = " (API rate limit reached)" if limited else ""
+        raise ValueError(f"{urlsplit(url).netloc} returned HTTP {error.code}{detail} for the release resource") from error
 
 
 def fetch_json(url):

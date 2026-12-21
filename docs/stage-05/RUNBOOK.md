@@ -23,7 +23,7 @@ free -h
 
 ```bash
 repo=psewdon1m/hashcrab
-version=v0.0.4
+version=v0.0.5
 api="https://api.github.com/repos/$repo/releases/tags/$version"
 release_info=$(mktemp)
 curl -fsS --proto '=https' "$api" -o "$release_info"
@@ -38,6 +38,8 @@ python3 bootstrap.sh --version "$version" --out ./hashcrab-kit
 Для выбора текущей стабильной версии передайте latest. Bootstrap один раз запрашивает стабильный GitHub Release, сверяет идентификатор тега, размеры и хеши метаданных, распаковывает только обычные файлы по безопасным путям и сохраняет согласованный deployment.json. Доверие опирается на HTTPS к заданному проекту GitHub и данные его Releases API. SHA-256 рядом с файлом сам по себе издателя не подтверждает.
 
 Публичный сценарий использует Docker без входа в GHCR. Если права получателя ограничены, потребуются уже выданные права чтения обоих пакетов. Передайте токен через Docker login с --password-stdin, используя защищённый источник. Установка тянет только два адреса с digest из deployment.json.
+
+Для метаданных GitHub предусмотрен необязательный `HASHCRAB_GITHUB_API_TOKEN` с правом чтения. Он нужен при исчерпании анонимного лимита общей сети. Клиент отправляет его только в API данного репозитория, а каталог вложений и содержимое загрузок сверяются по тем же условиям. [Лимиты REST API GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#primary-rate-limit-for-github_token-in-github-actions).
 
 ## Установка и операции
 
