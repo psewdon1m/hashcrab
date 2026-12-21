@@ -84,6 +84,9 @@ if [[ $reference != "$kit" ]]; then
 fi
 "$root/deploy.sh" install > "$evidence/repeat.json"
 jq -e '.state == "UNCHANGED"' "$evidence/repeat.json" >/dev/null
+active_before=$(sha256sum "$root/active.json")
+if flock --exclusive "$root/.lock" "$root/deploy.sh" backup; then exit 1; fi
+test "$active_before" = "$(sha256sum "$root/active.json")"
 for role in "${hosts[@]}"; do
     case "$role" in
       agent-*) path=/.well-known/c4c.json ;;
@@ -103,7 +106,7 @@ tls_hashes > "$evidence/tls-before.txt"
 issue "climate-a.$zone" 2
 "$root/deploy.sh" tls-reload > "$evidence/tls-reload.json"
 tls_hashes > "$evidence/tls-after.txt"
-test "$(paste "$evidence/tls-before.txt" "$evidence/tls-after.txt" | awk '$1!=$2{print NR}')" = 3
+test "$(paste -d '|' "$evidence/tls-before.txt" "$evidence/tls-after.txt" | awk -F '|' '$1!=$2{print NR}')" = 3
 ln -sfn "../../archive/climate-a.$zone/privkey1.pem" "$tls/live/climate-a.$zone/privkey.pem"
 if "$root/deploy.sh" tls-reload; then exit 1; fi
 tls_hashes | cmp - "$evidence/tls-after.txt"
@@ -131,12 +134,12 @@ for service in app reader; do
     "${compose[@]}" start "$service" >/dev/null
 done
 ip netns add hc-stage05
-ip link add hc-stage05-host type veth peer name hc-stage05-client
-ip link set hc-stage05-client netns hc-stage05
+ip link add hc-stage05-host type veth peer name hc-s05-client
+ip link set hc-s05-client netns hc-stage05
 ip addr add 192.0.2.1/30 dev hc-stage05-host
 ip link set hc-stage05-host up
-ip -n hc-stage05 addr add 192.0.2.2/30 dev hc-stage05-client
-ip -n hc-stage05 link set hc-stage05-client up
+ip -n hc-stage05 addr add 192.0.2.2/30 dev hc-s05-client
+ip -n hc-stage05 link set hc-s05-client up
 ip -n hc-stage05 link set lo up
 closed=$(ip netns exec hc-stage05 curl --noproxy '*' -s --max-time 5 --cacert "$tls/ca.pem" \
     --resolve "climate-a.$zone:$port:192.0.2.1" -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/")
@@ -147,6 +150,54 @@ jq -se 'any(.[]; .sourceIp == "192.0.2.2" and .status == 404)' "$root/edge/edge.
 jq -e '.events > 0' "$evidence/status.json" >/dev/null
 "$root/deploy.sh" backup > "$evidence/backup.json"
 "$root/deploy.sh" restore --archive "$(jq -er .backup "$evidence/backup.json")" --name clean > "$evidence/restore.json"
+restore_dir="$scratch/restore"
+install -d -m 0700 -o 61123 -g 61123 "$restore_dir"
+install -m 0600 -o 61123 -g 61123 "$root/private/restore-clean.db" "$restore_dir/observation.db"
+facts() {
+    python3 - "$restore_dir/observation.db" <<'PY'
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1]) as db:
+    assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+    print(db.execute("SELECT COUNT(*) FROM request_facts").fetchone()[0])
+PY
+}
+before_restore=$(facts)
+image=$(jq -er .images.app "$live/deployment.json")
+base_volumes=(-v "$live/lab.yaml:/configuration/lab.yaml:ro" -v "$restore_dir:/private" -v "$root/edge:/edge:ro"
+    -v "$live/kit/inputs:/inputs:ro" -v "$live/published/content:/published:ro")
+sandbox=(--read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:size=8m)
+observe_restored() {
+    docker run --rm --network none "${sandbox[@]}" "${base_volumes[@]}" \
+        --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/private/observer.env:/run/secrets/hashcrab:ro" \
+        "$image" ingest --config /configuration/lab.yaml --all-files > /dev/null
+}
+article=$(jq -er '.pairs[0].path' "$live/published/content/twins-manifest.json")
+request climate-a --fail "https://climate-a.$zone:$port$article" >/dev/null
+observe_restored
+test "$(facts)" -eq "$((before_restore+1))"
+observe_restored
+test "$(facts)" -eq "$((before_restore+1))"
+restored_panel=$(docker run --rm -d "${sandbox[@]}" -p 127.0.0.1::8080 "${base_volumes[@]}" \
+    --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/private/panel.env:/run/secrets/hashcrab:ro" \
+    "$image" serve --config /configuration/lab.yaml --listen 0.0.0.0:8080)
+trap 'docker stop "$restored_panel" >/dev/null 2>&1 || true; ip netns del hc-stage05 2>/dev/null || true; ip link del hc-stage05-host 2>/dev/null || true' EXIT
+restored_port=$(docker port "$restored_panel" 8080/tcp | cut -d: -f2)
+for i in $(seq 1 30); do
+    if curl -fsS --max-time 3 "http://localhost:$restored_port/healthz" | jq -e '.status=="UP"' >/dev/null; then break; fi
+    test "$i" -lt 30
+    sleep 2
+done
+printf %s "$owner" > "$scratch/restore-password"
+test "$(curl -s -o /dev/null -c "$scratch/restore-cookies" -w '%{http_code}' --data-urlencode username=owner \
+    --data-urlencode "password@$scratch/restore-password" "http://localhost:$restored_port/login")" = 303
+curl -fsS -b "$scratch/restore-cookies" "http://localhost:$restored_port/api/control/v1/twins?window=twins-28d" |
+    jq -e '.schema != null' >/dev/null
+docker stop "$restored_panel" >/dev/null
+printf '%s\n' 'damaged fixture' > "$root/private/backups/hashcrab-corrupt-fixture.zip"
+chown 61123:61123 "$root/private/backups/hashcrab-corrupt-fixture.zip"
+if "$root/deploy.sh" restore --archive hashcrab-corrupt-fixture.zip --name rejected; then exit 1; fi
+rm -f "$root/private/backups/hashcrab-corrupt-fixture.zip"
+printf '%s\n' '{"restoredPanel":true,"integrity":"ok","continuedIngestion":1,"replayedAdditionalEvents":0,"corruptCopyRejected":true}' > "$evidence/restore-continuity.json"
 systemctl restart docker
 for i in $(seq 1 30); do
     if request api --fail "https://api.$zone:$port/healthz" | jq -e '.status=="UP"' >/dev/null; then break; fi

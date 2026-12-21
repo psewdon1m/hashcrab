@@ -61,6 +61,16 @@ if [[ -n ${GHCR_READ_TOKEN:-} ]]; then
         sudo docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
 fi
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'mkdir -p result && sudo bash scripts/fixture.sh kit result /home/ubuntu/reference'
+ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'set -eu
+    root=/srv/hashcrab-stage05-fixture
+    before=$(sudo sha256sum "$root/active.json")
+    avail=$(df -B1 --output=avail / | tail -n1)
+    target=$((3800*1024*1024)); test "$avail" -gt "$target"
+    sudo fallocate -l "$((avail-target))" /var/tmp/hc-five-disk-fault
+    trap "sudo rm -f /var/tmp/hc-five-disk-fault" EXIT
+    if sudo "$root/deploy.sh" doctor; then exit 1; fi
+    test "$before" = "$(sudo sha256sum "$root/active.json")"
+    printf "%s\n" "{"lowDiskRejected":true,"activePreserved":true}" > /home/ubuntu/result/low-disk.json'
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 \
     'avail=$(df -B1 --output=avail / | tail -n1); target=$((16*1024*1024*1024)); if [ "$avail" -gt "$target" ]; then sudo fallocate -l "$((avail-target+1048576))" /var/tmp/hc-five-disk-budget; fi; sudo python3 scripts/load.py /home/ubuntu/result'
 boot=$(ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 cat /proc/sys/kernel/random/boot_id)
