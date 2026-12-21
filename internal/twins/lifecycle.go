@@ -93,11 +93,13 @@ func OpenWindow(ctx context.Context, db *sql.DB, id, approval string, fixtureClo
 		return errors.New("opening is outside the reviewed UTC launch interval")
 	}
 	if w.Admission == "live" {
-		var count int
-		if err = tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM provider_registry_sources WHERE registry_version_id=? AND schema_version='prefixes-json.v1' AND retrieved_at>=?`, w.Registry, now.Add(-7*24*time.Hour).Format(time.RFC3339)).Scan(&count); err != nil {
+		var count, stale int
+		if err = tx.QueryRowContext(ctx, `SELECT COUNT(*),COALESCE(SUM(retrieved_at<?),0)
+FROM provider_registry_sources WHERE registry_version_id=? AND schema_version='prefixes-json.v1'`,
+			now.Add(-7*24*time.Hour).Format(time.RFC3339), w.Registry).Scan(&count, &stale); err != nil {
 			return err
 		}
-		if count == 0 {
+		if count == 0 || stale != 0 {
 			return errors.New("active observation requires a fresh fetched provider registry")
 		}
 	}

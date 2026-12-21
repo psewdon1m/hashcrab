@@ -69,7 +69,7 @@ type RegistryUpdate struct {
 func FetchRegistry(ctx context.Context, cfg config.RegistryConfig, client *http.Client) (*RegistryUpdate, error) {
 	if client == nil {
 		client = &http.Client{Timeout: 15 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
-			if len(via) > 3 || len(via) > 0 && req.URL.Hostname() != via[0].URL.Hostname() {
+			if req.URL.Scheme != "https" || len(via) > 3 || len(via) > 0 && req.URL.Host != via[0].URL.Host {
 				return fmt.Errorf("registry redirect rejected")
 			}
 			return nil
@@ -179,6 +179,9 @@ func (update *RegistryUpdate) Apply(ctx context.Context, tx *sql.Tx, activate bo
 		return RegistryUpdateResult{}, err
 	}
 	if exists > 0 {
+		if _, err := tx.ExecContext(ctx, `UPDATE provider_registry_sources SET retrieved_at=? WHERE registry_version_id=? AND schema_version='prefixes-json.v1'`, now, version); err != nil {
+			return RegistryUpdateResult{}, err
+		}
 		if activate {
 			if _, err := tx.ExecContext(ctx, `UPDATE registry_versions SET status=CASE WHEN id=? THEN 'ACTIVE' WHEN status='ACTIVE' THEN 'INACTIVE' ELSE status END,activated_at=CASE WHEN id=? THEN COALESCE(activated_at,?) ELSE activated_at END`, version, version, now); err != nil {
 				return RegistryUpdateResult{}, err

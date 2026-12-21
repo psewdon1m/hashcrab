@@ -20,9 +20,10 @@ services:
         target: hashcrab
     volumes:
       - "${APP_CONFIG:?}:/configuration/lab.yaml:ro"
-      - "${RELEASE_INPUTS:?}:/inputs:ro"
       - "${PUBLISHED:?}:/published:ro"
       - "${PRIVATE:?}:/private"
+      - "${EMPTY_MOUNT:?}:/private/backups:ro"
+      - "${EMPTY_MOUNT:?}:/private/archives:ro"
       - "${EDGE_LOGS:?}:/edge:ro"
     tmpfs: ["/tmp:size=16m,mode=1777"]
     logging: &logging
@@ -42,7 +43,7 @@ services:
     cpus: 0.75
     volumes:
       - "${APP_CONFIG:?}:/configuration/reader.yaml:ro"
-      - "${RELEASE_INPUTS:?}:/inputs:ro"
+      - "${READER_PLAN:?}:/inputs/twin-plan.json:ro"
       - "${PUBLISHED:?}:/published:ro"
       - "${READER_SOCKET_DIR:?}:/socket"
     tmpfs: ["/tmp:size=8m,mode=1777"]

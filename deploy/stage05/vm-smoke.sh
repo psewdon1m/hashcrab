@@ -97,7 +97,7 @@ done
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 \
     'sudo /srv/hashcrab-stage05-fixture/deploy.sh install >/home/ubuntu/result/after-reboot.json &&
      jq -e ".state==\"UNCHANGED\"" /home/ubuntu/result/after-reboot.json &&
-     systemctl is-active hashcrab-stage05-intake.timer hashcrab-stage05-daily.timer'
+     systemctl is-active hashcrab-stage05-intake.timer hashcrab-stage05-daily.timer hashcrab-stage05-monitor.timer'
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'sudo chown -R ubuntu:ubuntu /home/ubuntu/result'
 scp "${opts[@]}" -P 22251 -r ubuntu@127.0.0.1:/home/ubuntu/result/ "$out/ubuntu"
 jq -e '.success == true' "$out/ubuntu/resource-load.json"

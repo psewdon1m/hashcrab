@@ -227,6 +227,8 @@ func run(args []string) error {
 		approval := fs.String("approval", "", "recorded admission hash")
 		fixtureAt := fs.String("fixture-at", "", "UTC simulation clock for a local fixture window")
 		incident := fs.String("reason", "", "fixed incident reason")
+		refreshRegistry := fs.Bool("refresh-registry", false, "fetch, verify and pin the provider registry with a new window")
+		fixtureRegistry := fs.String("fixture-registry", "", "offline prefix feed for reserved-zone tests")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -238,9 +240,6 @@ func run(args []string) error {
 		defer db.Close()
 		if !cfg.IsTwins() || *window == "" {
 			return errors.New("twins profile and explicit window required")
-		}
-		if args[0] == "twins-import" {
-			return twins.ImportWindow(ctx, db.DB, cfg, choose(*root, cfg.Paths.Generated), *window)
 		}
 		now := time.Now().UTC()
 		if *fixtureAt != "" {
@@ -259,6 +258,22 @@ func run(args []string) error {
 			}
 		}
 		switch args[0] {
+		case "twins-import":
+			var update *classify.RegistryUpdate
+			if *fixtureRegistry != "" && (!*refreshRegistry || *fixtureAt == "") {
+				return errors.New("a test provider feed requires a reserved-zone fixture and registry refresh")
+			}
+			if *refreshRegistry {
+				client, err := registryFixtureClient(*fixtureRegistry)
+				if err != nil {
+					return err
+				}
+				update, err = classify.FetchRegistry(ctx, cfg.Registry, client)
+				if err != nil {
+					return err
+				}
+			}
+			return twins.ImportWindowWithRegistry(ctx, db.DB, cfg, choose(*root, cfg.Paths.Generated), *window, update)
 		case "twins-admit":
 			a, err := twins.ReadAdmission(*evidence)
 			if err != nil {
@@ -365,6 +380,8 @@ func run(args []string) error {
 		certDir := fs.String("certificate-dir", "", "root of the per-host live certificates")
 		readerSocket := fs.String("reader-socket", "", "host path of the isolated reader Unix socket")
 		httpInclude := fs.Bool("http-include", false, "emit an include for an existing Nginx http context")
+		publicGate := fs.String("public-gate", "", "root-owned host gate shared by the four public sites")
+		edgeGeneration := fs.String("edge-generation", "", "local generation identifier for readiness")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -375,12 +392,12 @@ func run(args []string) error {
 		observationLog := choose(*rawLog, cfg.Paths.RawLog)
 		operationsLog := choose(*opsLog, twins.OperationsLogPath(observationLog))
 		var data []byte
-		if *certDir != "" || *readerSocket != "" || *httpInclude {
+		if *certDir != "" || *readerSocket != "" || *httpInclude || *publicGate != "" || *edgeGeneration != "" {
 			if *indexKey != "" {
 				return errors.New("closed host configuration cannot publish an IndexNow key")
 			}
 			data, err = twins.NginxForHost(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *port, observationLog, operationsLog,
-				twins.NginxHostOptions{CertificateDir: *certDir, ReaderSocket: *readerSocket, HTTPInclude: *httpInclude})
+				twins.NginxHostOptions{CertificateDir: *certDir, ReaderSocket: *readerSocket, HTTPInclude: *httpInclude, PublicGate: *publicGate, Generation: *edgeGeneration})
 		} else {
 			data, err = twins.NginxWithLogs(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *cert, *key, *port, *indexKey, observationLog, operationsLog)
 		}
@@ -750,6 +767,8 @@ func run(args []string) error {
 		}
 		return printJSON(state)
 	case "monitor":
+		edgePort := fs.Int("edge-port", 0, "host TLS port for a local twins installation")
+		edgeCA := fs.String("edge-ca", "", "trusted CA file for the local twins installation")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -759,14 +778,23 @@ func run(args []string) error {
 			return err
 		}
 		defer s.Close()
-		token, err := configuredSecret(cfg.Security.InternalTokenEnv)
+		var client *http.Client
+		var token string
+		if *edgePort != 0 || *edgeCA != "" {
+			if !cfg.IsTwins() {
+				return errors.New("local TLS monitor requires the twins profile")
+			}
+			client, err = stage05MonitorClient(*edgePort, *edgeCA)
+		} else {
+			token, err = configuredSecret(cfg.Security.InternalTokenEnv)
+			if err == nil && token == "" {
+				return fmt.Errorf("environment variable %s is required", cfg.Security.InternalTokenEnv)
+			}
+		}
 		if err != nil {
 			return err
 		}
-		if token == "" {
-			return fmt.Errorf("environment variable %s is required", cfg.Security.InternalTokenEnv)
-		}
-		result, err := ops.MonitorSites(ctx, s.DB, cfg, nil, token)
+		result, err := ops.MonitorSites(ctx, s.DB, cfg, client, token)
 		if err != nil {
 			return err
 		}

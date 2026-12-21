@@ -67,10 +67,15 @@ test "$(stat -c %a "$root/.env")" = 600
 "${runner[@]}" doctor > "$evidence/doctor.json"
 "$reference/deploy.sh" --root "$root" --fixture install > "$evidence/install.json"
 app_cli() {
-    local release
-    release=$(jq -er .version "$root/active.json")
-    release="$root/releases/$release"
-    docker compose --env-file "$release/compose.env" -f "$release/kit/compose.yaml" run --no-deps --rm -T app "$@"
+    PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 - "$root" "$@" <<'PY'
+import json, sys
+from pathlib import Path
+from host import parse
+from stack import Stack
+root = Path(sys.argv[1]); current = json.loads((root / "active.json").read_text())["version"]
+stack = Stack(root, parse((root / ".env").read_text()), True)
+print(stack.oneoff(root / "releases" / current, sys.argv[2:]), end="")
+PY
 }
 if [[ $reference != "$kit" ]]; then
     initial=$(jq -er .version "$root/active.json")
@@ -89,6 +94,7 @@ if [[ $reference != "$kit" ]]; then
     frozen=$(freeze)
 fi
 if [[ $reference != "$kit" ]]; then
+    PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 "$(dirname -- "$0")/recovery-fixture.py" "$root" "$kit" > "$evidence/readiness-rollback.json"
     retry_maintenance_lock "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update.json"
     test "$(freeze)" = "$frozen"
     retry_maintenance_lock "$root/deploy.sh" rollback > "$evidence/rollback.json"
@@ -176,7 +182,8 @@ live="$root/releases/$live"
 compose=(docker compose --env-file "$live/compose.env" -f "$live/kit/compose.yaml")
 reader_id=$("${compose[@]}" ps -q reader)
 docker inspect "$reader_id" | jq -e '.[0] | .HostConfig.NetworkMode=="none" and .HostConfig.ReadonlyRootfs and
-  .Config.User=="61124:61124" and all(.Mounts[]; .Destination=="/configuration/reader.yaml" or .Destination=="/inputs" or .Destination=="/published" or .Destination=="/socket")' > "$evidence/reader-isolation.json"
+  .Config.User=="61124:61124" and all(.Mounts[]; .Destination=="/configuration/reader.yaml" or .Destination=="/inputs/twin-plan.json" or .Destination=="/published" or .Destination=="/socket")' > "$evidence/reader-isolation.json"
+PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 "$(dirname -- "$0")/isolation-fixture.py" "$root" > "$evidence/role-isolation.json"
 for service in app reader; do
     "${compose[@]}" stop "$service" >/dev/null
     for role in climate-a climate-b; do request "$role" --fail "https://$role.$zone:$port/" >/dev/null; done
@@ -194,6 +201,89 @@ closed=$(ip netns exec hc-stage05 curl --noproxy '*' -s --max-time 5 --cacert "$
     --resolve "climate-a.$zone:$port:192.0.2.1" -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/")
 test "$closed" = 404
 jq -se 'any(.[]; .sourceIp == "192.0.2.2" and .status == 404)' "$root/edge/edge.ndjson" >/dev/null
+external() {
+    local host=$1
+    shift
+    ip netns exec hc-stage05 curl --noproxy '*' -sS --max-time 5 --cacert "$tls/ca.pem" \
+        --resolve "$host.$zone:$port:192.0.2.1" "$@"
+}
+assert_public_status() {
+    for role in web models climate-a climate-b; do
+        test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port/")" = "$1"
+    done
+}
+assert_public_status 404
+if [[ $reference == "$kit" ]]; then
+python3 - "$root/private/observation.db" "$scratch/pre-gate.db" <<'PY'
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1]) as old, sqlite3.connect(sys.argv[2]) as fresh:
+    old.backup(fresh)
+PY
+jq --arg now "$published" '{manifestHash,mode:"local",checkedAt:$now,hosts,tls:true,intake:true,isolation:true,barrier:true}' \
+    "$live/published/content/twins-manifest.json" > "$scratch/admission.json"
+jq -n --arg now "$published" '{creationTime:$now,prefixes:[{ipv4Prefix:"198.51.100.0/24"}]}' > "$scratch/registry.json"
+prepare_gate() {
+    local label=$1
+    retry_maintenance_lock "$root/deploy.sh" window-prepare --window twins-28d --fixture-at "$published" --fixture-registry "$scratch/registry.json" > "$evidence/$label-registry.json"
+    jq -e '.registryRetrievedAt and (.registry_hash|length==64)' "$evidence/$label-registry.json" >/dev/null
+    retry_maintenance_lock "$root/deploy.sh" admit --window twins-28d --fixture-at "$published" --evidence "$scratch/admission.json" | jq -er .sha256
+}
+gate_partial=$(prepare_gate gate-partial)
+if retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$(printf '%064d' 0)"; then exit 1; fi
+assert_public_status 404
+nginx_include=/etc/nginx/conf.d/hashcrab-stage05.conf
+cp "$nginx_include" "$scratch/nginx-original"
+sed -f - "$scratch/nginx-original" > "$nginx_include" <<'NGINX_FIXTURE'
+/server_name climate-b\.hashcrab-fixture\.test;/a\
+    set $fixture_gate "";\
+    if ($origin = external) { set $fixture_gate /run/hashcrab-stage05/public; }\
+    if (-f $fixture_gate) { return 503; }
+NGINX_FIXTURE
+nginx -t
+systemctl reload nginx
+sleep 1
+if retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$gate_partial" 2> "$scratch/partial-error"; then exit 1; fi
+grep -Fq 'one or more external routes failed to open' "$scratch/partial-error"
+assert_public_status 404
+test ! -e /run/hashcrab-stage05/public
+systemctl stop hashcrab-stage05-{intake,daily,monitor}.{timer,service}
+"${compose[@]}" stop app >/dev/null
+python3 - "$root/private/observation.db" "$scratch/pre-gate.db" > "$evidence/gate-partial-result.json" <<'PY'
+import json, sqlite3, sys
+with sqlite3.connect(sys.argv[1]) as current, sqlite3.connect(sys.argv[2]) as initial:
+    row = current.execute("SELECT state,reason FROM twins_windows JOIN twins_window_incidents ON id=window_id").fetchone()
+    assert row == ("INVALID", "asymmetric-opening"), row
+    # Restore the independent starting state only in this disposable test to exercise the success path.
+    initial.backup(current)
+print(json.dumps({"partialWindowState": row[0], "reason": row[1], "disposableStartingStateRestored": True}))
+PY
+"${compose[@]}" start app >/dev/null
+systemctl start hashcrab-stage05-{intake,daily,monitor}.timer
+cp "$scratch/nginx-original" "$nginx_include"
+systemctl reload nginx
+sleep 1
+gate_approval=$(prepare_gate gate-success)
+retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$gate_approval" > "$evidence/gate-open.json"
+assert_public_status 200
+external climate-a --fail -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -H "MCP-Protocol-Version: $mcp_version" -H 'Mcp-Method: server/discover' --data-binary "@$scratch/discover.json" \
+    "https://climate-a.$zone:$port/mcp" | jq -e '.result.resultType=="complete"' >/dev/null
+test "$(external climate-b -o /dev/null -w '%{http_code}' "https://climate-b.$zone:$port/mcp")" = 404
+test "$(external api -o /dev/null -w '%{http_code}' "https://api.$zone:$port/api/control/v1/twins")" = 404
+for role in agent-web agent-models; do
+    test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port/.well-known/c4c.json")" = 404
+done
+retry_maintenance_lock "$root/deploy.sh" close --fixture-at "$published" > "$evidence/gate-closed.json"
+assert_public_status 404
+jq -n '{publicHosts:4,before:404,during:200,after:404,invalidApprovalRejected:true,partialOpeningReverted:true,v1MCP:true,v0MCP:false,controlClosed:true}' > "$evidence/gate-proof.json"
+fi
+PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 "$(dirname -- "$0")/monitor-fixture.py" "$root" > "$evidence/monitor-proof.json"
+retry_maintenance_lock "$root/deploy.sh" set-mcp --enabled false >/dev/null
+test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/mcp")" = 404
+retry_maintenance_lock "$root/deploy.sh" indexnow-off | jq -e '.state=="OFF"' >/dev/null
+retry_maintenance_lock "$root/deploy.sh" set-mcp --enabled true >/dev/null
+test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/mcp")" = 405
+jq -n '{mcpDisabled:404,mcpRestored:405,indexNow:"off"}' > "$evidence/delivery-switches.json"
 retry_maintenance_lock "$root/deploy.sh" _job intake > "$evidence/intake.json"
 "$root/deploy.sh" status > "$evidence/status.json"
 jq -e '.events > 0' "$evidence/status.json" >/dev/null
@@ -213,11 +303,11 @@ PY
 before_restore=$(facts)
 image=$(jq -er .images.app "$live/deployment.json")
 base_volumes=(-v "$live/lab.yaml:/configuration/lab.yaml:ro" -v "$restore_dir:/private" -v "$root/edge:/edge:ro"
-    -v "$live/kit/inputs:/inputs:ro" -v "$live/published/content:/published:ro")
+    -v "$live/kit/inputs/twin-plan.json:/inputs/twin-plan.json:ro" -v "$live/published/content:/published:ro")
 sandbox=(--read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:size=8m)
 observe_restored() {
     docker run --rm --network none "${sandbox[@]}" "${base_volumes[@]}" \
-        --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/private/observer.env:/run/secrets/hashcrab:ro" \
+        --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/role-secrets/observer.env:/run/secrets/hashcrab:ro" \
         "$image" ingest --config /configuration/lab.yaml --all-files > /dev/null
 }
 article=$(jq -er '.pairs[0].path' "$live/published/content/twins-manifest.json")
@@ -227,7 +317,7 @@ test "$(facts)" -eq "$((before_restore+1))"
 observe_restored
 test "$(facts)" -eq "$((before_restore+1))"
 restored_panel=$(docker run --rm -d "${sandbox[@]}" -p 127.0.0.1::8080 "${base_volumes[@]}" \
-    --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/private/panel.env:/run/secrets/hashcrab:ro" \
+    --env HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab -v "$root/role-secrets/panel.env:/run/secrets/hashcrab:ro" \
     "$image" serve --config /configuration/lab.yaml --listen 0.0.0.0:8080)
 trap 'docker stop "$restored_panel" >/dev/null 2>&1 || true; ip netns del hc-stage05 2>/dev/null || true; ip link del hc-stage05-host 2>/dev/null || true' EXIT
 restored_port=$(docker port "$restored_panel" 8080/tcp | cut -d: -f2)

@@ -23,7 +23,9 @@ type Event struct {
 	Context       any
 }
 
-func Record(ctx context.Context, db *sql.DB, event Event) error {
+func Record(ctx context.Context, db interface {
+	ExecContext(context.Context, string, ...any) (sql.Result, error)
+}, event Event) error {
 	if event.Severity == "" {
 		event.Severity = "INFO"
 	}

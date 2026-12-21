@@ -1,19 +1,23 @@
 """Host Nginx, immutable containers and persistent storage bindings."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import socket
 import ssl
 import time
 
-from host import NGINX, MARK, atomic, command, encode, output, ROLES, tls_set
+from host import NGINX, MARK, atomic, command, encode, output, parse, ROLES, tls_set
 from release_contract import manifest, require
 
 APP = 61123
 READER = 61124
+JOBS = {"intake": "60s", "daily": "1d", "monitor": "120s"}
 
 
 def docker(args, **kwargs):
@@ -23,6 +27,7 @@ def docker(args, **kwargs):
 def available(port):
     with socket.socket() as sock:
         try:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             sock.bind(("127.0.0.1", int(port)))
         except OSError:
             return False
@@ -35,31 +40,46 @@ class Stack:
         self.cfg = cfg
         self.fixture = fixture
         self.private = root / "private"
+        self.secrets = root / "role-secrets"
+        self.empty = root / "empty-mount"
         self.edge = root / "edge"
         self.socket_dir = root / "reader-socket"
         self.launcher = root / "deploy.sh"
+        self.gate = Path("/run/hashcrab-stage05/public")
+        self.serving_directory = None
 
-    def docker_paths(self, dest, kind, content, private):
+    def docker_paths(self, dest, operation, kind, content, private):
         data = private or self.private
         pub = dest / "published"
         if content:
             pub = pub / "content"
+        inputs = dest / 'kit/inputs'
+        storage = []
+        if operation not in ("generate", "preflight", "twins-nginx"):
+            storage.extend(["-v", f"{data}:/private"])
+            backups = (self.private / "backups") if operation in ("backup", "restore", "monitor") else self.empty
+            archives = (self.private / "archives") if operation == "retention" else self.empty
+            storage.extend(["-v", f"{backups}:/private/backups:{'rw' if operation == 'backup' else 'ro'}",
+                            "-v", f"{archives}:/private/archives:{'rw' if operation == 'retention' else 'ro'}"])
         return ["-v", f"{dest / 'lab.yaml'}:/configuration/lab.yaml:ro",
-                "-v", f"{dest / 'kit/inputs'}:/inputs:ro",
-                "-v", f"{data}:/private",
-                "-v", f"{self.edge}:/edge:ro",
+                "-v", f"{inputs / 'twin-plan.json'}:/inputs/twin-plan.json:ro",
+                *(["-v", f"{inputs / 'editorial'}:/inputs/editorial:ro"] if operation == "generate" else []),
+                *storage,
+                *(["-v", f"{self.edge}:/edge:ro"] if operation in ("ingest", "monitor", "retention") else []),
                 "-v", f"{pub}:/published:{'ro' if content else 'rw'}",
                 *([] if kind is None else ["--env", "HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab",
-                   "-v", f"{self.private / (kind + '.env')}:/run/secrets/hashcrab:ro"])]
+                   "-v", f"{self.secrets / (kind + '.env')}:/run/secrets/hashcrab:ro"])]
 
-    def oneoff(self, dest, args, *, kind=None, content=True, private=None, network="none"):
+    def oneoff(self, dest, args, *, kind=None, content=True, private=None, network="none", mounts=(), check=True):
         doc = manifest(json.loads((dest / "deployment.json").read_text()))
         return docker(["run", "--rm", "--pull", "never", "--network", network, "--read-only", "--cap-drop", "ALL",
                        "--security-opt", "no-new-privileges", "--memory", "384m", "--pids-limit", "80",
-                       "--tmpfs", "/tmp:size=16m", *self.docker_paths(dest, kind, content, private),
-                       doc["images"]["app"], *args], timeout=300).stdout.decode()
+                       "--tmpfs", "/tmp:size=16m", *self.docker_paths(dest, args[0], kind, content, private),
+                       *mounts, doc["images"]["app"], *args], timeout=300, check=check).stdout.decode()
 
     def compose(self, dest, args, **kwargs):
+        if args[0] == "up":
+            self.legacy_mounts(dest)
         return docker(["compose", "--env-file", dest / "compose.env", "-f", dest / "kit/compose.yaml", *args], **kwargs)
 
     def images(self, doc, pull=False):
@@ -79,7 +99,8 @@ class Stack:
         return result
 
     def setup_volumes(self):
-        for folder, mode, uid, gid in ((self.private, 0o700, APP, APP), (self.edge, 0o750, 0, APP),
+        for folder, mode, uid, gid in ((self.private, 0o700, APP, APP), (self.secrets, 0o700, 0, 0),
+                                       (self.empty, 0o555, 0, 0), (self.edge, 0o750, 0, APP),
                                        (self.socket_dir, 0o755, READER, READER),
                                        (self.private / "backups", 0o700, APP, APP),
                                        (self.private / "archives", 0o700, APP, APP)):
@@ -94,20 +115,18 @@ class Stack:
                 os.chown(path, 0, APP)
             require(path.is_file() and not path.is_symlink(), "invalid edge journal path")
         from host import PANEL, SECRETS
-        for purpose, fields in (("panel", PANEL), ("observer", (*SECRETS, "HASHCRAB_INTERNAL_TOKEN"))):
-            atomic(self.private / f"{purpose}.env", encode({k: self.cfg[k] for k in fields}), 0o400, APP)
+        require(not any(self.empty.iterdir()), "the role storage boundary must remain empty")
+        for purpose, fields in (("panel", PANEL), ("observer", SECRETS)):
+            atomic(self.secrets / f"{purpose}.env", encode({k: self.cfg[k] for k in fields}), 0o400, APP)
+            (self.private / f"{purpose}.env").unlink(missing_ok=True)
 
     def stage(self, temp, kit, doc):
         shutil.copytree(kit, temp / "kit", ignore=shutil.ignore_patterns("deployment.json", "__pycache__"))
         atomic(temp / "deployment.json", json.dumps(doc))
         atomic(temp / "kit/deployment.json", json.dumps(doc))
         cfg = self.cfg
+        self.write_config(temp)
         binary = kit / "hashcrab"
-        yaml = output([binary, "twins-configure", "--config", kit / "inputs/lab.yaml", "--zone", cfg["ZONE"],
-                       "--published", cfg["PUBLICATION_UTC"], "--snapshot", cfg["SNAPSHOT"], "--epoch", cfg["KEY_EPOCH"],
-                       "--previous-epoch", cfg["PREVIOUS_KEY_EPOCH"], "--control-port", cfg["CONTROL_PORT"],
-                       "--mcp=" + cfg["MCP_ENABLED"]])
-        atomic(temp / "lab.yaml", yaml)
         roles = json.loads(output([binary, "hosts", "--config", temp / "lab.yaml", "--json"]))
         require({r["host"]: r["role"] for r in roles} == {name + "." + cfg["ZONE"]: role for name, role in ROLES.items()},
                 "configured host roles differ from the deployment profile")
@@ -121,19 +140,32 @@ class Stack:
             require(not item.is_symlink(), "published inventory contains a link")
             item.chmod(0o755 if item.is_dir() else 0o644)
 
+    def write_config(self, directory):
+        cfg = self.cfg
+        kit = directory / "kit"
+        binary = kit / "hashcrab"
+        yaml = output([binary, "twins-configure", "--config", kit / "inputs/lab.yaml", "--zone", cfg["ZONE"],
+                       "--published", cfg["PUBLICATION_UTC"], "--snapshot", cfg["SNAPSHOT"], "--epoch", cfg["KEY_EPOCH"],
+                       "--previous-epoch", cfg["PREVIOUS_KEY_EPOCH"], "--control-port", cfg["CONTROL_PORT"],
+                       "--mcp=" + cfg["MCP_ENABLED"]])
+        atomic(directory / "lab.yaml", yaml)
+
     def bind(self, directory, doc):
         cfg = self.cfg
         env = dict(APP_IMAGE=doc["images"]["app"], READER_IMAGE=doc["images"]["reader"], CONTROL_PORT=cfg["CONTROL_PORT"],
                    APP_CONFIG=directory / "lab.yaml", RELEASE_INPUTS=directory / "kit/inputs",
+                   READER_PLAN=directory / "kit/inputs/twin-plan.json",
                    PUBLISHED=directory / "published/content", PRIVATE=self.private, EDGE_LOGS=self.edge,
-                   PANEL_SECRETS=self.private / "panel.env", READER_SOCKET_DIR=self.socket_dir)
+                   EMPTY_MOUNT=self.empty, PANEL_SECRETS=self.secrets / "panel.env", READER_SOCKET_DIR=self.socket_dir)
         atomic(directory / "compose.env", encode(env), 0o600)
+        generation = secrets.token_hex(16)
         fragment = self.oneoff(directory, ["twins-nginx", "--config", "/configuration/lab.yaml",
                                "--document-root", directory / "published/content", "--certificate-dir", cfg["TLS_ROOT"],
                                "--reader-socket", self.socket_dir / "reader.sock", "--port", cfg["NGINX_PORT"],
                                "--raw-log", self.edge / "edge.ndjson", "--ops-log", self.edge / "twins-operations.ndjson",
-                               "--http-include"])
+                               "--public-gate", self.gate, "--edge-generation", generation, "--http-include"])
         atomic(directory / "nginx.conf", fragment)
+        atomic(directory / "edge-generation", generation)
         self.compose(directory, ["config", "--quiet"])
 
     def nginx_test(self):
@@ -175,6 +207,7 @@ class Stack:
     def switch_nginx(self, fragment):
         require(not NGINX.is_symlink() and (not NGINX.exists() or NGINX.read_bytes().startswith(MARK)),
                 "refusing to overwrite an unowned Nginx include")
+        self.close_gate()
         if fragment is None:
             NGINX.unlink(missing_ok=True)
         else:
@@ -184,6 +217,29 @@ class Stack:
             command(["systemctl", "reload", "nginx"])
         elif fragment is not None:
             command(["systemctl", "enable", "--now", "nginx"])
+        self.serving_directory = fragment.parent if fragment is not None else None
+
+    def close_gate(self):
+        require(self.gate.parent.resolve() == self.gate.parent, "unsafe host gate directory")
+        self.gate.unlink(missing_ok=True)
+
+    def open_gate(self, receipt):
+        self.gate.parent.mkdir(mode=0o755, exist_ok=True)
+        require(self.gate.parent.resolve() == self.gate.parent and self.gate.parent.stat().st_uid == 0
+                and self.gate.parent.stat().st_mode & 0o022 == 0, "unsafe host gate directory")
+        atomic(self.gate, json.dumps(receipt), 0o644)
+
+    def legacy_mounts(self, directory):
+        envfile = directory / "compose.env"
+        env = parse(envfile.read_text())
+        if "READER_PLAN" in env:
+            return
+        inputs = directory / "reader-inputs"
+        inputs.mkdir(exist_ok=True)
+        require(inputs.resolve() == inputs, "unsafe compatibility inputs directory")
+        atomic(inputs / "twin-plan.json", (directory / "kit/inputs/twin-plan.json").read_bytes())
+        env.update(RELEASE_INPUTS=inputs, PANEL_SECRETS=self.secrets / "panel.env")
+        atomic(envfile, encode(env), 0o600)
 
     def rotate(self):
         from datetime import datetime, timezone
@@ -214,44 +270,119 @@ class Stack:
                     require(saved == (info.st_size,), "old journal has uncommitted bytes, preserving it")
                 path.unlink()
 
-    def probe(self, host, path, *, fail=True):
-        port = self.cfg["NGINX_PORT"]
-        head = ["curl", "--noproxy", "*", "--silent", "--max-time", "3", "--cacert", self.cfg["TLS_CA_FILE"],
-                "--resolve", f"{host}:{port}:127.0.0.1"]
-        return command([*head, "--fail" if fail else "--show-error", f"https://{host}:{port}{path}"], check=fail).stdout
+    def tls_request(self, host, path, context, *, external=False, mcp=False):
+        port = int(self.cfg["NGINX_PORT"])
+        connection = http.client.HTTPSConnection(host, port, timeout=3, context=context)
+        source = "127.0.0.2" if external else "127.0.0.1"
+        connection._create_connection = lambda address, timeout, _: socket.create_connection(("127.0.0.1", address[1]), timeout, (source, 0))
+        try:
+            headers = {"User-Agent": "HashCrabMonitor/1.0"}
+            body = None
+            if mcp:
+                version = "2026-07-28"
+                headers.update({"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+                                "Mcp-Method": "server/discover", "MCP-Protocol-Version": version})
+                body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "server/discover",
+                                   "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": version}}})
+            connection.request("POST" if mcp else "GET", path, body, headers)
+            response = connection.getresponse()
+            return response.status, response.read(8 << 20)
+        finally:
+            connection.close()
+
+    def edge_checks(self, directory, *, external=False, public=False):
+        release = json.loads((directory / "published/content/twins-manifest.json").read_text())
+        context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
+        expected = {(r["host"], r["path"]): release["files"][r["file"]] for r in release["routes"]}
+        probes = []
+        for host in release["hosts"]:
+            name, role = host["host"], host["role"]
+            visible = not external or public and role == "public"
+            uri = {"control": "/healthz", "agent": "/.well-known/c4c.json"}.get(role, "/")
+            status = 200 if visible else 404
+            probes.append((name, uri, status, expected[name, uri] if visible and role != "control" else None, False))
+            if role == "control" and visible:
+                probes.append((name, "/api/control/v1/twins", 401, None, False))
+            if host.get("variant"):
+                article = release["pairs"][0]["path"]
+                probes.append((name, article, status, expected[name, article] if visible else None, False))
+                v1 = host["variant"] == "v1"
+                mcp = visible and v1 and self.cfg["MCP_ENABLED"] == "true"
+                probes.append((name, "/mcp", 200 if mcp else 404, None, mcp))
+                for uri in ("/llms.txt", "/sitemap.xml"):
+                    probes.append((name, uri, 200 if visible and v1 else 404, expected[name, uri] if visible and v1 else None, False))
+                if not v1:
+                    probes.append((name, "/api/public/v1/search", 404, None, False))
+
+        def check(probe):
+            name, uri, expected_status, digest, mcp = probe
+            actual = None
+            ok = False
+            try:
+                actual, body = self.tls_request(name, uri, context, external=external, mcp=mcp)
+                ok = actual == expected_status and (digest is None or hashlib.sha256(body).hexdigest() == digest)
+                if ok and mcp:
+                    result = json.loads(body)
+                    ok = result.get("id") == 1 and result.get("result", {}).get("resultType") == "complete"
+                if ok and uri == "/healthz" and expected_status == 200:
+                    ok = json.loads(body).get("status") == "UP"
+            except (OSError, http.client.HTTPException, ValueError, AttributeError):
+                ok = False
+            return {"host": name, "path": uri, "expected": expected_status, "status": actual, "ok": ok}
+
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            return list(executor.map(check, probes))
 
     def ready(self):
-        port = self.cfg["NGINX_PORT"]
-        domain = self.cfg["ZONE"]
-        deadline = time.monotonic() + 90
+        directory = self.serving_directory
+        if directory is None:
+            directory = self.root / "releases" / json.loads((self.root / "active.json").read_text())["version"]
+        deadline = time.monotonic() + (15 if self.fixture else 90)
+        marker = directory / "edge-generation"
+        context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
+        if marker.exists():
+            names = [name + "." + self.cfg["ZONE"] for name in ROLES]
+            target = (200, marker.read_bytes())
+
+            def seen(host):
+                try:
+                    return self.tls_request(host, "/__hashcrab_ready", context) == target
+                except (OSError, http.client.HTTPException):
+                    return False
+
+            with ThreadPoolExecutor(max_workers=len(names)) as executor:
+                while not all(executor.map(seen, names)):
+                    require(time.monotonic() < deadline, "Nginx did not activate the expected HTTPS generation")
+                    time.sleep(0.25)
+        failures = ["startup deadline"]
         while time.monotonic() < deadline:
-            panel = self.probe("api." + domain, "/healthz", fail=False)
-            reader = command(["curl", "--unix-socket", self.socket_dir / "reader.sock", "--max-time", "2",
-                              "-s", "-o", "/dev/null", "-w", "%{http_code}", f"http://climate-a.{domain}/mcp"], check=False)
-            try:
-                if json.loads(panel).get("status") == "UP" and reader.returncode == 0 and reader.stdout == (
-                        b"405" if self.cfg["MCP_ENABLED"] == "true" else b"404"):
-                    return
-            except (ValueError, AttributeError):
-                pass
+            failures = [f"{p['host']}{p['path']}" for p in self.edge_checks(directory) if not p["ok"]]
+            if not failures:
+                return
             time.sleep(1)
-        raise ValueError(f"HTTPS panel or isolated reader did not become ready on port {port}")
+        raise ValueError("HTTPS routes did not become ready: " + ", ".join(failures))
+
+    def live_tls(self, hosts):
+        context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
+        port = int(self.cfg["NGINX_PORT"])
+
+        def check(host):
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=2) as connection:
+                    with context.wrap_socket(connection, server_hostname=host) as secure:
+                        return host, hashlib.sha256(secure.getpeercert(binary_form=True)).hexdigest()
+            except OSError:
+                return host, None
+
+        with ThreadPoolExecutor(max_workers=len(ROLES)) as executor:
+            return dict(executor.map(check, hosts))
 
     def wait_tls(self, expected):
-        context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
         deadline = time.monotonic() + 30
         last = []
         while time.monotonic() < deadline:
-            last = []
-            for host, fingerprint in expected.items():
-                try:
-                    address = ("127.0.0.1", int(self.cfg["NGINX_PORT"]))
-                    with socket.create_connection(address, timeout=2) as connection:
-                        with context.wrap_socket(connection, server_hostname=host) as secure:
-                            if hashlib.sha256(secure.getpeercert(binary_form=True)).hexdigest() != fingerprint:
-                                last.append(host)
-                except OSError:
-                    last.append(host)
+            actual = self.live_tls(expected)
+            last = [host for host, fingerprint in expected.items() if actual[host] != fingerprint]
             if not last:
                 return
             time.sleep(0.5)
@@ -264,11 +395,13 @@ class Stack:
             require(actual == target, f"running {role} does not match the verified image")
 
     def install_jobs(self, directory):
-        launcher = f'#!/bin/sh\nexec "{directory / "kit/deploy.sh"}" --root "{self.root}" '
+        self.check_legacy_jobs()
+        kit = directory / "kit" if "READER_PLAN" in parse((directory / "compose.env").read_text()) else Path(__file__).resolve().parent
+        launcher = f'#!/bin/sh\nexec "{kit / "deploy.sh"}" --root "{self.root}" '
         if self.fixture:
             launcher += "--fixture "
         atomic(self.launcher, launcher + '"$@"\n', 0o755)
-        for job, interval in (("intake", "60s"), ("daily", "1d")):
+        for job, interval in JOBS.items():
             unit = Path("/etc/systemd/system") / f"hashcrab-stage05-{job}.service"
             timer = unit.with_suffix(".timer")
             marker = "# Managed by HashCrab stage 5\n"
@@ -279,7 +412,42 @@ class Stack:
             # Start the first interval when the timer is enabled, even on a host with long uptime.
             atomic(timer, marker + f"[Timer]\nOnActiveSec={interval}\nOnUnitActiveSec={interval}\n[Install]\nWantedBy=timers.target\n")
         command(["systemctl", "daemon-reload"])
-        command(["systemctl", "enable", "--now", "hashcrab-stage05-intake.timer", "hashcrab-stage05-daily.timer"])
+        command(["systemctl", "enable", "--now", *(f"hashcrab-stage05-{job}.timer" for job in JOBS)])
+
+    def timers(self):
+        statuses = {}
+        for job in JOBS:
+            unit = f"hashcrab-stage05-{job}"
+            properties = ["LoadState", "ActiveState", "UnitFileState", "LastTriggerUSec", "NextElapseUSecMonotonic"]
+            timer = command(["systemctl", "show", unit + ".timer", *("--property=" + p for p in properties)], check=False)
+            service = command(["systemctl", "show", unit + ".service", "--property=Result"], check=False)
+            values = {}
+            for line in (timer.stdout + service.stdout).decode().splitlines():
+                key, separator, value = line.partition("=")
+                if separator:
+                    values[key] = value
+            statuses[job] = values
+        return statuses
+
+    def resources(self):
+        disk = shutil.disk_usage(self.root)
+        memory = {fields[0][:-1]: int(fields[1]) for line in Path("/proc/meminfo").read_text().splitlines()
+                  if (fields := line.split()) and fields[0] in ("MemTotal:", "MemAvailable:", "SwapTotal:")}
+        backups = sum(p.stat().st_size for p in (self.private / "backups").glob("hashcrab-*.zip") if not p.is_symlink())
+        journal = sum(p.stat().st_size for p in self.edge.glob("*.ndjson*") if not p.is_symlink())
+        return {"diskFreeBytes": disk.free, "diskTotalBytes": disk.total, "diskWarn": disk.free < max(disk.total / 5, 4 * 1024**3),
+                "memoryKiB": memory, "memoryWarn": memory["MemAvailable"] < 256 * 1024,
+                "backupBytes": backups, "journalBytes": journal, "rawRotationDays": 7, "backupLimit": 7}
+
+    def time_synchronized(self):
+        return command(["timedatectl", "show", "--property=NTPSynchronized", "--value"], check=False).stdout.strip() == b"yes"
+
+    def check_legacy_jobs(self):
+        for job in JOBS:
+            legacy = f"hashcrab-twins-{job}.timer"
+            state = command(["systemctl", "show", "--property=ActiveState", "--property=UnitFileState", legacy], check=False)
+            require(not {b"ActiveState=active", b"ActiveState=activating", b"UnitFileState=enabled", b"UnitFileState=enabled-runtime"}
+                    .intersection(state.stdout.splitlines()), f"another profile owns the {job} schedule")
 
     def doctor(self, active, doc=None):
         import platform
@@ -288,20 +456,26 @@ class Stack:
         require(os.getuid() == 0 and platform.machine() == "x86_64" and os_release.get("ID") == "ubuntu"
                 and os_release.get("VERSION_ID") == "24.04", "Ubuntu 24.04 amd64 with root access required")
         command(["systemctl", "show", "--property=SystemState"])
+        self.check_legacy_jobs()
         tls = tls_set(self.cfg)
         engine = output(["docker", "version", "--format", "{{.Server.Version}}"]).strip()
         compose = output(["docker", "compose", "version", "--short"]).strip()
         require(int(engine.split(".")[0]) >= 28 and compose.lstrip("v").startswith("2."),
                 "Docker Engine 28+ and Compose v2 required")
-        free = shutil.disk_usage(self.root).free
+        resources = self.resources()
+        free = resources["diskFreeBytes"]
         require(free >= 4 * 1024**3, "at least 4 GiB free required for package, backup and rollback")
-        mem = {line.split(":", 1)[0]: int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
-               if line.startswith(("MemTotal:", "SwapTotal:"))}
+        mem = resources["memoryKiB"]
         require(mem["MemTotal"] >= 1700 * 1024, "at least 1700 MiB of host RAM required")
         nginx_running = self.check_ports(active)
         self.nginx_check_conflicts(active)
         if doc:
             for ref in doc["images"].values():
                 docker(["manifest", "inspect", ref])
+        renewal = {name: command(["systemctl", "is-enabled", name], check=False).stdout.decode().strip()
+                   for name in ("certbot.timer", "snap.certbot.renew.timer")}
         return {"state": "READY", "tls": tls, "docker": engine, "compose": compose, "nginxActive": nginx_running,
-                "freeBytes": free, "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), **mem}
+                "freeBytes": free, "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), **mem,
+                "clockSynchronized": self.time_synchronized(), "renewalTimers": renewal,
+                "registryImages": doc["images"] if doc else {}, "liveTLS": self.live_tls(tls) if active else {},
+                "renewalHook": f"{self.launcher} tls-reload", "resources": resources}

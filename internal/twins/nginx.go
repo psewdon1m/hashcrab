@@ -16,6 +16,7 @@ import (
 
 var safeNginxPath = regexp.MustCompile(`^/[a-zA-Z0-9_./-]+$`)
 var safeNginxRoute = regexp.MustCompile(`^/[a-zA-Z0-9_.\/-]*$`)
+var edgeGeneration = regexp.MustCompile(`^[a-f0-9]{32}$`)
 var mimeTypes = map[string]string{"html": "text/html", "json": "application/json", "evidence": "application/json", "markdown": "text/markdown", "text": "text/plain", "xml": "application/xml", "css": "text/css", "svg": "image/svg+xml"}
 
 func Nginx(cfg config.Config, root, documentRoot, cert, key string, port int) ([]byte, error) {
@@ -42,11 +43,17 @@ type NginxHostOptions struct {
 	CertificateDir string
 	ReaderSocket   string
 	HTTPInclude    bool
+	PublicGate     string
+	Generation     string
 }
 
 func NginxForHost(cfg config.Config, root, documentRoot string, port int, rawLog, opsLog string, host NginxHostOptions) ([]byte, error) {
-	if !safeNginxPath.MatchString(host.CertificateDir) || !safeNginxPath.MatchString(host.ReaderSocket) {
+	if !safeNginxPath.MatchString(host.CertificateDir) || !safeNginxPath.MatchString(host.ReaderSocket) ||
+		host.PublicGate != "" && !safeNginxPath.MatchString(host.PublicGate) {
 		return nil, fmt.Errorf("unsafe per-host certificate or Unix socket path")
+	}
+	if host.Generation != "" && !edgeGeneration.MatchString(host.Generation) {
+		return nil, fmt.Errorf("invalid host edge generation")
 	}
 	return nginxConfig(cfg, root, documentRoot, "", "", port, "", "", rawLog, opsLog, host)
 }
@@ -110,7 +117,26 @@ http {
     ::1 internal;
   }
   map $origin $origin_reason { external public-edge; internal loopback; }
-  map "$edge_role:$twins_site:$status" $operational {
+`)
+	if host.CertificateDir != "" {
+		b.WriteString(`  map "$remote_addr:$http_user_agent" $twins_probe {
+    default 0;
+    "127.0.0.1:HashCrabMonitor/1.0" 1;
+    "127.0.0.2:HashCrabMonitor/1.0" 1;
+    "::1:HashCrabMonitor/1.0" 1;
+  }
+  map "$twins_probe:$edge_role:$twins_site:$status" $operational {
+    default 0;
+    ~^1: 1;
+    ~^[01]:control: 1;
+    ~^[01]:[^:]*:: 1;
+    ~:421$ 1;
+  }
+  map $operational $observation { 0 1; 1 0; }
+  map "$twins_probe:$status" $operation { default control; ~:421$ host-mismatch; ~^1: monitor; }
+`)
+	} else {
+		b.WriteString(`  map "$edge_role:$twins_site:$status" $operational {
     default 0;
     ~^control: 1;
     ~^[^:]*:: 1;
@@ -118,7 +144,12 @@ http {
   }
   map $operational $observation { 0 1; 1 0; }
   map $status $operation { default control; 421 host-mismatch; }
-  map $http_referer $ai_referrer {
+`)
+	}
+	if host.PublicGate != "" {
+		fmt.Fprintf(&b, "  map $origin $twins_public_gate { internal /etc/nginx/nginx.conf; default %s; }\n", host.PublicGate)
+	}
+	b.WriteString(`  map $http_referer $ai_referrer {
     default "";
     ~^https?://(chatgpt\.com|chat\.openai\.com)(/|$) chatgpt;
     ~^https?://claude\.ai(/|$) claude;
@@ -156,10 +187,17 @@ http {
 		fmt.Fprintf(&b, "    if ($ssl_server_name != %s) { return 421; }\n    if ($http_host = \"\") { return 421; }\n    if ($host != %s) { return 421; }\n", role.Host, role.Host)
 		fmt.Fprintf(&b, "    access_log %s twins if=$observation;\n    access_log %s twins_ops if=$operational;\n", rawLog, opsLog)
 		if host.CertificateDir != "" {
-			b.WriteString("    if ($origin = external) { return 404; }\n")
+			if role.Role == "public" && host.PublicGate != "" {
+				b.WriteString("    open_file_cache off;\n    if (!-f $twins_public_gate) { return 404; }\n")
+			} else {
+				b.WriteString("    if ($origin = external) { return 404; }\n")
+			}
 		}
 		if role.Role != "control" {
 			b.WriteString("    location / { return 404; }\n")
+		}
+		if host.Generation != "" {
+			fmt.Fprintf(&b, "    location = /__hashcrab_ready { if ($origin = external) { return 404; } access_log off; default_type text/plain; return 200 '%s'; }\n", host.Generation)
 		}
 		for _, r := range m.Routes {
 			if r.Host != role.Host {

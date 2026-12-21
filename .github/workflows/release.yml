@@ -80,6 +80,7 @@ jobs:
             --evidence image-evidence/app-provenance.json --evidence image-evidence/reader-provenance.json
           mkdir scripts
           cp deploy/stage05/{fixture,promotion,registry-access}.sh scripts/
+          cp deploy/stage05/{recovery,isolation,monitor}-fixture.py scripts/
           python3 deploy/stage05/package.py --version v0.0.1 --revision "$GITHUB_SHA" --ci-run "$CI_RUN" \
             --app "$(jq -er '."containerimage.digest"' image-evidence/app-reference.json | cut -d: -f2)" \
             --reader "$(jq -er '."containerimage.digest"' image-evidence/reader-reference.json | cut -d: -f2)" \
@@ -97,6 +98,10 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [upgrade, opening]
     permissions:
       contents: read
       packages: read
@@ -107,6 +112,8 @@ jobs:
         with:
           name: exact-candidate
       - name: Install from immutable candidate artifacts without checkout
+        env:
+          CANDIDATE_PROFILE: ${{ matrix.profile }}
         run: |
           set -euo pipefail
           (cd artifacts && sha256sum --check --quiet SHA256SUMS)
@@ -121,11 +128,15 @@ jobs:
           DOCKER_CONFIG=$(mktemp -d)
           mkdir candidate-evidence
           bash scripts/registry-access.sh kit/deployment.json candidate-evidence/registry-access.json
-          sudo --preserve-env=DOCKER_CONFIG bash scripts/fixture.sh kit candidate-evidence "$PWD/reference"
+          if [[ "$CANDIDATE_PROFILE" == upgrade ]]; then
+            sudo --preserve-env=DOCKER_CONFIG bash scripts/fixture.sh kit candidate-evidence "$PWD/reference"
+          else
+            sudo --preserve-env=DOCKER_CONFIG bash scripts/fixture.sh kit candidate-evidence
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: clean-candidate-evidence
+          name: clean-candidate-evidence-${{ matrix.profile }}
           path: candidate-evidence/
 
   promote:

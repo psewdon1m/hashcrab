@@ -18,7 +18,7 @@ import tempfile
 
 from host import LABEL, PANEL, SECRETS, atomic, command, dotenv, encode, output, parse, safe_path, tls_set
 from release_contract import extract_package, manifest, require, resolved_bundle, semver
-from stack import APP, Stack
+from stack import APP, JOBS, Stack
 
 KIT = Path(__file__).resolve().parent
 
@@ -172,6 +172,98 @@ class Install:
                 require(before == after and copied.execute("PRAGMA integrity_check").fetchone() == ("ok",),
                         "candidate schema is incompatible with offline rollback")
 
+    def window(self, stack, id=None):
+        query = """SELECT w.id, w.state, w.manifest_hash, w.registry_version, w.registry_hash, w.ends_at,
+                   (SELECT max(retrieved_at) FROM provider_registry_sources s
+                    WHERE s.registry_version_id=w.registry_version AND s.schema_version='prefixes-json.v1') AS registryRetrievedAt
+                   FROM twins_windows w """
+        with sqlite3.connect((stack.private / "observation.db").as_uri() + "?mode=ro", uri=True) as db:
+            db.row_factory = sqlite3.Row
+            row = db.execute(query + ("WHERE w.id=?" if id else "WHERE w.state='OBSERVING'"), (id,) if id else ()).fetchone()
+        return dict(row) if row else None
+
+    def operate_window(self, stack, dest, args):
+        cli = ["--config", "/configuration/lab.yaml"]
+        fixture = ["--fixture-at", args.fixture_at] if args.fixture_at else []
+        require(not fixture or stack.fixture, "a simulated clock requires the reserved-zone fixture")
+        if args.action == "close":
+            stack.close_gate()
+            current = self.window(stack)
+            if current:
+                stack.oneoff(dest, ["twins-invalidate", *cli, "--window", current["id"], "--reason", "operator-stop", *fixture])
+            require(all(p["ok"] for p in stack.edge_checks(dest, external=True)), "external routes did not close")
+            return {"state": "CLOSED", "invalidated": current["id"] if current else None}
+        require(re.fullmatch(LABEL, args.window) and len(args.window) <= 80, "invalid window identifier")
+        cli.extend(["--window", args.window, *fixture])
+        if args.action == "freeze":
+            current = self.window(stack, args.window)
+            require(current and current["state"] in ("OBSERVING", "CLOSED"), "an observing or frozen window is required")
+            now = datetime.fromisoformat(args.fixture_at) if fixture else datetime.now(timezone.utc)
+            require(datetime.fromisoformat(current["ends_at"]).replace(tzinfo=timezone.utc) <= now, "freeze is outside the closing interval")
+            stack.close_gate()
+            return json.loads(stack.oneoff(dest, ["twins-freeze", *cli]))
+        if args.action == "window-prepare":
+            self.check_window(stack)
+            require(not args.fixture_registry or stack.fixture and fixture, "a fixture registry requires a reserved-zone clock")
+            if args.fixture_registry:
+                with tempfile.TemporaryDirectory(prefix=".registry-", dir=self.root) as tmp:
+                    original = safe_path(args.fixture_registry)
+                    require(original.is_file() and original.stat().st_size <= 4 << 20, "invalid fixture registry file")
+                    feed = Path(tmp) / "feed.json"
+                    atomic(feed, original.read_bytes(), 0o400, APP)
+                    stack.oneoff(dest, ["twins-import", *cli, "--refresh-registry", "--fixture-registry", "/fixture/feed.json"],
+                                 mounts=["-v", f"{feed}:/fixture/feed.json:ro"])
+            else:
+                require(not stack.fixture, "reserved-zone registry preparation needs the local fixture feed")
+                stack.oneoff(dest, ["twins-import", *cli, "--refresh-registry"], network="bridge")
+            return self.window(stack, args.window)
+        release = json.loads((dest / "published/content/twins-manifest.json").read_text())
+        current = self.window(stack, args.window)
+        require(current and current["state"] == "LOCAL_PLANNED" and current["manifest_hash"] == release["manifestHash"],
+                "a planned window bound to the active manifest is required")
+        require(not stack.gate.exists() and str(stack.gate) in (dest / "nginx.conf").read_text(), "a closed host gate is required")
+        if args.action == "admit":
+            source = safe_path(args.evidence)
+            require(source.is_file() and source.stat().st_size <= 65536, "invalid admission evidence")
+            with tempfile.TemporaryDirectory(prefix=".admission-", dir=self.root) as tmp:
+                reviewed = Path(tmp) / "reviewed.json"
+                atomic(reviewed, source.read_bytes(), 0o400, APP)
+                return json.loads(stack.oneoff(dest, ["twins-admit", *cli, "--evidence", "/fixture/admission.json"],
+                                              mounts=["-v", f"{reviewed}:/fixture/admission.json:ro"]))
+        require(re.fullmatch(r"[0-9a-f]{64}", args.approval), "supply the reviewed admission SHA-256")
+        require(stack.fixture or stack.time_synchronized(), "live opening requires a synchronized host clock")
+        stack.ready()
+        require(all(p["ok"] for p in stack.edge_checks(dest, external=True)), "external routes must be closed before opening")
+        stack.oneoff(dest, ["twins-open", *cli, "--approval", args.approval])
+        try:
+            stack.open_gate({"window": args.window, "manifest": release["manifestHash"], "endsAt": current["ends_at"]})
+            require(all(p["ok"] for p in stack.edge_checks(dest, external=True, public=True)), "one or more external routes failed to open")
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            stack.close_gate()
+            stack.oneoff(dest, ["twins-invalidate", *cli, "--reason", "asymmetric-opening"])
+            raise
+        return {"state": "OBSERVING", "window": args.window, "manifest": release["manifestHash"]}
+
+    def monitor(self, stack, dest):
+        if stack.gate.exists():
+            try:
+                gate = json.loads(stack.gate.read_text())
+                current = self.window(stack, gate["window"])
+                keep = current and current["state"] == "OBSERVING" and current["manifest_hash"] == gate["manifest"] and (
+                    datetime.fromisoformat(current["ends_at"]).replace(tzinfo=timezone.utc) > datetime.now(timezone.utc))
+            except (OSError, ValueError, KeyError, sqlite3.Error):
+                keep = False
+            if not keep:
+                stack.close_gate()
+        ca = safe_path(stack.cfg["TLS_CA_FILE"])
+        # The container joins host networking only for the strictly loopback TLS monitor.
+        result = json.loads(stack.oneoff(dest, ["monitor", "--config", "/configuration/lab.yaml", "--edge-port", stack.cfg["NGINX_PORT"],
+                                                 "--edge-ca", "/configuration/edge-ca.pem"], network="host", check=False,
+                                          mounts=["-v", f"{ca}:/configuration/edge-ca.pem:ro"]))
+        atomic(self.root / "monitor.json", json.dumps({"checkedAt": datetime.now(timezone.utc).isoformat(), **result}))
+        require(result["failed"] == 0, f"monitor detected {result['failed']} failed checks")
+        return result
+
     def activate(self, stack, kit, doc):
         old = self.state()
         old_version = old.get("version")
@@ -202,8 +294,12 @@ class Install:
         self.journal("MIGRATING", old_version, doc["version"])
         if old:
             self.check_schema(stack, dest)
-        else:
+        elif stack.fixture:
             stack.oneoff(dest, ["twins-import", "--config", "/configuration/lab.yaml", "--window", "twins-28d"])
+        else:
+            stack.oneoff(dest, ["migrate", "--config", "/configuration/lab.yaml"])
+        if not old:
+            self.backup(stack, dest)
         return {"state": "INSTALLED", **self.switch(stack, dest, doc, images, old)}
 
     def status(self, stack, logs):
@@ -213,19 +309,50 @@ class Install:
         dest = self.path(active["version"])
         result = {**active, "operation": json.loads(self.operation.read_text())}
         if logs:
-            journal = command(["journalctl", "--no-pager", "-o", "json", "-n", "60", "-u", "hashcrab-stage05-intake",
-                               "-u", "hashcrab-stage05-daily"], check=False).stdout.splitlines()
+            journal = command(["journalctl", "--no-pager", "-o", "json", "-n", "60",
+                               *(arg for job in JOBS for arg in ("-u", f"hashcrab-stage05-{job}"))], check=False).stdout.splitlines()
             result["maintenance"] = [{k: v for k, v in item.items() if k in ("PRIORITY", "_SYSTEMD_UNIT", "__REALTIME_TIMESTAMP")}
                                      for line in journal if (item := json.loads(line))]
             return result
         store = stack.private / "observation.db"
+        now = datetime.now(timezone.utc)
+
+        def age(value):
+            if value is None:
+                return None
+            parsed = datetime.fromisoformat(value)
+            return int((now - parsed.replace(tzinfo=parsed.tzinfo or timezone.utc)).total_seconds())
+
         with sqlite3.connect(store.as_uri() + "?mode=ro", uri=True) as db:
             result["windows"] = db.execute("SELECT state,COUNT(*) FROM twins_windows GROUP BY state").fetchall()
             result["queue"] = db.execute("SELECT state,COUNT(*) FROM twins_index_queue GROUP BY state").fetchall()
             result["events"] = db.execute("SELECT COUNT(*) FROM request_facts").fetchone()[0]
-        result["services"] = [
-            json.loads(row).get("Service") for row in stack.compose(dest, ["ps", "--format", "json"]).stdout.decode().splitlines()]
-        result["tls"] = tls_set(stack.cfg)
+            offset = db.execute("SELECT last_committed_offset FROM ingestion_files WHERE path=? ORDER BY id DESC LIMIT 1",
+                                ("/edge/edge.ndjson",)).fetchone()
+            result["intake"] = {"lastEventAt": db.execute("SELECT MAX(ingested_at) FROM request_facts").fetchone()[0],
+                                "pendingBytes": max(0, (stack.edge / "edge.ndjson").stat().st_size - (offset[0] if offset else 0))}
+            result["backupVerifiedAt"] = db.execute("SELECT MAX(occurred_at) FROM audit_events WHERE action='backup_verified' AND outcome='success'").fetchone()[0]
+            waiting = db.execute("SELECT MIN(next_attempt) FROM twins_index_queue WHERE state IN ('pending','retry')").fetchone()[0]
+        result["intake"]["ageSeconds"] = age(result["intake"]["lastEventAt"])
+        result["queueOldestDueAt"] = waiting
+        result["backupVerification"] = {"verifiedAt": result["backupVerifiedAt"], "ageSeconds": age(result["backupVerifiedAt"])}
+        process_rows = [json.loads(row) for row in stack.compose(dest, ["ps", "--all", "--format", "json"]).stdout.decode().splitlines()]
+        result["services"] = [row.get("Service") for row in process_rows if row.get("State") == "running"]
+        result["serviceStates"] = {row["Service"]: row["State"] for row in process_rows}
+        try:
+            result["tls"] = tls_set(stack.cfg)
+            result["liveTLS"] = stack.live_tls(result["tls"])
+            result["tlsHealthy"] = result["liveTLS"] == result["tls"]
+            result["edge"] = stack.edge_checks(dest)
+            result["edgeHealthy"] = all(check["ok"] for check in result["edge"])
+        except (ValueError, KeyError, OSError, subprocess.TimeoutExpired):
+            result.setdefault("tlsHealthy", False)
+            result["edgeHealthy"] = False
+        result["timers"] = stack.timers()
+        result["resources"] = stack.resources()
+        result["gates"] = {"public": stack.gate.exists(), "mcp": stack.cfg["MCP_ENABLED"], "indexNow": stack.cfg["INDEXNOW_MODE"]}
+        monitor = self.root / "monitor.json"
+        result["monitor"] = json.loads(monitor.read_text()) if monitor.exists() else None
         result["databaseBytes"] = store.stat().st_size
         result["backups"] = len(list((stack.private / "backups").glob("hashcrab-*.zip")))
         return result
@@ -268,6 +395,33 @@ class Install:
         old = self.state()
         require(old, "no active installation")
         dest = self.path(old["version"])
+        if args.action in ("window-prepare", "admit", "open", "close", "freeze"):
+            return self.operate_window(stack, dest, args)
+        if args.action == "indexnow-off":
+            stack.cfg["INDEXNOW_MODE"] = "off"
+            atomic(self.root / ".env", encode(stack.cfg), 0o600)
+            return {"state": "OFF"}
+        if args.action == "set-mcp":
+            self.check_window(stack)
+            require((dest / "edge-generation").is_file(), "MCP changes require a current host deployment")
+            doc = manifest(json.loads((dest / "deployment.json").read_text()))
+            former = stack.cfg["MCP_ENABLED"]
+
+            def configure(value):
+                stack.cfg["MCP_ENABLED"] = value
+                stack.write_config(dest)
+                stack.bind(dest, doc)
+                stack.compose(dest, ["up", "-d", "--pull", "never", "--force-recreate", "reader"])
+                stack.switch_nginx(dest / "nginx.conf")
+                stack.ready()
+
+            try:
+                configure(args.enabled)
+                atomic(self.root / ".env", encode(stack.cfg), 0o600)
+            except (OSError, ValueError, subprocess.TimeoutExpired):
+                configure(former)
+                raise
+            return {"state": "CONFIGURED", "mcp": args.enabled == "true"}
         if args.action == "rollback":
             self.check_window(stack)
             require(old.get("previous"), "no previous release to restore")
@@ -295,6 +449,8 @@ class Install:
             stack.wait_tls(current)
             return {"state": "RELOADED", "tls": current}
         require(args.action == "_job", "unknown operation")
+        if args.job == "monitor":
+            return self.monitor(stack, dest)
         common = ["--config", "/configuration/lab.yaml"]
         if args.job == "intake":
             lines = json.loads(stack.oneoff(dest, ["ingest", *common, "--all-files"], kind="observer"))
@@ -323,8 +479,20 @@ def main():
         prep.add_argument("--" + flag)
     prep.add_argument("--owner-fd", type=int)
     prep.add_argument("--readonly-fd", type=int)
-    for action in ("doctor", "install", "status", "logs", "rollback", "backup", "tls-reload"):
+    for action in ("doctor", "install", "status", "logs", "rollback", "backup", "tls-reload", "indexnow-off"):
         sub.add_parser(action)
+    for action in ("window-prepare", "admit", "open", "close", "freeze"):
+        window = sub.add_parser(action)
+        if action != "close":
+            window.add_argument("--window", required=True)
+        window.add_argument("--fixture-at", help=argparse.SUPPRESS)
+        if action == "window-prepare":
+            window.add_argument("--fixture-registry", help=argparse.SUPPRESS)
+        if action == "admit":
+            window.add_argument("--evidence", required=True)
+        if action == "open":
+            window.add_argument("--approval", required=True)
+    sub.add_parser("set-mcp").add_argument("--enabled", choices=("true", "false"), required=True)
     upd = sub.add_parser("update")
     upd.add_argument("--check", action="store_true")
     upd.add_argument("--version", default="latest")
@@ -332,7 +500,7 @@ def main():
     restore = sub.add_parser("restore")
     restore.add_argument("--archive", required=True)
     restore.add_argument("--name", required=True)
-    sub.add_parser("_job").add_argument("job", choices=("intake", "daily"))
+    sub.add_parser("_job").add_argument("job", choices=JOBS)
     args = parser.parse_args()
     try:
         print(json.dumps(Install(args).run()))

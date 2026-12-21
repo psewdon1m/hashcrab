@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hashcrab/hashcrab/internal/audit"
 	"github.com/hashcrab/hashcrab/internal/classify"
 	"github.com/hashcrab/hashcrab/internal/config"
 )
@@ -159,6 +160,11 @@ func Calculate(c Cells, providers int, valid bool) (Coverage, error) {
 }
 
 func ImportWindow(ctx context.Context, db *sql.DB, cfg config.Config, root, id string) error {
+	return ImportWindowWithRegistry(ctx, db, cfg, root, id, nil)
+}
+
+// ImportWindowWithRegistry pins the reviewed window and the fetched snapshot in one transaction.
+func ImportWindowWithRegistry(ctx context.Context, db *sql.DB, cfg config.Config, root, id string, update *classify.RegistryUpdate) error {
 	if id == "" || len(id) > 80 {
 		return errors.New("explicit local window identifier required")
 	}
@@ -189,6 +195,16 @@ func ImportWindow(ctx context.Context, db *sql.DB, cfg config.Config, root, id s
 	if err = classify.SeedRegistryTx(ctx, tx, cfg.Registry); err != nil {
 		return err
 	}
+	if update != nil {
+		if _, err = ActiveRegistryBinding(ctx, tx); err == nil {
+			return errors.New("registry cannot be activated during an observation")
+		} else if !errors.Is(err, sql.ErrNoRows) {
+			return err
+		}
+		if _, err = update.Apply(ctx, tx, true); err != nil {
+			return err
+		}
+	}
 	var registry, registryHash string
 	if err = tx.QueryRowContext(ctx, "SELECT version,source_set_hash FROM registry_versions WHERE status='ACTIVE' ORDER BY activated_at DESC LIMIT 1").Scan(&registry, &registryHash); err != nil {
 		return err
@@ -210,8 +226,21 @@ func ImportWindow(ctx context.Context, db *sql.DB, cfg config.Config, root, id s
 		if err != nil {
 			return err
 		}
-		if w.Manifest.Hash != m.Hash || w.Registry != registry || w.RegistryHash != registryHash || w.Classifier != classify.Version {
+		if w.Manifest.Hash != m.Hash || w.Classifier != classify.Version {
 			return errors.New("window is bound to a different release or registry")
+		}
+		if w.Registry != registry || w.RegistryHash != registryHash {
+			if update == nil || w.State != "LOCAL_PLANNED" || w.Admission != "" {
+				return errors.New("window is bound to a different release or registry")
+			}
+			if _, err = tx.ExecContext(ctx, `UPDATE twins_windows SET registry_version=?,registry_hash=? WHERE id=?`, registry, registryHash, id); err != nil {
+				return err
+			}
+			if err = audit.Record(ctx, tx, audit.Event{Action: "twins_registry_prepared", ActorType: "operator", ActorID: "local-cli",
+				TargetType: "twins_window", TargetID: id, Summary: "Pinned freshly fetched registry before admission",
+				Context: map[string]any{"previousRegistry": w.Registry, "previousSourceHash": w.RegistryHash, "registry": registry, "sourceHash": registryHash}}); err != nil {
+				return err
+			}
 		}
 		return tx.Commit()
 	}

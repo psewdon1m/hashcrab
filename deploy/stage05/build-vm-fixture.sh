@@ -30,3 +30,4 @@ for spec in "kit:v0.0.2" "reference:v0.0.1"; do
     cp "$work/bundles/$version/deployment.json" "$work/$target/"
 done
 cp deploy/stage05/{fixture,guest-registry}.sh deploy/stage05/load.py "$work/scripts/"
+cp deploy/stage05/{recovery,isolation,monitor}-fixture.py "$work/scripts/"
