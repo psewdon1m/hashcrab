@@ -20,11 +20,28 @@ func TestCapturedHTTPSFixture(t *testing.T) {
 	}
 	// The SDK scripts are referenced relative to the project root.
 	t.Chdir("../..")
-	observed, err := probeEdge(cfg, filepath.Join(kit, "release-a"), "nginx:1.28-alpine", t.TempDir(), filepath.Join(kit, "archive-unpacked"), false)
+	observed, err := probeEdge(cfg, filepath.Join(kit, "release-a"), "nginx:1.28-alpine", t.TempDir(), filepath.Join(kit, "archive-unpacked"), false, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Logf("replayed HTTPS with intake=%+v and costs=%+v", observed.Intake, observed.Costs)
+}
+
+func TestEdgeHTTPSStartup(t *testing.T) {
+	if os.Getenv("HASHCRAB_TWINS_EDGE_STARTUP") != "1" {
+		t.Skip("test requires a local Docker Nginx image")
+	}
+	cfg, err := config.Load("../../config/lab.twins.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := filepath.Join(t.TempDir(), "published")
+	if _, err = twins.Generate(cfg, root); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = probeEdge(cfg, root, "nginx:1.28-alpine", "", "", false, true); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestArchiveReplayFixture(t *testing.T) {

@@ -50,10 +50,10 @@ type EdgeResult struct {
 }
 
 func edge(cfg config.Config, root, image, browserOut, bundle string) (EdgeResult, error) {
-	return probeEdge(cfg, root, image, browserOut, bundle, true)
+	return probeEdge(cfg, root, image, browserOut, bundle, true, false)
 }
 
-func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBrowser bool) (EdgeResult, error) {
+func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBrowser, readinessOnly bool) (EdgeResult, error) {
 	out := EdgeResult{}
 	manifest, err := twins.ReadManifest(root)
 	if err != nil {
@@ -79,6 +79,7 @@ func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBro
 	if err != nil {
 		return out, err
 	}
+	data = bytes.Replace(data, []byte("error_log /dev/null crit;"), []byte("error_log /dev/stderr notice;"), 1)
 	if err = os.WriteFile(filepath.Join(temp, "nginx.conf"), data, 0644); err != nil {
 		return out, err
 	}
@@ -109,20 +110,6 @@ func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBro
 	if err != nil {
 		return out, err
 	}
-	var reachable bool
-	for range 50 {
-		c, e := net.DialTimeout("tcp", addr, 200*time.Millisecond)
-		if e == nil {
-			c.Close()
-			reachable = true
-			break
-		}
-		time.Sleep(time.Millisecond * 50)
-	}
-	if !reachable {
-		_, err = command("", "docker", append(append([]string{"run", "--pull", "never", "--rm", "--network", "none"}, fixtureDockerUser()...), "--mount", "type=bind,source="+temp+",target=/probe", "--entrypoint", "nginx", image, "-t", "-c", "/probe/nginx.conf")...)
-		return out, fmt.Errorf("nginx startup failed: %v", err)
-	}
 	dial := net.Dialer{}
 	tr := &http.Transport{DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
 		return dial.DialContext(ctx, network, addr)
@@ -147,6 +134,29 @@ func probeEdge(cfg config.Config, root, image, browserOut, bundle string, runBro
 		data, err := io.ReadAll(io.LimitReader(response.Body, 8<<20))
 		response.Body.Close()
 		return response, data, err
+	}
+	// A published Docker port can accept a TCP connection before its TLS upstream is ready.
+	first := manifest.Routes[0]
+	deadline := time.Now().Add(35 * time.Second)
+	for {
+		response, body, startupErr := get(first.Host, first.Path, "GET", "", nil)
+		if startupErr == nil && response.StatusCode == http.StatusOK && twins.Digest(body) == manifest.Files[first.File] {
+			break
+		}
+		if time.Now().After(deadline) {
+			state := 0
+			if response != nil {
+				state = response.StatusCode
+			}
+			logs, _ := command("", "docker", "logs", "--tail", "20", id)
+			return out, fmt.Errorf("nginx TLS readiness failed (status %d): %v\n%s", state, startupErr,
+				strings.ReplaceAll(logs, marker, "[redacted]"))
+		}
+		tr.CloseIdleConnections()
+		time.Sleep(200 * time.Millisecond)
+	}
+	if readinessOnly {
+		return out, nil
 	}
 	v1, v0 := "", ""
 	for _, role := range manifest.Hosts {

@@ -23,6 +23,12 @@ jobs:
           test -z "$(gofmt -l .)"
       - name: Static checks
         run: go vet ./...
+      - name: HTTPS fixture readiness
+        env:
+          HASHCRAB_TWINS_EDGE_STARTUP: '1'
+        run: |
+          docker pull nginx:1.28-alpine
+          go test -mod=readonly -v ./cmd/stage04-check -run '^TestEdgeHTTPSStartup$'
       - name: Unit and integration tests
         run: go test -race -count=1 ./...
       - name: Build
