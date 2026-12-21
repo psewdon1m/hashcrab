@@ -1,7 +1,9 @@
 package events
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -51,6 +53,35 @@ func TestParseRawRejectsNonUTCAndOversize(t *testing.T) {
 	}
 	if _, err := ParseRaw([]byte(strings.Repeat("x", 10)), 5); err == nil {
 		t.Fatal("expected size error")
+	}
+}
+
+func TestZonedTwinsHostEventNormalizesClockWithoutChangingPayloadIdentity(t *testing.T) {
+	event := validEvent()
+	event.Schema = ZonedTwinsSchema
+	event.OriginPolicyVersion = "twins-origin.v1"
+	event.EdgePolicyVersion = "twins-bot-policy.v1"
+	event.Timestamp = "2027-01-15T01:13:00.125+03:00"
+	line, err := json.Marshal(event)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parsed, err := ParseRaw(line, 65536)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if parsed.Event.Timestamp != "2027-01-14T22:13:00.125Z" || parsed.Timestamp.Location().String() != "UTC" ||
+		parsed.PayloadHash != fmt.Sprintf("%x", sha256.Sum256(line)) {
+		t.Fatalf("unexpected canonical clock or source identity: %+v", parsed)
+	}
+	event.Timestamp = "2027-01-15T01:13:00+16:00"
+	if err = event.Validate(); err == nil || !strings.Contains(err.Error(), "UTC") {
+		t.Fatalf("offset outside civil timezone range was accepted: %v", err)
+	}
+	event.Timestamp = "2027-01-15T01:13:00+03:00"
+	event.OriginPolicyVersion = "origin.v1"
+	if err = event.Validate(); err == nil || !strings.Contains(err.Error(), "UNSUPPORTED_SCHEMA") {
+		t.Fatalf("a different origin policy was accepted: %v", err)
 	}
 }
 

@@ -36,7 +36,7 @@ def package(args):
     files["hashcrab"] = args.binary
     names = []
     tarname = "hashcrab-install.tar.gz"
-    with (folder / tarname).open("wb") as raw, gzip.GzipFile(fileobj=raw, filename="", mtime=epoch) as gzipfile:
+    with (folder / tarname).open("wb") as raw, gzip.GzipFile(fileobj=raw, filename="", mode="wb", mtime=epoch) as gzipfile:
         with tarfile.open(fileobj=gzipfile, mode="w") as bundle:
             for name, path in sorted(files.items()):
                 item = tarfile.TarInfo(name)

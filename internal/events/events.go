@@ -15,6 +15,7 @@ import (
 )
 
 const RawSchema = "edge_raw_event.v1"
+const ZonedTwinsSchema = "edge_raw_event.twins.v2"
 
 var validRouteClasses = map[string]bool{
 	"content_html": true, "content_markdown": true, "content_json": true,
@@ -87,6 +88,10 @@ func ParseRaw(line []byte, maxBytes int) (Parsed, error) {
 		return Parsed{}, err
 	}
 	ts, _ := time.Parse(time.RFC3339Nano, event.Timestamp)
+	ts = ts.UTC()
+	if event.Schema == ZonedTwinsSchema {
+		event.Timestamp = ts.Format(time.RFC3339Nano)
+	}
 	if event.RequestTimeSeconds > 0 {
 		event.LatencyMS = int64(event.RequestTimeSeconds*1000 + 0.5)
 	}
@@ -96,7 +101,8 @@ func ParseRaw(line []byte, maxBytes int) (Parsed, error) {
 }
 
 func (e RawEdgeEvent) Validate() error {
-	if e.Schema != RawSchema {
+	zonedTwins := e.Schema == ZonedTwinsSchema && e.OriginPolicyVersion == "twins-origin.v1" && e.EdgePolicyVersion == "twins-bot-policy.v1"
+	if e.Schema != RawSchema && !zonedTwins {
 		return fmt.Errorf("UNSUPPORTED_SCHEMA: %q", e.Schema)
 	}
 	for name, value := range map[string]string{
@@ -117,7 +123,7 @@ func (e RawEdgeEvent) Validate() error {
 	}
 	ts, err := time.Parse(time.RFC3339Nano, e.Timestamp)
 	_, offset := ts.Zone()
-	if err != nil || offset != 0 {
+	if err != nil || !zonedTwins && offset != 0 || zonedTwins && (offset < -14*3600 || offset > 14*3600) {
 		return errors.New("INVALID_TIMESTAMP_UTC")
 	}
 	if net.ParseIP(e.SourceIP) == nil {

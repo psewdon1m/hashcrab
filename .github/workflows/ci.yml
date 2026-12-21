@@ -73,3 +73,28 @@ jobs:
             ${{ runner.temp }}/stage04-evidence/
             ${{ runner.temp }}/stage05-images/
           if-no-files-found: error
+
+  deployment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build a local A/B deployment fixture
+        run: bash deploy/stage05/build-vm-fixture.sh "$RUNNER_TEMP/ubuntu-suite" "$GITHUB_RUN_ID"
+      - name: Ubuntu installation, rollback, restore and bounded OS load
+        run: |
+          kit="$RUNNER_TEMP/ubuntu-suite"
+          bash deploy/stage05/vm-smoke.sh "$kit/kit" "$kit/scripts" "$RUNNER_TEMP/bounded-evidence" "$kit/reference" "$kit/images"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bounded-ubuntu-evidence
+          path: ${{ runner.temp }}/bounded-evidence/

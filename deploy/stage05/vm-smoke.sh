@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Use on GitHub-hosted Ubuntu with KVM and an already verified candidate kit.
 set -euo pipefail
-[[ $# == 4 ]] || { printf '%s\n' 'usage: vm-smoke.sh KIT SCRIPTS EVIDENCE REFERENCE_KIT' >&2; exit 64; }
+[[ $# == 4 || $# == 5 ]] || { printf '%s\n' 'usage: vm-smoke.sh KIT SCRIPTS EVIDENCE REFERENCE_KIT [LOCAL_IMAGES]' >&2; exit 64; }
 kit=$(realpath -e "$1")
 scripts=$(realpath -e "$2")
 out=$(realpath -m "$3")
 reference=$(realpath -e "$4")
+local_images=${5:-}
 mkdir -p "$out"
 work=$(mktemp -d)
 pid="$work/guest.pid"
@@ -13,7 +14,13 @@ cleanup() {
     if test -s "$pid"; then sudo kill "$(cat "$pid")" || true; fi
 }
 trap cleanup EXIT
-test -c /dev/kvm
+if [[ -c /dev/kvm ]]; then
+    acceleration=(-accel kvm -cpu host)
+    printf '%s\n' kvm > "$out/acceleration.txt"
+else
+    acceleration=(-accel tcg,thread=multi -cpu max)
+    printf '%s\n' tcg > "$out/acceleration.txt"
+fi
 sudo apt-get update -qq
 sudo apt-get install -y -qq qemu-system-x86 qemu-utils cloud-image-utils
 base=https://cloud-images.ubuntu.com/noble/current
@@ -44,7 +51,7 @@ swap:
 EOF
 printf '%s\n' 'instance-id: hashcrab-stage05-ci' 'local-hostname: hashcrab-stage05-ci' > "$work/meta-data"
 cloud-localds "$work/seed.img" "$work/user-data" "$work/meta-data"
-sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 2048 -display none \
+sudo qemu-system-x86_64 "${acceleration[@]}" -smp 2 -m 2048 -display none \
     -drive "file=$work/vm.qcow2,if=virtio,format=qcow2" -drive "file=$work/seed.img,if=virtio,format=raw" \
     -netdev user,id=net,hostfwd=tcp:127.0.0.1:22251-:22 -device virtio-net-pci,netdev=net \
     -serial "file:$work/serial.txt" -pidfile "$pid" -daemonize
@@ -56,11 +63,17 @@ for attempt in $(seq 1 80); do
 done
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'cloud-init status --wait && sudo apt-get update -qq && sudo apt-get install -y -qq docker.io docker-compose-v2 nginx jq && sudo apt-get clean'
 scp "${opts[@]}" -P 22251 -r "$kit" "$scripts" "$reference" ubuntu@127.0.0.1:/home/ubuntu/
-if [[ -n ${GHCR_READ_TOKEN:-} ]]; then
+if [[ -n $local_images ]]; then
+    scp "${opts[@]}" -P 22251 -r "$local_images" ubuntu@127.0.0.1:/home/ubuntu/
+    ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 sudo bash /home/ubuntu/scripts/guest-registry.sh
+elif [[ -n ${GHCR_READ_TOKEN:-} ]]; then
     printf '%s' "$GHCR_READ_TOKEN" | ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 \
         sudo docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
 fi
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'mkdir -p result && sudo bash scripts/fixture.sh kit result /home/ubuntu/reference'
+if [[ -n $local_images ]]; then
+    ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 sudo docker stop hashcrab-fixture-registry
+fi
 ssh "${opts[@]}" -p 22251 ubuntu@127.0.0.1 'set -eu
     root=/srv/hashcrab-stage05-fixture
     before=$(sudo sha256sum "$root/active.json")

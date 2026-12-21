@@ -33,6 +33,12 @@ def commands(*args):
     return subprocess.check_output([str(a) for a in args], text=True)
 
 
+def running_containers():
+    names = commands("docker", "ps", "-q", "--filter", "label=com.docker.compose.project=hashcrab").split()
+    return {item["Id"]: item["State"] | {"restartCount": item["RestartCount"]}
+            for name in names for item in json.loads(commands("docker", "inspect", name))}
+
+
 def percentile(values, fraction):
     return round(sorted(values)[math.ceil(len(values) * fraction)-1], 2)
 
@@ -56,6 +62,10 @@ def execute():
         raise ValueError("guest must meet full operating system resource budget")
     commands(ROOT / "deploy.sh", "_job", "intake")
     start_facts = debounced_facts()
+    previous = json.loads((ROOT / "active.json").read_text()).get("previous")
+    if not previous or not (ROOT / "releases" / previous / "deployment.json").is_file():
+        raise ValueError("the previous immutable release must remain available during the load")
+    initial_containers = running_containers()
     path = ROOT / "private/observation.db"
     journals = ROOT / "edge"
     old_log_bytes = sum(f.stat().st_size for f in journals.glob("*.ndjson*"))
@@ -94,9 +104,7 @@ def execute():
     commands(ROOT / "deploy.sh", "backup")
     delta = debounced_facts() - start_facts
     groups = {role: [n for group, _, n in timings if role == group] for role in sorted({r for r, _, _ in timings})}
-    containers = commands("docker", "ps", "-q", "--filter", "label=com.docker.compose.project=hashcrab").split()
-    states = [x["State"] | {"restartCount": x["RestartCount"]}
-              for name in containers for x in json.loads(commands("docker", "inspect", name))]
+    states = running_containers()
     statuses = collections.Counter(status for _, status, _ in timings)
     free = shutil.disk_usage(ROOT).free
     ending = [int(x) for x in Path("/proc/stat").read_text().splitlines()[0].split()[1:]]
@@ -105,7 +113,9 @@ def execute():
     backup_dir = ROOT / "private/backups"
     new_db = path.stat().st_size
     valid = (total == 4500 and len(groups["v1"]) == len(groups["v0"]) and statuses == {200: total} and expected == delta
-             and len(states) == 2 and all(s["Running"] and not s["OOMKilled"] and s["restartCount"] == 0 for s in states)
+             and len(states) == 2 and states.keys() == initial_containers.keys()
+             and all(s["Running"] and not s["OOMKilled"] and s["restartCount"] == initial_containers[key]["restartCount"]
+                     for key, s in states.items())
              and free >= disk.total / 5 and time.monotonic()-stopped <= 120)
     evidence = dict(requests=total, seconds=900, status=dict(statuses), counts={k: len(v) for k, v in groups.items()},
                     latencyMS={k: [percentile(v, q) for q in (.5,.95,.99)] for k,v in groups.items()},
@@ -116,7 +126,7 @@ def execute():
                          if Path(str(path)+"-wal").exists() else 0), rawGrowth=growth,
                     backupBytes=sum(f.stat().st_size for f in backup_dir.glob("*.zip")),
                     days28LinearBytes=(new_db-old_db+growth)*96*28, days90LinearBytes=(new_db-old_db+growth)*96*90,
-                    rotationVerified=json.loads(rotations)["backup"], success=valid)
+                    rotationVerified=json.loads(rotations)["backup"], previousRelease=previous, success=valid)
     (out / "resource-load.json").write_text(json.dumps(evidence, indent=2)+"\n")
     return 0 if valid else 1
 

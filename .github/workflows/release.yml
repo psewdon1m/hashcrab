@@ -79,7 +79,7 @@ jobs:
             --evidence image-evidence/app-sbom.json --evidence image-evidence/reader-sbom.json \
             --evidence image-evidence/app-provenance.json --evidence image-evidence/reader-provenance.json
           mkdir scripts
-          cp deploy/stage05/{fixture,promotion,registry-access,vm-smoke}.sh deploy/stage05/load.py scripts/
+          cp deploy/stage05/{fixture,promotion,registry-access}.sh scripts/
           python3 deploy/stage05/package.py --version v0.0.1 --revision "$GITHUB_SHA" --ci-run "$CI_RUN" \
             --app "$(jq -er '."containerimage.digest"' image-evidence/app-reference.json | cut -d: -f2)" \
             --reader "$(jq -er '."containerimage.digest"' image-evidence/reader-reference.json | cut -d: -f2)" \
@@ -128,34 +128,8 @@ jobs:
           name: clean-candidate-evidence
           path: candidate-evidence/
 
-  bounded-ubuntu:
-    needs: clean-candidate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 70
-    permissions:
-      contents: read
-      packages: read
-    env:
-      GHCR_READ_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: exact-candidate
-      - run: |
-          mkdir kit reference
-          tar -xzf artifacts/hashcrab-install.tar.gz -C kit
-          cp artifacts/deployment.json kit/
-          tar -xzf compatibility/hashcrab-install.tar.gz -C reference
-          cp compatibility/deployment.json reference/
-          bash scripts/vm-smoke.sh kit scripts bounded-evidence reference
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: bounded-ubuntu-evidence
-          path: bounded-evidence/
-
   promote:
-    needs: bounded-ubuntu
+    needs: clean-candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:

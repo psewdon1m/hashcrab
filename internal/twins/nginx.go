@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/hashcrab/hashcrab/internal/config"
+	"github.com/hashcrab/hashcrab/internal/events"
 )
 
 var safeNginxPath = regexp.MustCompile(`^/[a-zA-Z0-9_./-]+$`)
@@ -235,6 +236,10 @@ http {
 	}
 	if !host.HTTPInclude {
 		b.WriteString("}\n")
+	}
+	if host.CertificateDir != "" {
+		return bytes.Replace(b.Bytes(), []byte(`"schema":"`+events.RawSchema+`"`),
+			[]byte(`"schema":"`+events.ZonedTwinsSchema+`"`), 1), nil
 	}
 	return b.Bytes(), nil
 }

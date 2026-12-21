@@ -291,7 +291,7 @@ class Install:
             current = tls_set(stack.cfg)
             stack.nginx_test()
             command(["systemctl", "reload", "nginx"])
-            stack.ready()
+            stack.wait_tls(current)
             return {"state": "RELOADED", "tls": current}
         require(args.action == "_job", "unknown operation")
         common = ["--config", "/configuration/lab.yaml"]

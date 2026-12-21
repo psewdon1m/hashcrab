@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hashcrab.invalid/edge_raw_event.twins.v2.schema.json",
+  "title": "HashCrab installed twins edge event v2",
+  "type": "object",
+  "required": [
+    "schema",
+    "requestId",
+    "timestamp",
+    "siteId",
+    "hostname",
+    "method",
+    "httpVersion",
+    "path",
+    "routeClass",
+    "representation",
+    "status",
+    "responseBytes",
+    "userAgent",
+    "sourceIp",
+    "trafficOrigin",
+    "originReason",
+    "originPolicyVersion",
+    "edgePolicyVersion",
+    "contentSnapshotVersion"
+  ],
+  "properties": {
+    "schema": {
+      "const": "edge_raw_event.twins.v2"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|[+-](0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)$"
+    },
+    "siteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hostname": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "enum": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ]
+    },
+    "httpVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^/",
+      "maxLength": 4096
+    },
+    "routeClass": {
+      "enum": [
+        "content_html",
+        "content_markdown",
+        "content_json",
+        "evidence_api",
+        "c4c_manifest",
+        "c4c_offer",
+        "c4c_proof",
+        "c4c_grant",
+        "discovery_robots",
+        "discovery_sitemap",
+        "discovery_feed",
+        "discovery_llms",
+        "asset",
+        "probe",
+        "health",
+        "admin",
+        "unknown",
+        "public_mcp",
+        "public_search",
+        "public_evidence",
+        "public_openapi",
+        "indexnow_key"
+      ]
+    },
+    "representation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "responseBytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "latencyMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requestTimeSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "userAgent": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "sourceIp": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 45
+    },
+    "trafficOrigin": {
+      "enum": [
+        "external",
+        "internal",
+        "synthetic"
+      ]
+    },
+    "originReason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "originPolicyVersion": {
+      "const": "twins-origin.v1"
+    },
+    "pageId": {
+      "type": "string"
+    },
+    "experimentId": {
+      "type": "string"
+    },
+    "treatmentId": {
+      "enum": [
+        "",
+        "base",
+        "machine",
+        "gateway"
+      ]
+    },
+    "edgePolicyVersion": {
+      "const": "twins-bot-policy.v1"
+    },
+    "contentSnapshotVersion": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "latencyMs"
+      ]
+    },
+    {
+      "required": [
+        "requestTimeSeconds"
+      ]
+    }
+  ],
+  "additionalProperties": true
+}

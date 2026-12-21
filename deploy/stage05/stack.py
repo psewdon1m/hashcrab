@@ -1,9 +1,11 @@
 """Host Nginx, immutable containers and persistent storage bindings."""
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import socket
+import ssl
 import time
 
 from host import NGINX, MARK, atomic, command, encode, output, ROLES, tls_set
@@ -215,6 +217,26 @@ class Stack:
                 pass
             time.sleep(1)
         raise ValueError(f"HTTPS panel or isolated reader did not become ready on port {port}")
+
+    def wait_tls(self, expected):
+        context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
+        deadline = time.monotonic() + 30
+        last = []
+        while time.monotonic() < deadline:
+            last = []
+            for host, fingerprint in expected.items():
+                try:
+                    address = ("127.0.0.1", int(self.cfg["NGINX_PORT"]))
+                    with socket.create_connection(address, timeout=2) as connection:
+                        with context.wrap_socket(connection, server_hostname=host) as secure:
+                            if hashlib.sha256(secure.getpeercert(binary_form=True)).hexdigest() != fingerprint:
+                                last.append(host)
+                except OSError:
+                    last.append(host)
+            if not last:
+                return
+            time.sleep(0.5)
+        raise ValueError("Nginx has not applied the verified certificate for " + ", ".join(last))
 
     def check_running(self, directory, ids):
         for role, target in ids.items():
