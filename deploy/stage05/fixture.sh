@@ -41,6 +41,21 @@ request() {
 owner=$(openssl rand -base64 24)
 visitor=$(openssl rand -base64 24)
 runner=("$kit/deploy.sh" --root "$root" --fixture)
+retry_maintenance_lock() {
+    local status attempt errors="$scratch/deploy-error"
+    for attempt in $(seq 1 45); do
+        if "$@" 2>"$errors"; then
+            cat "$errors" >&2
+            return 0
+        else
+            status=$?
+        fi
+        if ! grep -Fxq 'hashcrab-deploy: deployment or maintenance is already in progress' "$errors"; then break; fi
+        if (( attempt < 45 )); then sleep 1; fi
+    done
+    cat "$errors" >&2
+    return "$status"
+}
 published=$(date -u -d '3 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
 "${runner[@]}" prepare --zone "$zone" --published "$published" --snapshot editorial-twins.v1 \
     --tls-root "$tls/live" --tls-ca "$tls/ca.pem" --nginx-port "$port" \
@@ -65,25 +80,27 @@ if [[ $reference != "$kit" ]]; then
     common=(--config /configuration/lab.yaml --window twins-28d)
     approval=$(app_cli twins-admit "${common[@]}" --fixture-at "$published" --evidence /private/admission.json | jq -er .sha256)
     app_cli twins-open "${common[@]}" --fixture-at "$published" --approval "$approval" > "$evidence/open.json"
-    if "$root/deploy.sh" update --fixture-bundle "$kit"; then exit 1; fi
+    if retry_maintenance_lock "$root/deploy.sh" update --fixture-bundle "$kit" 2> "$scratch/observing-error"; then exit 1; fi
+    grep -Fxq 'hashcrab-deploy: active observation blocks changes to the release' "$scratch/observing-error"
     for role in climate-a climate-b; do request "$role" --fail "https://$role.$zone:$port/" >/dev/null; done
-    "$root/deploy.sh" _job intake > "$evidence/initial-intake.json"
+    retry_maintenance_lock "$root/deploy.sh" _job intake > "$evidence/initial-intake.json"
     end=$(date -u -d "@$(( $(date -u -d "$published" +%s) + 28 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)
     freeze() { app_cli twins-freeze "${common[@]}" --fixture-at "$end" | jq -er .sha256; }
     frozen=$(freeze)
 fi
 if [[ $reference != "$kit" ]]; then
-    "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update.json"
+    retry_maintenance_lock "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update.json"
     test "$(freeze)" = "$frozen"
-    "$root/deploy.sh" rollback > "$evidence/rollback.json"
+    retry_maintenance_lock "$root/deploy.sh" rollback > "$evidence/rollback.json"
     test "$(freeze)" = "$frozen"
     jq -e --slurpfile old "$evidence/install.json" '.state=="ROLLED_BACK" and .version==$old[0].version' "$evidence/rollback.json" >/dev/null
-    "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update-repeat.json"
+    retry_maintenance_lock "$root/deploy.sh" update --fixture-bundle "$kit" > "$evidence/update-repeat.json"
     test "$(freeze)" = "$frozen"
     jq -n --arg digest "$frozen" '{frozenHash:$digest,observingBlockedUpdate:true}' > "$evidence/window.json"
 fi
-"$root/deploy.sh" install > "$evidence/repeat.json"
+retry_maintenance_lock "$root/deploy.sh" install > "$evidence/repeat.json"
 jq -e '.state == "UNCHANGED"' "$evidence/repeat.json" >/dev/null
+systemctl cat hashcrab-stage05-intake.timer | grep -Fx 'OnActiveSec=60s' > "$evidence/intake-schedule.txt"
 active_before=$(sha256sum "$root/active.json")
 if flock --exclusive "$root/.lock" "$root/deploy.sh" backup; then exit 1; fi
 PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 - "$root" > "$evidence/port-conflicts.json" <<'PY'
@@ -128,11 +145,11 @@ tls_hashes() {
 }
 tls_hashes > "$evidence/tls-before.txt"
 issue "climate-a.$zone" 2
-"$root/deploy.sh" tls-reload > "$evidence/tls-reload.json"
+retry_maintenance_lock "$root/deploy.sh" tls-reload > "$evidence/tls-reload.json"
 tls_hashes > "$evidence/tls-after.txt"
 test "$(paste -d '|' "$evidence/tls-before.txt" "$evidence/tls-after.txt" | awk -F '|' '$1!=$2{print NR}')" = 3
 ln -sfn "../../archive/climate-a.$zone/privkey1.pem" "$tls/live/climate-a.$zone/privkey.pem"
-if "$root/deploy.sh" tls-reload; then exit 1; fi
+if retry_maintenance_lock "$root/deploy.sh" tls-reload; then exit 1; fi
 tls_hashes | cmp - "$evidence/tls-after.txt"
 ln -sfn "../../archive/climate-a.$zone/privkey2.pem" "$tls/live/climate-a.$zone/privkey.pem"
 for pair in "owner:$owner" "readonly:$visitor"; do
@@ -177,11 +194,11 @@ closed=$(ip netns exec hc-stage05 curl --noproxy '*' -s --max-time 5 --cacert "$
     --resolve "climate-a.$zone:$port:192.0.2.1" -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/")
 test "$closed" = 404
 jq -se 'any(.[]; .sourceIp == "192.0.2.2" and .status == 404)' "$root/edge/edge.ndjson" >/dev/null
-"$root/deploy.sh" _job intake > "$evidence/intake.json"
+retry_maintenance_lock "$root/deploy.sh" _job intake > "$evidence/intake.json"
 "$root/deploy.sh" status > "$evidence/status.json"
 jq -e '.events > 0' "$evidence/status.json" >/dev/null
-"$root/deploy.sh" backup > "$evidence/backup.json"
-"$root/deploy.sh" restore --archive "$(jq -er .backup "$evidence/backup.json")" --name clean > "$evidence/restore.json"
+retry_maintenance_lock "$root/deploy.sh" backup > "$evidence/backup.json"
+retry_maintenance_lock "$root/deploy.sh" restore --archive "$(jq -er .backup "$evidence/backup.json")" --name clean > "$evidence/restore.json"
 restore_dir="$scratch/restore"
 install -d -m 0700 -o 61123 -g 61123 "$restore_dir"
 install -m 0600 -o 61123 -g 61123 "$root/private/restore-clean.db" "$restore_dir/observation.db"
@@ -227,7 +244,7 @@ curl -fsS -b "$scratch/restore-cookies" "http://localhost:$restored_port/api/con
 docker stop "$restored_panel" >/dev/null
 printf '%s\n' 'damaged fixture' > "$root/private/backups/hashcrab-corrupt-fixture.zip"
 chown 61123:61123 "$root/private/backups/hashcrab-corrupt-fixture.zip"
-if "$root/deploy.sh" restore --archive hashcrab-corrupt-fixture.zip --name rejected; then exit 1; fi
+if retry_maintenance_lock "$root/deploy.sh" restore --archive hashcrab-corrupt-fixture.zip --name rejected; then exit 1; fi
 rm -f "$root/private/backups/hashcrab-corrupt-fixture.zip"
 printf '%s\n' '{"restoredPanel":true,"integrity":"ok","continuedIngestion":1,"replayedAdditionalEvents":0,"corruptCopyRejected":true}' > "$evidence/restore-continuity.json"
 systemctl restart docker

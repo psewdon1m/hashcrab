@@ -33,6 +33,17 @@ def commands(*args):
     return subprocess.check_output([str(a) for a in args], text=True)
 
 
+def maintenance(*args):
+    for _ in range(45):
+        result = subprocess.run([ROOT / "deploy.sh", *args], capture_output=True, text=True, check=False)
+        if result.returncode == 0:
+            return result.stdout
+        if result.stderr.strip() != "hashcrab-deploy: deployment or maintenance is already in progress":
+            raise ValueError(result.stderr.strip())
+        time.sleep(1)
+    raise TimeoutError("scheduled maintenance did not release the fixture lock")
+
+
 def running_containers():
     names = commands("docker", "ps", "-q", "--filter", "label=com.docker.compose.project=hashcrab").split()
     return {item["Id"]: item["State"] | {"restartCount": item["RestartCount"]}
@@ -60,7 +71,7 @@ def execute():
     disk = shutil.disk_usage(ROOT)
     if not 1650 * 1024 <= mem["MemTotal"] <= 2 * 1024 * 1024 or mem["SwapTotal"] != 0 or not disk.total <= 20 * 1024**3 or disk.free > 16 * 1024**3:
         raise ValueError("guest must meet full operating system resource budget")
-    commands(ROOT / "deploy.sh", "_job", "intake")
+    maintenance("_job", "intake")
     start_facts = debounced_facts()
     previous = json.loads((ROOT / "active.json").read_text()).get("previous")
     if not previous or not (ROOT / "releases" / previous / "deployment.json").is_file():
@@ -95,13 +106,13 @@ def execute():
                 samples.append(m["MemTotal"]-m["MemAvailable"])
         timings = [p.result() for p in pending]
     stopped = time.monotonic()
-    rotations = commands(ROOT / "deploy.sh", "_job", "daily")
+    rotations = maintenance("_job", "daily")
     deadline = stopped + 120
     expected = sum(role != "control" for role, _, _ in timings)
     while debounced_facts() - start_facts < expected and time.monotonic() < deadline:
-        commands(ROOT / "deploy.sh", "_job", "intake")
+        maintenance("_job", "intake")
         time.sleep(2)
-    commands(ROOT / "deploy.sh", "backup")
+    maintenance("backup")
     delta = debounced_facts() - start_facts
     groups = {role: [n for group, _, n in timings if role == group] for role in sorted({r for r, _, _ in timings})}
     states = running_containers()

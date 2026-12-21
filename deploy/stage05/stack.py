@@ -276,7 +276,8 @@ class Stack:
                 require(not p.is_symlink() and (not p.exists() or p.read_text().startswith(marker)),
                         "a periodic job already has another owner")
             atomic(unit, marker + f"[Unit]\nAfter=docker.service network-online.target\n[Service]\nType=oneshot\nExecStart={self.launcher} _job {job}\n")
-            atomic(timer, marker + f"[Timer]\nOnBootSec={interval}\nOnUnitActiveSec={interval}\n[Install]\nWantedBy=timers.target\n")
+            # Start the first interval when the timer is enabled, even on a host with long uptime.
+            atomic(timer, marker + f"[Timer]\nOnActiveSec={interval}\nOnUnitActiveSec={interval}\n[Install]\nWantedBy=timers.target\n")
         command(["systemctl", "daemon-reload"])
         command(["systemctl", "enable", "--now", "hashcrab-stage05-intake.timer", "hashcrab-stage05-daily.timer"])
 
