@@ -1,0 +1,14 @@
+{
+  "previousStable": "v0.0.3",
+  "updated": true,
+  "closedRollbackTo": "v0.0.3",
+  "registryHistory": {
+    "previousRegistry": "twins-registry.v1",
+    "previousSourceHash": "e3467eb8ffa0502ae8b5c4d041857da997d22f97017c6f5169c0eba653a15fd7",
+    "registry": "twins-registry.v1-1aaf1dfe25b5",
+    "sourceHash": "1aaf1dfe25b5ceecbbad91e5c964d92974e54b97c984ef0329132f9fe5d0eed2"
+  },
+  "windowState": "LOCAL_PLANNED",
+  "integrity": "ok",
+  "legacyRoleFilesRemoved": true
+}

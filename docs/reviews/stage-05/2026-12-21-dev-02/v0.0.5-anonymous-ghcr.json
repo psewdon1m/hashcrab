@@ -1,0 +1,51 @@
+{
+  "release": "v0.0.5",
+  "revision": "9e30f9989bfcbc96bdc5ce966eb65e202a21f799",
+  "anonymous": true,
+  "images": [
+    {
+      "role": "app",
+      "pinned": "ghcr.io/psewdon1m/hashcrab@sha256:5f91992ab2f9fa17be78780a0d48438cc406ddf0f681cdc5deeddd40a9f65a32",
+      "digestPulled": true,
+      "tags": [
+        {
+          "tag": "latest",
+          "digest": "sha256:5f91992ab2f9fa17be78780a0d48438cc406ddf0f681cdc5deeddd40a9f65a32",
+          "pulled": true
+        },
+        {
+          "tag": "v0.0.5",
+          "digest": "sha256:5f91992ab2f9fa17be78780a0d48438cc406ddf0f681cdc5deeddd40a9f65a32",
+          "pulled": true
+        },
+        {
+          "tag": "sha-9e30f9989bfcbc96bdc5ce966eb65e202a21f799",
+          "digest": "sha256:5f91992ab2f9fa17be78780a0d48438cc406ddf0f681cdc5deeddd40a9f65a32",
+          "pulled": true
+        }
+      ]
+    },
+    {
+      "role": "reader",
+      "pinned": "ghcr.io/psewdon1m/hashcrab-reader@sha256:fa741edf13ef50b3bed35cd302cc72ecd528de5fd3f2626a4395d2673fbce295",
+      "digestPulled": true,
+      "tags": [
+        {
+          "tag": "latest",
+          "digest": "sha256:fa741edf13ef50b3bed35cd302cc72ecd528de5fd3f2626a4395d2673fbce295",
+          "pulled": true
+        },
+        {
+          "tag": "v0.0.5",
+          "digest": "sha256:fa741edf13ef50b3bed35cd302cc72ecd528de5fd3f2626a4395d2673fbce295",
+          "pulled": true
+        },
+        {
+          "tag": "sha-9e30f9989bfcbc96bdc5ce966eb65e202a21f799",
+          "digest": "sha256:fa741edf13ef50b3bed35cd302cc72ecd528de5fd3f2626a4395d2673fbce295",
+          "pulled": true
+        }
+      ]
+    }
+  ]
+}

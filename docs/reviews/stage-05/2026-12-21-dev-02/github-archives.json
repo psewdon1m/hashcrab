@@ -1,0 +1,58 @@
+[
+  {
+    "job": "verify",
+    "run": 50893997538,
+    "id": 17479088707,
+    "name": "verified-ci-evidence",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50893997538/artifacts/17479088707",
+    "sha256": "abcea35ca2e8fe8f020f46bc8ab26f7ba8c44e41e4ffb43e50ff904042cdb6c2"
+  },
+  {
+    "job": "deployment",
+    "run": 50893997538,
+    "id": 17478727978,
+    "name": "bounded-ubuntu-evidence",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50893997538/artifacts/17478727978",
+    "sha256": "76f3ddb5eb613200ecb89660d04181dac61ff570c730149c63287f9b3802d276"
+  },
+  {
+    "job": "build",
+    "run": 50897843545,
+    "id": 17480695043,
+    "name": "exact-candidate",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50897843545/artifacts/17480695043",
+    "sha256": "7519327590bc006e8a32ef8bc208c271a9d12747f0f81741c220992d5632e659"
+  },
+  {
+    "job": "clean-candidate (upgrade)",
+    "run": 50897843545,
+    "id": 17480033423,
+    "name": "clean-candidate-evidence-upgrade",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50897843545/artifacts/17480033423",
+    "sha256": "015c8b3dada7fe245d0b98d2e69c4c229866b672beade74a9961b281ec819a29"
+  },
+  {
+    "job": "clean-candidate (opening)",
+    "run": 50897843545,
+    "id": 17479108627,
+    "name": "clean-candidate-evidence-opening",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50897843545/artifacts/17479108627",
+    "sha256": "e322cd902d8541ef3a40d285e2e1fd58062f1ca7e4594279ecf768dc20e0b3cd"
+  },
+  {
+    "job": "promote",
+    "run": 50897843545,
+    "id": 17479048105,
+    "name": "previous-stable-pointers",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50897843545/artifacts/17479048105",
+    "sha256": "a60d79db00ce394bd6da440e1969a4bca1d03fe0b862702d50738f99a7e87b4b"
+  },
+  {
+    "job": "published",
+    "run": 50897843545,
+    "id": 17479463531,
+    "name": "published-evidence",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50897843545/artifacts/17479463531",
+    "sha256": "dac977d1abc84dd9c3c91807c753f61cdd71006e80664fa99d785eecfa7529f1"
+  }
+]

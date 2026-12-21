@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "v0.0.1",
+    "revision": "c4bbc7335f2c93385b81ce796eda5b9c7ab02ed7",
+    "listed": true,
+    "draft": false,
+    "url": "https://github.com/psewdon1m/hashcrab/releases/tag/v0.0.1",
+    "assetCount": 3
+  },
+  {
+    "tag": "v0.0.2",
+    "revision": "50de449404f426c1f7fdf23c78b056904f259312",
+    "listed": true,
+    "draft": true,
+    "url": null,
+    "assetCount": 11
+  },
+  {
+    "tag": "v0.0.3",
+    "revision": "63d46b7732be8b53b90f8ccc0531eb1f2856d8df",
+    "listed": true,
+    "draft": false,
+    "url": "https://github.com/psewdon1m/hashcrab/releases/tag/v0.0.3",
+    "assetCount": 11
+  },
+  {
+    "tag": "v0.0.4",
+    "revision": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+    "listed": true,
+    "draft": true,
+    "url": null,
+    "assetCount": 11
+  },
+  {
+    "tag": "v0.0.5",
+    "revision": "9e30f9989bfcbc96bdc5ce966eb65e202a21f799",
+    "listed": true,
+    "draft": true,
+    "url": null,
+    "assetCount": 11
+  }
+]

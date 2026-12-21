@@ -1,0 +1,41 @@
+{
+  "release": "v0.0.3",
+  "revision": "63d46b7732be8b53b90f8ccc0531eb1f2856d8df",
+  "scope": "isolated Ubuntu and reserved host names",
+  "commands": [
+    "live-check.sh",
+    "gate-check.sh",
+    "readiness-check.sh"
+  ],
+  "closedInstall": {
+    "retainedPublicFacts": 6,
+    "repeatedAdditionalFacts": 0,
+    "restoreIntegrity": "ok"
+  },
+  "observing": {
+    "state": "OBSERVING",
+    "internalStatus": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "externalStatusBefore": [
+      404,
+      404,
+      404,
+      404
+    ],
+    "externalStatusAfter": [
+      404,
+      404,
+      404,
+      404
+    ]
+  },
+  "ready": {
+    "accepted": true,
+    "v1": 200,
+    "v0": 503
+  }
+}

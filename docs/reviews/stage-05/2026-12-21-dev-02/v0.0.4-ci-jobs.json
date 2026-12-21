@@ -1,0 +1,160 @@
+{
+  "jobs": [
+    {
+      "status": "completed",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build a local A/B deployment fixture",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Ubuntu installation, rollback, restore and bounded OS load",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "id": 157060167284,
+      "conclusion": "success",
+      "name": "deployment"
+    },
+    {
+      "status": "completed",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Formatting",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Static checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "HTTPS fixture readiness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Unit and integration tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Corpus and preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Contract files",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Twins acceptance dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Twins acceptance S01 through S17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reconciliation smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stage 5 deployment contracts and Linux images",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "id": 157060167838,
+      "conclusion": "success",
+      "name": "verify"
+    }
+  ],
+  "sha": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+  "status": "completed",
+  "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50883270941",
+  "conclusion": "success",
+  "id": 50883270941
+}

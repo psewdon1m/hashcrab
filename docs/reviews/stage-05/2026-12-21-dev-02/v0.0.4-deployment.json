@@ -1,0 +1,68 @@
+{
+  "schema": "hashcrab-deployment.v1",
+  "product": "hashcrab",
+  "platform": "linux/amd64",
+  "source": "https://github.com/psewdon1m/hashcrab",
+  "version": "v0.0.4",
+  "revision": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+  "installer": 1,
+  "database": "twins-sqlite.v1",
+  "config": "baseline-config.v1",
+  "ci": "https://github.com/psewdon1m/hashcrab/actions/runs/50883270941",
+  "images": {
+    "app": "ghcr.io/psewdon1m/hashcrab@sha256:ca1c16a07ac45e1581b95c4be3bee405a3afca792a357f90bb4cde8f7006d939",
+    "reader": "ghcr.io/psewdon1m/hashcrab-reader@sha256:b81a23ab34baf94f89d688f6c0a83f63e1ebda744349c924626cadd16ed27016"
+  },
+  "assets": {
+    "hashcrab-install.tar.gz": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/hashcrab-install.tar.gz",
+      "sha256": "0108a0fc664f351a1f2b6df588b4fd593cb6b0103c45a84d593bc6681819f4f8",
+      "size": 7029848
+    },
+    "hashcrab-v0.0.4-linux-amd64.zip": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/hashcrab-v0.0.4-linux-amd64.zip",
+      "sha256": "0fb4d912356bfcbe114df88a3760b638c49ccffb1fb6421ef4e9f8de11558541",
+      "size": 7093412
+    },
+    "hashcrab-v0.0.4-linux-amd64.zip.sha256": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/hashcrab-v0.0.4-linux-amd64.zip.sha256",
+      "sha256": "1c6d9f4a3611bcd0f729450d4632e52e4277293a1c0f60313e0d916a5a9f4dfe",
+      "size": 98
+    },
+    "hashcrab-v0.0.4-manifest.json": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/hashcrab-v0.0.4-manifest.json",
+      "sha256": "73a8b7811150dc6b55caabbb9687ee7df1980481b79049c309bb23a9a616a8f9",
+      "size": 261
+    },
+    "bootstrap.sh": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/bootstrap.sh",
+      "sha256": "e4d7293bbb7b16604982474ff77d2c67b3f0706793b0d14ff5253456f22a3209",
+      "size": 9304
+    },
+    "app-sbom.json": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/app-sbom.json",
+      "sha256": "c40442764357372ab270c890dc4cb685e09463fa420acf6328eddcb36780b226",
+      "size": 23833
+    },
+    "reader-sbom.json": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/reader-sbom.json",
+      "sha256": "827440693b81e405c2b9f6d3eff2e5aa45da411883946e4ec70b86a46c37bb9a",
+      "size": 23833
+    },
+    "app-provenance.json": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/app-provenance.json",
+      "sha256": "5f22519a3d8b58825529eed03593c6458f9705f5b273571204559a880bd65f0d",
+      "size": 38004
+    },
+    "reader-provenance.json": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/reader-provenance.json",
+      "sha256": "8e62802c8f12c56153dbd84640747d0a0baf6d222b73fd1381658c8f53a52060",
+      "size": 35749
+    },
+    "SHA256SUMS": {
+      "url": "https://github.com/psewdon1m/hashcrab/releases/download/v0.0.4/SHA256SUMS",
+      "sha256": "ed5ea68d3e84c71ec549243bc4203feaa0ab5f0a402a310f2ac49362e5005418",
+      "size": 806
+    }
+  }
+}

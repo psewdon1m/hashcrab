@@ -1,0 +1,44 @@
+[
+  {
+    "job": "verify",
+    "id": 17476648861,
+    "run": 50888769876,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50888769876/artifacts/17476648861",
+    "sha256": "0d8115b2b8b07c60f45bf4d013ed9919888ea6d76b63cebb7a31ef45c3b6c243"
+  },
+  {
+    "job": "deployment",
+    "id": 17477312241,
+    "run": 50888769876,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50888769876/artifacts/17477312241",
+    "sha256": "5c2dd9f076a7fe7819ab33abcf96dd05b14d37eacc4f9ec5cfa9201422c210fe"
+  },
+  {
+    "job": "build",
+    "id": 17476513578,
+    "run": 50892779767,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/artifacts/17476513578",
+    "sha256": "732e414dd5716e737725343b497769c38500ed0f3c74be762c0a9c44c9075913"
+  },
+  {
+    "job": "clean-candidate (upgrade)",
+    "id": 17478830383,
+    "run": 50892779767,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/artifacts/17478830383",
+    "sha256": "a30ca0ee5921e8fe5071c0967eb3f2dcc184d4045bd8197fa1141499b87c46f3"
+  },
+  {
+    "job": "clean-candidate (opening)",
+    "id": 17476998420,
+    "run": 50892779767,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/artifacts/17476998420",
+    "sha256": "141a7ce4d91c504b2a8e706c34d99f3e5df867eca14481f6bbbaa3bea22d80b1"
+  },
+  {
+    "job": "promote",
+    "id": 17477547004,
+    "run": 50892779767,
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/artifacts/17477547004",
+    "sha256": "3d27864990ca8a99c4bab8da5f3247a72edde5843c9a81d17f8f7b231372e2e6"
+  }
+]

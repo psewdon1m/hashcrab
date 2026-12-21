@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "PASS": 17
+  },
+  "schema": "twins-local-acceptance.v1",
+  "vps": "VPS_PENDING"
+}

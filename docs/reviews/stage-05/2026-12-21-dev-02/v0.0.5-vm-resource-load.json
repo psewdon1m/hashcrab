@@ -1,0 +1,57 @@
+{
+  "requests": 4500,
+  "seconds": 900,
+  "status": {
+    "200": 4500
+  },
+  "counts": {
+    "control": 450,
+    "mcp": 450,
+    "v0": 1800,
+    "v1": 1800
+  },
+  "latencyMS": {
+    "control": [
+      5.39,
+      16.24,
+      18.31
+    ],
+    "mcp": [
+      5.36,
+      16.94,
+      20.29
+    ],
+    "v0": [
+      4.41,
+      15.45,
+      19.19
+    ],
+    "v1": [
+      5.06,
+      16.39,
+      19.77
+    ]
+  },
+  "peakOSMemoryKiB": 523008,
+  "cpuBusyFraction": 0.01146,
+  "startMemory": {
+    "MemTotal": 2014824,
+    "MemAvailable": 1528488,
+    "SwapTotal": 0
+  },
+  "startDiskFree": 17114914816,
+  "diskFreeAfter": 17098575872,
+  "diskTotal": 19682557952,
+  "publicFacts": 4050,
+  "expectedFacts": 4050,
+  "drainSeconds": 1.51,
+  "databaseGrowth": 5959680,
+  "walBytes": 4214792,
+  "rawGrowth": 2852748,
+  "backupBytes": 4233635,
+  "days28LinearBytes": 23687806464,
+  "days90LinearBytes": 76139377920,
+  "rotationVerified": "hashcrab-20261221T203104Z-3506f3aa.zip",
+  "previousRelease": "v0.0.1",
+  "success": true
+}

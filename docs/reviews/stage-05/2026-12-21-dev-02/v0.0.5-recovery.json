@@ -1,0 +1,10 @@
+{
+  "previousReleaseRestored": "v0.0.3",
+  "app": "sha256:625f993c755e3c3c8ee4230a8c36d02b25db0bb5597a9cf42d8cbdbe1d7fad8b",
+  "reader": "sha256:8ec6313a81cb5fc29c6b3d5b67ae06424ad3b7e91071ad23f7183ebcd083f21d",
+  "candidateDraft": true,
+  "candidateAssets": 11,
+  "recoveryRun": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/job/157096197345",
+  "failedCheck": "https://github.com/psewdon1m/hashcrab/actions/runs/50892779767/job/157095814105",
+  "failure": "invalid GitHub API token format"
+}

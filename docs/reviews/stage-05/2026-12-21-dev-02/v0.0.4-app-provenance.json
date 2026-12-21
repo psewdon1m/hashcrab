@@ -1,0 +1,940 @@
+{
+  "SLSA": {
+    "buildDefinition": {
+      "buildType": "https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md",
+      "externalParameters": {
+        "configSource": {
+          "path": "Dockerfile"
+        },
+        "request": {
+          "args": {
+            "build-arg:REVISION": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+            "build-arg:VERSION": "v0.0.4",
+            "target": "app"
+          },
+          "compatibilityVersion": 30,
+          "frontend": "dockerfile.v0",
+          "locals": [
+            {
+              "name": "context"
+            },
+            {
+              "name": "dockerfile"
+            }
+          ],
+          "root": {
+            "configSource": {
+              "path": "Dockerfile"
+            },
+            "request": {
+              "args": {
+                "build-arg:REVISION": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+                "build-arg:VERSION": "v0.0.4",
+                "target": "app",
+                "vcs:localdir:context": ".",
+                "vcs:localdir:dockerfile": ".",
+                "vcs:revision": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+                "vcs:source": "https://github.com/psewdon1m/hashcrab"
+              }
+            }
+          }
+        }
+      },
+      "internalParameters": {
+        "buildConfig": {
+          "digestMapping": {
+            "sha256:00a416f9de7844886e166258a3e5bfa0706794e48716d635bc1b4c1c3c0decef": "step5",
+            "sha256:02650bfcd6230906a7d7374cbd946afbea0b9a77a306b93a2830551259bf1a05": "step4",
+            "sha256:03dbd6f8f38cef0582ec7d94321ccdd1df175aacfa5421d7c50edebb054d0c48": "step9",
+            "sha256:151ec0f31b8d95acba58c0231bd1f0b38750f91542ec2d25c37e06c024a0877e": "step10",
+            "sha256:179a5f7575303c91abea7e22cd1ec89df4a5744d196725b5ecd5e3925d017f32": "step2",
+            "sha256:34b2c37452e0cc5c343b4ff93ac953976e44b833842aadcee55aac5b57653a9d": "step6",
+            "sha256:5461f98223ab60e5e334a1b311b75eb712f40f182d587d0c7a53afa9b783ae31": "step0",
+            "sha256:7b94c37c150fae36e4dc83c6f255624211ee1305020679a21b5e1609c48d3d74": "step1",
+            "sha256:7cc263e2d0743f6706e5979a7ead8c378daf7fc78ba01363d0d86733a74bd389": "step11",
+            "sha256:97cfec5efa3e201e1e5c387123b917e51d1cb58d368782e5b1a8a27fcf479c82": "step3",
+            "sha256:a54ec8cbb470dd44b3c924303609c41fd9ce7a8ae9411a0de0970f52d56104be": "step8",
+            "sha256:a6377926f81788e28bc91187c5ff24f219f9348abe3faa5adda0a1b6dbf04c88": "step7"
+          },
+          "llbDefinition": [
+            {
+              "id": "step0",
+              "op": {
+                "Op": {
+                  "source": {
+                    "identifier": "docker-image://docker.io/library/golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
+                  }
+                },
+                "constraints": {},
+                "platform": {
+                  "Architecture": "amd64",
+                  "OS": "linux"
+                }
+              }
+            },
+            {
+              "id": "step1",
+              "inputs": [
+                "step0:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "mkdir": {
+                            "makeParents": true,
+                            "mode": 493,
+                            "path": "/src",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": 0,
+                        "secondaryInput": -1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step2",
+              "op": {
+                "Op": {
+                  "source": {
+                    "attrs": {
+                      "local.excludepatterns": "[\"**\",\"!go.mod\",\"!go.sum\",\"!cmd\",\"!cmd/hashcrab\",\"!cmd/hashcrab/*.go\",\"cmd/hashcrab/*_test.go\",\"!internal\",\"!internal/**\",\"!internal/**/*.go\",\"!internal/store/migrations/*.sql\",\"internal/**/*_test.go\",\"!web\",\"!web/embed.go\",\"!web/static\",\"!web/static/**\",\"!web/templates\",\"!web/templates/**\",\"**/.env*\",\"**/*.pem\",\"**/*.key\",\"**/*.db*\",\"**/*.log*\",\"**/*.ndjson*\",\"**/*.local.*\"]",
+                      "local.followpaths": "[\"cmd/hashcrab\",\"go.mod\",\"go.sum\",\"internal\",\"web\"]",
+                      "local.sharedkeyhint": "context"
+                    },
+                    "identifier": "local://context"
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step3",
+              "inputs": [
+                "step1:0",
+                "step2:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/src/",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/go.mod",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": -1,
+                        "secondaryInput": 1
+                      },
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/src/",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/go.sum",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 2,
+                        "output": 0,
+                        "secondaryInput": 1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step4",
+              "inputs": [
+                "step3:0"
+              ],
+              "op": {
+                "Op": {
+                  "exec": {
+                    "meta": {
+                      "args": [
+                        "/bin/sh",
+                        "-c",
+                        "go mod download \u0026\u0026 go mod verify"
+                      ],
+                      "cwd": "/src",
+                      "env": [
+                        "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                        "GOLANG_VERSION=1.27.5",
+                        "GOTOOLCHAIN=local",
+                        "GOPATH=/go"
+                      ],
+                      "removeMountStubsRecursive": true
+                    },
+                    "mounts": [
+                      {
+                        "dest": "/"
+                      }
+                    ]
+                  }
+                },
+                "constraints": {},
+                "platform": {
+                  "Architecture": "amd64",
+                  "OS": "linux"
+                }
+              }
+            },
+            {
+              "id": "step5",
+              "inputs": [
+                "step4:0",
+                "step2:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/src/cmd/hashcrab/",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/cmd/hashcrab",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": 0,
+                        "secondaryInput": 1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step6",
+              "inputs": [
+                "step5:0",
+                "step2:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/src/internal/",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/internal",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": 0,
+                        "secondaryInput": 1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step7",
+              "inputs": [
+                "step6:0",
+                "step2:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/src/web/",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/web",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": 0,
+                        "secondaryInput": 1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step8",
+              "inputs": [
+                "step7:0"
+              ],
+              "op": {
+                "Op": {
+                  "exec": {
+                    "meta": {
+                      "args": [
+                        "/bin/sh",
+                        "-c",
+                        "test -n \"$VERSION\" \u0026\u0026 test -n \"$REVISION\" \u0026\u0026     CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -buildvcs=false -trimpath     -ldflags=\"-s -w -X main.version=$VERSION -X main.revision=$REVISION\" -o /out/hashcrab ./cmd/hashcrab"
+                      ],
+                      "cwd": "/src",
+                      "env": [
+                        "PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                        "GOLANG_VERSION=1.27.5",
+                        "GOTOOLCHAIN=local",
+                        "GOPATH=/go",
+                        "VERSION=v0.0.4",
+                        "REVISION=a40c09e16f684bb3cb31c18ad0f9d19e3aabe282"
+                      ],
+                      "removeMountStubsRecursive": true
+                    },
+                    "mounts": [
+                      {
+                        "dest": "/"
+                      }
+                    ]
+                  }
+                },
+                "constraints": {},
+                "platform": {
+                  "Architecture": "amd64",
+                  "OS": "linux"
+                }
+              }
+            },
+            {
+              "id": "step9",
+              "inputs": [
+                "step8:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/usr/bin/hashcrab",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/out/hashcrab",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": -1,
+                        "output": 0,
+                        "secondaryInput": 0
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step10",
+              "inputs": [
+                "step9:0",
+                "step8:0"
+              ],
+              "op": {
+                "Op": {
+                  "file": {
+                    "actions": [
+                      {
+                        "Action": {
+                          "copy": {
+                            "allowEmptyWildcard": true,
+                            "allowWildcard": true,
+                            "createDestPath": true,
+                            "dest": "/etc/ssl/certs/ca-certificates.crt",
+                            "dirCopyContents": true,
+                            "followSymlink": true,
+                            "mode": -1,
+                            "src": "/etc/ssl/certs/ca-certificates.crt",
+                            "timestamp": -1
+                          }
+                        },
+                        "input": 0,
+                        "output": 0,
+                        "secondaryInput": 1
+                      }
+                    ]
+                  }
+                },
+                "constraints": {}
+              }
+            },
+            {
+              "id": "step11",
+              "inputs": [
+                "step10:0"
+              ],
+              "op": {
+                "Op": {}
+              }
+            }
+          ]
+        },
+        "builderPlatform": "linux/amd64",
+        "dockerfileVersion": "1.29.0",
+        "github_actor": "psewdon1m",
+        "github_actor_id": "175032169",
+        "github_event_name": "push",
+        "github_event_payload": {
+          "after": "bb5a0b6798ef9fe6ba19501657bf22faf6318996",
+          "base_ref": null,
+          "before": "0000000000000000000000000000000000000000",
+          "commits": [],
+          "compare": "https://github.com/psewdon1m/hashcrab/compare/v0.0.4",
+          "created": true,
+          "deleted": false,
+          "forced": false,
+          "head_commit": {
+            "author": {
+              "email": "service.psewdon1m@gmail.com",
+              "name": "psewdon1m",
+              "username": "psewdon1m"
+            },
+            "committer": {
+              "email": "service.psewdon1m@gmail.com",
+              "name": "psewdon1m",
+              "username": "psewdon1m"
+            },
+            "distinct": true,
+            "id": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+            "message": "Gate twin publication and verify the full deployment boundary",
+            "timestamp": "2026-12-21T22:45:52+03:00",
+            "tree_id": "16e7773142a7df3c3c0c94a9c6e60b052803b780",
+            "url": "https://github.com/psewdon1m/hashcrab/commit/a40c09e16f684bb3cb31c18ad0f9d19e3aabe282"
+          },
+          "pusher": {
+            "email": "service.psewdon1m@gmail.com",
+            "name": "psewdon1m"
+          },
+          "ref": "refs/tags/v0.0.4",
+          "repository": {
+            "allow_forking": true,
+            "archive_url": "https://api.github.com/repos/psewdon1m/hashcrab/{archive_format}{/ref}",
+            "archived": false,
+            "assignees_url": "https://api.github.com/repos/psewdon1m/hashcrab/assignees{/user}",
+            "blobs_url": "https://api.github.com/repos/psewdon1m/hashcrab/git/blobs{/sha}",
+            "branches_url": "https://api.github.com/repos/psewdon1m/hashcrab/branches{/branch}",
+            "clone_url": "https://github.com/psewdon1m/hashcrab.git",
+            "collaborators_url": "https://api.github.com/repos/psewdon1m/hashcrab/collaborators{/collaborator}",
+            "comments_url": "https://api.github.com/repos/psewdon1m/hashcrab/comments{/number}",
+            "commits_url": "https://api.github.com/repos/psewdon1m/hashcrab/commits{/sha}",
+            "compare_url": "https://api.github.com/repos/psewdon1m/hashcrab/compare/{base}...{head}",
+            "contents_url": "https://api.github.com/repos/psewdon1m/hashcrab/contents/{+path}",
+            "contributors_url": "https://api.github.com/repos/psewdon1m/hashcrab/contributors",
+            "created_at": 1797868803,
+            "default_branch": "main",
+            "deployments_url": "https://api.github.com/repos/psewdon1m/hashcrab/deployments",
+            "description": null,
+            "disabled": false,
+            "downloads_url": "https://api.github.com/repos/psewdon1m/hashcrab/downloads",
+            "events_url": "https://api.github.com/repos/psewdon1m/hashcrab/events",
+            "fork": false,
+            "forks": 0,
+            "forks_count": 0,
+            "forks_url": "https://api.github.com/repos/psewdon1m/hashcrab/forks",
+            "full_name": "psewdon1m/hashcrab",
+            "git_commits_url": "https://api.github.com/repos/psewdon1m/hashcrab/git/commits{/sha}",
+            "git_refs_url": "https://api.github.com/repos/psewdon1m/hashcrab/git/refs{/sha}",
+            "git_tags_url": "https://api.github.com/repos/psewdon1m/hashcrab/git/tags{/sha}",
+            "git_url": "git://github.com/psewdon1m/hashcrab.git",
+            "has_discussions": false,
+            "has_downloads": true,
+            "has_issues": true,
+            "has_pages": false,
+            "has_projects": true,
+            "has_pull_requests": true,
+            "has_wiki": true,
+            "homepage": null,
+            "hooks_url": "https://api.github.com/repos/psewdon1m/hashcrab/hooks",
+            "html_url": "https://github.com/psewdon1m/hashcrab",
+            "id": 1505872684,
+            "is_template": false,
+            "issue_comment_url": "https://api.github.com/repos/psewdon1m/hashcrab/issues/comments{/number}",
+            "issue_events_url": "https://api.github.com/repos/psewdon1m/hashcrab/issues/events{/number}",
+            "issues_url": "https://api.github.com/repos/psewdon1m/hashcrab/issues{/number}",
+            "keys_url": "https://api.github.com/repos/psewdon1m/hashcrab/keys{/key_id}",
+            "labels_url": "https://api.github.com/repos/psewdon1m/hashcrab/labels{/name}",
+            "language": "Go",
+            "languages_url": "https://api.github.com/repos/psewdon1m/hashcrab/languages",
+            "license": null,
+            "master_branch": "main",
+            "merges_url": "https://api.github.com/repos/psewdon1m/hashcrab/merges",
+            "milestones_url": "https://api.github.com/repos/psewdon1m/hashcrab/milestones{/number}",
+            "mirror_url": null,
+            "name": "hashcrab",
+            "node_id": "R_kgDOWcHLLA",
+            "notifications_url": "https://api.github.com/repos/psewdon1m/hashcrab/notifications{?since,all,participating}",
+            "open_issues": 2,
+            "open_issues_count": 2,
+            "owner": {
+              "avatar_url": "https://avatars.githubusercontent.com/u/175032169?v=4",
+              "email": "service.psewdon1m@gmail.com",
+              "events_url": "https://api.github.com/users/psewdon1m/events{/privacy}",
+              "followers_url": "https://api.github.com/users/psewdon1m/followers",
+              "following_url": "https://api.github.com/users/psewdon1m/following{/other_user}",
+              "gists_url": "https://api.github.com/users/psewdon1m/gists{/gist_id}",
+              "gravatar_id": "",
+              "html_url": "https://github.com/psewdon1m",
+              "id": 175032169,
+              "login": "psewdon1m",
+              "name": "psewdon1m",
+              "node_id": "U_kgDOCm7HaQ",
+              "organizations_url": "https://api.github.com/users/psewdon1m/orgs",
+              "received_events_url": "https://api.github.com/users/psewdon1m/received_events",
+              "repos_url": "https://api.github.com/users/psewdon1m/repos",
+              "site_admin": false,
+              "starred_url": "https://api.github.com/users/psewdon1m/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/psewdon1m/subscriptions",
+              "type": "User",
+              "url": "https://api.github.com/users/psewdon1m",
+              "user_view_type": "public"
+            },
+            "private": false,
+            "pull_request_creation_policy": "all",
+            "pulls_url": "https://api.github.com/repos/psewdon1m/hashcrab/pulls{/number}",
+            "pushed_at": 1797883487,
+            "releases_url": "https://api.github.com/repos/psewdon1m/hashcrab/releases{/id}",
+            "size": 3348,
+            "ssh_url": "git@github.com:psewdon1m/hashcrab.git",
+            "stargazers": 0,
+            "stargazers_count": 0,
+            "stargazers_url": "https://api.github.com/repos/psewdon1m/hashcrab/stargazers",
+            "statuses_url": "https://api.github.com/repos/psewdon1m/hashcrab/statuses/{sha}",
+            "subscribers_url": "https://api.github.com/repos/psewdon1m/hashcrab/subscribers",
+            "subscription_url": "https://api.github.com/repos/psewdon1m/hashcrab/subscription",
+            "svn_url": "https://github.com/psewdon1m/hashcrab",
+            "tags_url": "https://api.github.com/repos/psewdon1m/hashcrab/tags",
+            "teams_url": "https://api.github.com/repos/psewdon1m/hashcrab/teams",
+            "topics": [],
+            "trees_url": "https://api.github.com/repos/psewdon1m/hashcrab/git/trees{/sha}",
+            "updated_at": "2026-12-21T16:14:23Z",
+            "url": "https://api.github.com/repos/psewdon1m/hashcrab",
+            "visibility": "public",
+            "watchers": 0,
+            "watchers_count": 0,
+            "web_commit_signoff_required": false
+          },
+          "sender": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/175032169?v=4",
+            "events_url": "https://api.github.com/users/psewdon1m/events{/privacy}",
+            "followers_url": "https://api.github.com/users/psewdon1m/followers",
+            "following_url": "https://api.github.com/users/psewdon1m/following{/other_user}",
+            "gists_url": "https://api.github.com/users/psewdon1m/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/psewdon1m",
+            "id": 175032169,
+            "login": "psewdon1m",
+            "node_id": "U_kgDOCm7HaQ",
+            "organizations_url": "https://api.github.com/users/psewdon1m/orgs",
+            "received_events_url": "https://api.github.com/users/psewdon1m/received_events",
+            "repos_url": "https://api.github.com/users/psewdon1m/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/psewdon1m/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/psewdon1m/subscriptions",
+            "type": "User",
+            "url": "https://api.github.com/users/psewdon1m",
+            "user_view_type": "public"
+          }
+        },
+        "github_job": "build",
+        "github_ref": "refs/tags/v0.0.4",
+        "github_ref_name": "v0.0.4",
+        "github_ref_protected": "false",
+        "github_ref_type": "tag",
+        "github_repository": "psewdon1m/hashcrab",
+        "github_repository_id": "1505872684",
+        "github_repository_owner": "psewdon1m",
+        "github_repository_owner_id": "175032169",
+        "github_run_attempt": "1",
+        "github_run_id": "50887458549",
+        "github_run_number": "4",
+        "github_runner_arch": "X64",
+        "github_runner_environment": "github-hosted",
+        "github_runner_image_os": "ubuntu24",
+        "github_runner_image_version": "20261129.29.1",
+        "github_runner_name": "GitHub Actions 1000002167",
+        "github_runner_os": "Linux",
+        "github_runner_tracking_id": "github_4618d40e-40da-4b26-8ed0-75b02cdba50b",
+        "github_server_url": "https://github.com",
+        "github_triggering_actor": "psewdon1m",
+        "github_workflow": "release",
+        "github_workflow_ref": "psewdon1m/hashcrab/.github/workflows/release.yml@refs/tags/v0.0.4",
+        "github_workflow_sha": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+        "targetPlatform": "linux/amd64"
+      },
+      "resolvedDependencies": [
+        {
+          "digest": {
+            "sha256": "a190379321cf51fba8c284a1834555b55e7bf58d577d574db23370461defc430"
+          },
+          "uri": "pkg:docker/docker/buildkit-syft-scanner@stable-1?platform=linux%2Famd64"
+        },
+        {
+          "digest": {
+            "sha256": "d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
+          },
+          "uri": "pkg:docker/golang@1.27-bookworm?digest=sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f\u0026platform=linux%2Famd64"
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": ""
+      },
+      "metadata": {
+        "buildkit_completeness": {
+          "request": true,
+          "resolvedDependencies": false
+        },
+        "buildkit_metadata": {
+          "layers": {
+            "step0:0": [
+              [
+                {
+                  "digest": "sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 48526379
+                },
+                {
+                  "digest": "sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 23873253
+                },
+                {
+                  "digest": "sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 64432507
+                },
+                {
+                  "digest": "sha256:95be4dd212a1ded53fe49393014f9458fa009370553f7a0eed4aa7df055ebc55",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 92758140
+                },
+                {
+                  "digest": "sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 71307713
+                },
+                {
+                  "digest": "sha256:9f2118ea6240aa9991ee11cc0aad94c98c666be58034065bbea453eef898e8ca",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 126
+                },
+                {
+                  "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 32
+                }
+              ]
+            ],
+            "step10:0": [
+              [
+                {
+                  "digest": "sha256:17c431983dafe4dabe08cadda650d17c21c09a2122e6c62cb5b70a0bb708e249",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 7033089
+                },
+                {
+                  "digest": "sha256:e3ac33ce23f7c8586ebf3e414cd539b65487dcdeeca90c81821b91463dacfb55",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 128346
+                }
+              ]
+            ],
+            "step9:0": [
+              [
+                {
+                  "digest": "sha256:17c431983dafe4dabe08cadda650d17c21c09a2122e6c62cb5b70a0bb708e249",
+                  "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+                  "size": 7033089
+                }
+              ]
+            ]
+          },
+          "source": {
+            "infos": [
+              {
+                "data": "RlJPTSBnb2xhbmc6MS4yNy1ib29rd29ybUBzaGEyNTY6ZDQyODcyODUwMTRhMGYyNjY0ZTA2MTU4YzI1NGMxOWFjNzA3YWJiZGMyMTIwZTY2Y2Y2YTViNmI2ZDI5ZWQ4ZiBBUyBidWlsZApXT1JLRElSIC9zcmMKQ09QWSBnby5tb2QgZ28uc3VtIC4vClJVTiBnbyBtb2QgZG93bmxvYWQgJiYgZ28gbW9kIHZlcmlmeQpDT1BZIGNtZC9oYXNoY3JhYi8gY21kL2hhc2hjcmFiLwpDT1BZIGludGVybmFsLyBpbnRlcm5hbC8KQ09QWSB3ZWIvIHdlYi8KQVJHIFZFUlNJT04KQVJHIFJFVklTSU9OClJVTiB0ZXN0IC1uICIkVkVSU0lPTiIgJiYgdGVzdCAtbiAiJFJFVklTSU9OIiAmJiBcCiAgICBDR09fRU5BQkxFRD0wIEdPT1M9bGludXggR09BUkNIPWFtZDY0IGdvIGJ1aWxkIC1tb2Q9cmVhZG9ubHkgLWJ1aWxkdmNzPWZhbHNlIC10cmltcGF0aCBcCiAgICAtbGRmbGFncz0iLXMgLXcgLVggbWFpbi52ZXJzaW9uPSRWRVJTSU9OIC1YIG1haW4ucmV2aXNpb249JFJFVklTSU9OIiAtbyAvb3V0L2hhc2hjcmFiIC4vY21kL2hhc2hjcmFiCgpGUk9NIHNjcmF0Y2ggQVMgYXBwCkFSRyBWRVJTSU9OCkFSRyBSRVZJU0lPTgpMQUJFTCBvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2Uuc291cmNlPSJodHRwczovL2dpdGh1Yi5jb20vcHNld2RvbjFtL2hhc2hjcmFiIiBcCiAgICAgIG9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5yZXZpc2lvbj0iJFJFVklTSU9OIiBcCiAgICAgIG9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZXJzaW9uPSIkVkVSU0lPTiIKQ09QWSAtLWZyb209YnVpbGQgL291dC9oYXNoY3JhYiAvdXNyL2Jpbi9oYXNoY3JhYgpDT1BZIC0tZnJvbT1idWlsZCAvZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IC9ldGMvc3NsL2NlcnRzL2NhLWNlcnRpZmljYXRlcy5jcnQKVVNFUiA2MTEyMzo2MTEyMwpFTlRSWVBPSU5UIFsiL3Vzci9iaW4vaGFzaGNyYWIiXQpDTUQgWyJzZXJ2ZSIsICItLWNvbmZpZyIsICIvY29uZmlndXJhdGlvbi9sYWIueWFtbCIsICItLWxpc3RlbiIsICIwLjAuMC4wOjgwODAiXQoKRlJPTSBzY3JhdGNoIEFTIHJlYWRlcgpBUkcgVkVSU0lPTgpBUkcgUkVWSVNJT04KTEFCRUwgb3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZT0iaHR0cHM6Ly9naXRodWIuY29tL3BzZXdkb24xbS9oYXNoY3JhYiIgXAogICAgICBvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UucmV2aXNpb249IiRSRVZJU0lPTiIgXAogICAgICBvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudmVyc2lvbj0iJFZFUlNJT04iCkNPUFkgLS1mcm9tPWJ1aWxkIC9vdXQvaGFzaGNyYWIgL3Vzci9iaW4vaGFzaGNyYWIKVVNFUiA2MTEyNDo2MTEyNApFTlRSWVBPSU5UIFsiL3Vzci9iaW4vaGFzaGNyYWIiLCAidHdpbnMtcmVhZGVyIl0KQ01EIFsiLS1jb25maWciLCAiL2NvbmZpZ3VyYXRpb24vcmVhZGVyLnlhbWwiLCAiLS1yb290IiwgIi9wdWJsaXNoZWQiLCAiLS1zb2NrZXQiLCAiL3NvY2tldC9yZWFkZXIuc29jayJdCg==",
+                "digestMapping": {
+                  "sha256:b4b79d99ed968f485ec803222149de7037b8f545a6e893ab50b0e2c6c92c97a1": "step1",
+                  "sha256:fab736e863a43a44e69b85c352ded6df42db7ced53649b6fb55b87db68f84613": "step0"
+                },
+                "filename": "Dockerfile",
+                "language": "Dockerfile",
+                "llbDefinition": [
+                  {
+                    "id": "step0",
+                    "op": {
+                      "Op": {
+                        "source": {
+                          "attrs": {
+                            "local.differ": "none",
+                            "local.followpaths": "[\"Dockerfile\",\"Dockerfile.dockerignore\",\"dockerfile\"]",
+                            "local.sharedkeyhint": "dockerfile"
+                          },
+                          "identifier": "local://dockerfile"
+                        }
+                      },
+                      "constraints": {}
+                    }
+                  },
+                  {
+                    "id": "step1",
+                    "inputs": [
+                      "step0:0"
+                    ],
+                    "op": {
+                      "Op": {}
+                    }
+                  }
+                ]
+              }
+            ],
+            "locations": {
+              "step0": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 1
+                        },
+                        "start": {
+                          "line": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step1": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 2
+                        },
+                        "start": {
+                          "line": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step10": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 21
+                        },
+                        "start": {
+                          "line": 21
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step2": {},
+              "step3": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 3
+                        },
+                        "start": {
+                          "line": 3
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step4": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 4
+                        },
+                        "start": {
+                          "line": 4
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step5": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 5
+                        },
+                        "start": {
+                          "line": 5
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step6": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 6
+                        },
+                        "start": {
+                          "line": 6
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step7": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 7
+                        },
+                        "start": {
+                          "line": 7
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step8": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 10
+                        },
+                        "start": {
+                          "line": 10
+                        }
+                      },
+                      {
+                        "end": {
+                          "line": 11
+                        },
+                        "start": {
+                          "line": 11
+                        }
+                      },
+                      {
+                        "end": {
+                          "line": 12
+                        },
+                        "start": {
+                          "line": 12
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "step9": {
+                "locations": [
+                  {
+                    "ranges": [
+                      {
+                        "end": {
+                          "line": 20
+                        },
+                        "start": {
+                          "line": 20
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "vcs": {
+            "localdir:context": ".",
+            "localdir:dockerfile": ".",
+            "revision": "a40c09e16f684bb3cb31c18ad0f9d19e3aabe282",
+            "source": "https://github.com/psewdon1m/hashcrab"
+          }
+        },
+        "finishedOn": "2026-12-21T20:06:07.806758694Z",
+        "invocationId": "mm2unt1gdep0yyypf2z1974m9",
+        "startedOn": "2026-12-21T20:05:22.685134966Z"
+      }
+    }
+  }
+}

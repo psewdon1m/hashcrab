@@ -1,0 +1,11 @@
+{
+  "publicHosts": 4,
+  "before": 404,
+  "during": 200,
+  "after": 404,
+  "invalidApprovalRejected": true,
+  "partialOpeningReverted": true,
+  "v1MCP": true,
+  "v0MCP": false,
+  "controlClosed": true
+}

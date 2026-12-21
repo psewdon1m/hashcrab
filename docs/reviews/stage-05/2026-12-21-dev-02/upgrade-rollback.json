@@ -1,0 +1,1 @@
+{"state": "ROLLED_BACK", "version": "v0.0.1", "revision": "694ed61bf22afb1a5d5964aafe419d43b9578a9e", "images": {"app": "ghcr.io/psewdon1m/hashcrab@sha256:444ff504dcba6144b7cb1b2386ebc4382978931c1c68040c5ed693178b29a6c4", "reader": "ghcr.io/psewdon1m/hashcrab-reader@sha256:c998654b2515630ea57d7e9e488f1713c0886fc9acee0ab0f70d06c54bc181a2"}, "previous": "v0.0.6"}
