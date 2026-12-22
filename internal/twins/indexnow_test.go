@@ -206,3 +206,43 @@ func TestIndexNowLeavesInterruptedBatchForReview(t *testing.T) {
 		t.Fatalf("retry limit yielded %q", state)
 	}
 }
+
+func TestInstalledIndexNowClaimsOneCompleteLiveBatchWithoutSending(t *testing.T) {
+	cfg, root, m := fixture(t)
+	st := testDB(t, cfg, root)
+	ctx := context.Background()
+	w, err := loadWindow(ctx, st.DB, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := w.Start.Add(time.Minute)
+	if _, err := SendIndexNowOnce(ctx, st.DB, w.ID, "fixture-key", m.Hash, now); err == nil {
+		t.Fatal("closed window was eligible to send")
+	}
+	if err := seedIndex(ctx, st.DB, w, "dry-run", now); err != nil {
+		t.Fatal(err)
+	}
+	if claim, err := claimIndexBatch(ctx, st.DB, w.ID, "live", m.Hash, now); err == nil || len(claim) != 0 {
+		t.Fatalf("dry-run rows passed the live claim: %d, %v", len(claim), err)
+	}
+	if _, err := st.DB.ExecContext(ctx, "UPDATE twins_windows SET state='OBSERVING',admission_mode='live' WHERE id=?", w.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := SendIndexNowOnce(ctx, st.DB, w.ID, "fixture-key", strings.Repeat("0", 64), now); err == nil {
+		t.Fatal("incorrect manifest was eligible to send")
+	}
+	if err := seedIndex(ctx, st.DB, w, "live", now); err != nil {
+		t.Fatal(err)
+	}
+	if claim, err := claimIndexBatch(ctx, st.DB, w.ID, "live", m.Hash, now); err != nil || len(claim) != 81 {
+		t.Fatalf("first live claim: %d, %v", len(claim), err)
+	}
+	if claim, err := claimIndexBatch(ctx, st.DB, w.ID, "live", m.Hash, now.Add(2*time.Minute)); err != nil || len(claim) != 0 {
+		t.Fatalf("interrupted live claim was replayed: %d, %v", len(claim), err)
+	}
+	var dry, unclear int
+	if err := st.DB.QueryRowContext(ctx, `SELECT SUM(mode='dry-run' AND state='pending'),SUM(mode='live' AND state='uncertain')
+		FROM twins_index_queue WHERE window_id=?`, w.ID).Scan(&dry, &unclear); err != nil || dry != 81 || unclear != 81 {
+		t.Fatalf("queue isolation: dry=%d uncertain=%d, %v", dry, unclear, err)
+	}
+}

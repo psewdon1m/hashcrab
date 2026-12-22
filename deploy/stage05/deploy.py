@@ -6,6 +6,8 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 from getpass import getpass
+from hashlib import sha256
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
@@ -15,10 +17,11 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from threading import Thread
 
-from host import LABEL, PANEL, SECRETS, atomic, command, dotenv, encode, output, parse, safe_path, tls_set
+from host import LABEL, MARK, NGINX, PANEL, SECRETS, atomic, command, dotenv, encode, output, parse, safe_path, tls_set
 from release_contract import extract_package, manifest, require, resolved_bundle, semver
-from stack import APP, JOBS, Stack
+from stack import APP, JOBS, Stack, release_path
 
 KIT = Path(__file__).resolve().parent
 
@@ -67,6 +70,7 @@ class Install:
             cfg[PANEL[2]] = password_hash("ReadOnly", self.args.readonly_fd)
             cfg["HASHCRAB_INTERNAL_TOKEN"] = secrets.token_hex(32)
             cfg["KEY_EPOCH"] = datetime.now(timezone.utc).strftime("%Y-%m")
+            cfg["PUBLICATION_UTC"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             for key, flag in (("ZONE", "zone"), ("PUBLICATION_UTC", "published"), ("SNAPSHOT", "snapshot"),
                               ("TLS_ROOT", "tls_root"), ("TLS_CA_FILE", "tls_ca"), ("NGINX_PORT", "nginx_port"),
                               ("CONTROL_PORT", "control_port")):
@@ -80,12 +84,14 @@ class Install:
     def state(self):
         return json.loads(self.active.read_text()) if self.active.exists() else {}
 
-    def path(self, version):
-        semver(version)
-        return self.root / "releases" / version
+    def path(self, version, edition=None):
+        return release_path(self.root, version, edition)
 
-    def journal(self, phase, prev, target):
-        atomic(self.operation, json.dumps({"phase": phase, "previous": prev, "target": target}), 0o600)
+    def journal(self, phase, prev, target, previous_edition=None, edition=None):
+        track = {"phase": phase, "previous": prev, "target": target}
+        if previous_edition or edition:
+            track.update(previousEdition=previous_edition, targetEdition=edition)
+        atomic(self.operation, json.dumps(track), 0o600)
 
     def backup(self, stack, dest):
         now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -95,7 +101,7 @@ class Install:
 
     def restore_runtime(self, stack, old, failed):
         if old:
-            directory = self.path(old["version"])
+            directory = self.path(old["version"], old.get("edition"))
             stack.compose(directory, ["up", "-d", "--pull", "never", "--force-recreate"])
             stack.switch_nginx(directory / "nginx.conf")
             stack.ready()
@@ -113,38 +119,53 @@ class Install:
         if track["phase"] != "SWITCHING":
             return
         state = self.state()
-        if state.get("version") == track["target"]:
+        previous, target = track["previous"], track["target"]
+        editions = (track.get("previousEdition"), track.get("targetEdition"))
+        if (state.get("version"), state.get("edition")) == (target, editions[1]):
             stack.ready()
-            self.journal("INSTALLED", track["previous"], track["target"])
+            self.journal("INSTALLED", previous, target, *editions)
             return
         try:
-            self.restore_runtime(stack, state, self.path(track["target"]))
+            self.restore_runtime(stack, state, self.path(target, editions[1]))
         except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-            self.journal("ROLLBACK_FAILED", track["previous"], track["target"])
+            self.journal("ROLLBACK_FAILED", previous, target, *editions)
             raise ValueError("ROLLBACK_FAILED: interrupted switch could not be recovered") from error
-        self.journal("ROLLED_BACK", track["previous"], track["target"])
+        self.journal("ROLLED_BACK", previous, target, *editions)
         raise ValueError("ROLLED_BACK: recovered the interrupted switch, retry the command")
 
-    def switch(self, stack, directory, doc, identities, old):
-        self.journal("SWITCHING", old.get("version"), doc["version"])
+    def switch(self, stack, directory, doc, identities, old, edition=None):
+        previous, target = old.get("version"), doc["version"]
+        editions = (old.get("edition"), edition)
+        publication = json.loads((directory / "published/content/twins-manifest.json").read_text())
+        self.journal("SWITCHING", previous, target, *editions)
         try:
             stack.compose(directory, ["up", "-d", "--pull", "never", "--force-recreate"])
             stack.switch_nginx(directory / "nginx.conf")
             stack.ready()
             stack.check_running(directory, identities)
+            if edition:
+                require(all(p["ok"] for p in stack.edge_checks(directory, external=True)),
+                        "external routes did not remain closed")
             stack.install_jobs(directory)
         except (OSError, ValueError, subprocess.TimeoutExpired):
             try:
                 self.restore_runtime(stack, old, directory)
             except (OSError, ValueError, subprocess.TimeoutExpired) as err:
-                self.journal("ROLLBACK_FAILED", old.get("version"), doc["version"])
+                self.journal("ROLLBACK_FAILED", previous, target, *editions)
                 raise ValueError("ROLLBACK_FAILED: previous services did not become ready") from err
-            self.journal("ROLLED_BACK", old.get("version"), doc["version"])
+            self.journal("ROLLED_BACK", previous, target, *editions)
             raise ValueError("ROLLED_BACK: previous runtime restored after candidate failed") from None
         current = {key: doc[key] for key in ("version", "revision", "images")}
-        current["previous"] = old.get("version")
+        if edition:
+            current["edition"] = edition
+        prior = (old.get("previous"), old.get("previousEdition")) if previous == target else (previous, old.get("edition"))
+        current["previous"] = prior[0]
+        if prior[1]:
+            current["previousEdition"] = prior[1]
+        current["publicationUTC"] = publication["publishedAt"]
+        current["snapshotVersion"] = publication["snapshotVersion"]
         atomic(self.active, json.dumps(current), 0o600)
-        self.journal("INSTALLED", current["previous"], current["version"])
+        self.journal("INSTALLED", previous, target, *editions)
         return current
 
     def check_window(self, stack):
@@ -173,7 +194,7 @@ class Install:
                         "candidate schema is incompatible with offline rollback")
 
     def window(self, stack, id=None):
-        query = """SELECT w.id, w.state, w.manifest_hash, w.registry_version, w.registry_hash, w.ends_at,
+        query = """SELECT w.id, w.state, w.manifest_hash, w.registry_version, w.registry_hash, w.starts_at, w.ends_at, w.admission_mode,
                    (SELECT max(retrieved_at) FROM provider_registry_sources s
                     WHERE s.registry_version_id=w.registry_version AND s.schema_version='prefixes-json.v1') AS registryRetrievedAt
                    FROM twins_windows w """
@@ -181,6 +202,160 @@ class Install:
             db.row_factory = sqlite3.Row
             row = db.execute(query + ("WHERE w.id=?" if id else "WHERE w.state='OBSERVING'"), (id,) if id else ()).fetchone()
         return dict(row) if row else None
+
+    def reschedule(self, stack, dest, active, value):
+        when = datetime.fromisoformat(value)
+        require(when.tzinfo == timezone.utc and when.strftime("%Y-%m-%dT%H:%M:%SZ") == value,
+                "supply the new T0 as YYYY-MM-DDTHH:MM:SSZ")
+        old = json.loads((dest / "published/content/twins-manifest.json").read_text())
+        self.check_window(stack)
+        require(not stack.gate.exists(), "rescheduling requires a closed host gate")
+        with sqlite3.connect((stack.private / "observation.db").as_uri() + "?mode=ro", uri=True) as db:
+            require(not db.execute("""SELECT 1 FROM twins_windows WHERE manifest_hash=?
+                AND state='LOCAL_PLANNED' AND admission_mode IS NOT NULL""", (old["manifestHash"],)).fetchone(),
+                    "this publication already has an admitted window")
+        require(when > datetime.now(timezone.utc), "new T0 must still be in the future")
+        if value == old["publishedAt"]:
+            stack.ready()
+            return {"state": "UNCHANGED", "publicationUTC": value, "manifestHash": old["manifestHash"]}
+        doc = manifest(json.loads((dest / "deployment.json").read_text()))
+        stack.doctor(active, doc)
+        identity = stack.images(doc)
+        self.backup(stack, dest)
+        edition = when.strftime("publication-%Y%m%dT%H%M%SZ")
+        target = self.path(active["version"], edition)
+        target.parent.mkdir(exist_ok=True)
+        stack.cfg["PUBLICATION_UTC"] = value
+        base = parse((self.root / ".env").read_text())["SNAPSHOT"]
+        stack.cfg["SNAPSHOT"] = base[:78] + when.strftime("-p%Y%m%dT%H%M%SZ")
+        if not target.exists():
+            with tempfile.TemporaryDirectory(dir=target.parent, prefix=".stage-") as build:
+                candidate = Path(build) / "candidate"
+                candidate.mkdir()
+                stack.stage(candidate, dest / "kit", doc)
+                candidate.rename(target)
+        stack.oneoff(target, ["preflight", "--config", "/configuration/lab.yaml"])
+        new = json.loads((target / "published/content/twins-manifest.json").read_text())
+        require(new["publishedAt"] == value and new["manifestHash"] != old["manifestHash"] and
+                new["snapshotVersion"] == stack.cfg["SNAPSHOT"] and
+                all(new[name] == old[name] for name in ("experimentId", "sourceManifestHash", "hosts", "pairs", "planSha256")),
+                "rescheduling changed the experiment, source or pair plan")
+        require(when > datetime.now(timezone.utc), "new T0 passed while checking the candidate")
+        stack.bind(target, doc)
+        self.switch(stack, target, doc, identity, active, edition)
+        return {"state": "RESCHEDULED", "publicationUTC": value, "manifestHash": new["manifestHash"],
+                "previousManifestHash": old["manifestHash"], "edition": edition, "snapshotVersion": new["snapshotVersion"]}
+
+    def index_status(self, stack, window=None):
+        key = stack.index_key()
+        with sqlite3.connect((stack.private / "observation.db").as_uri() + "?mode=ro", uri=True) as db:
+            db.row_factory = sqlite3.Row
+            rows = db.execute("""SELECT window_id AS window,mode,state,COUNT(*) AS count,
+                    MAX(attempted_at) AS lastAttempt,SUM(attempts) AS attempts,MIN(next_attempt) AS nextAttempt
+                FROM twins_index_queue WHERE (? IS NULL OR window_id=?)
+                GROUP BY window_id,mode,state ORDER BY window_id,mode,state""", (window, window)).fetchall()
+        return {"state": "PREPARED" if stack.index_public.is_file() else "OFF",
+                "keySha256": sha256(key.encode()).hexdigest() if key else None,
+                "publicGate": stack.gate.exists(), "queue": [dict(row) for row in rows]}
+
+    def operate_index(self, stack, dest, args):
+        if args.action == "indexnow-off":
+            stack.index_public.unlink(missing_ok=True)
+            return self.index_status(stack)
+        if args.action == "indexnow-prepare":
+            self.check_window(stack)
+            require(not stack.gate.exists(), "prepare the key while the host gate is closed")
+            original = [(p, p.read_bytes()) for p in (dest / "nginx.conf", dest / "edge-generation")]
+            folder = stack.index_directory
+            folder.mkdir(mode=0o755, exist_ok=True)
+            require(folder.resolve() == folder and folder.stat().st_uid == 0 and folder.stat().st_mode & 0o022 == 0,
+                    "unsafe IndexNow directory")
+            key = stack.index_key()
+            if key is None:
+                key = secrets.token_hex(24)
+                atomic(folder / "key", key, 0o600)
+            fragment = dest / "nginx.conf"
+            installed = NGINX.is_file() and NGINX.read_bytes() == MARK + fragment.read_bytes()
+            if not stack.index_public.exists() or f"location = /{key}.txt" not in fragment.read_text() or not installed:
+                try:
+                    atomic(stack.index_public, key)
+                    stack.render_nginx(dest)
+                    stack.switch_nginx(dest / "nginx.conf")
+                    stack.ready()
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    stack.index_public.unlink(missing_ok=True)
+                    for file, contents in original:
+                        atomic(file, contents)
+                    stack.switch_nginx(dest / "nginx.conf")
+                    raise
+            return self.index_status(stack)
+        require(re.fullmatch(LABEL, args.window) and len(args.window) <= 80, "invalid window identifier")
+        current = self.window(stack, args.window)
+        release = json.loads((dest / "published/content/twins-manifest.json").read_text())
+        require(current and current["manifest_hash"] == release["manifestHash"], "window does not match the active publication")
+        key = stack.index_key()
+        require(key and stack.index_public.is_file() and not stack.index_public.is_symlink()
+                and stack.index_public.read_text() == key, "prepare the IndexNow ownership file first")
+        key_mount = ["-v", f"{stack.index_public}:/configuration/indexnow-key:ro"]
+        cli = ["twins-indexnow", "--config", "/configuration/lab.yaml", "--window", args.window,
+               "--key-file", "/configuration/indexnow-key", "--seed"]
+        if args.action == "indexnow-test":
+            require(not stack.gate.exists(), "test IndexNow on a closed host")
+            return self.test_index(stack, dest, cli, key_mount, release, key)
+        require(not stack.fixture and args.approved_manifest == release["manifestHash"]
+                and current["state"] == "OBSERVING" and current["admission_mode"] == "live"
+                and stack.time_synchronized(), "live IndexNow requires a live observing window and its approved manifest")
+        gate = json.loads(stack.gate.read_text())
+        require(gate["window"] == args.window and gate["manifest"] == args.approved_manifest
+                and gate["endsAt"] == current["ends_at"], "IndexNow requires the matching open host gate")
+        if not all(p["ok"] for p in stack.edge_checks(dest, external=True, public=True)):
+            stack.close_gate()
+            stack.oneoff(dest, ["twins-invalidate", "--config", "/configuration/lab.yaml",
+                               "--window", args.window, "--reason", "asymmetric-opening"])
+            raise ValueError("partial external delivery closed the host gate without submitting to IndexNow")
+        return json.loads(stack.oneoff(dest, [*cli, "--mode", "live", "--once",
+                          "--approved-manifest", args.approved_manifest], mounts=key_mount, network="bridge"))
+
+    def test_index(self, stack, dest, cli, mounts, release, key):
+        v1, = [role["host"] for role in release["hosts"] if role.get("variant") == "v1"]
+        paths = sorted("https://" + v1 + page["path"] for page in release["pages"] if page.get("variant") == "v1")
+        require(len(paths) == len(set(paths)) == 81, "IndexNow requires 81 distinct V1 URLs")
+        expected = {"host": v1, "key": key, "keyLocation": f"https://{v1}/{key}.txt", "urlList": paths}
+        accepted = []
+
+        class Receiver(BaseHTTPRequestHandler):
+            def setup(self):
+                super().setup()
+                self.connection.settimeout(3)
+
+            def do_POST(self):
+                try:
+                    size = int(self.headers["Content-Length"])
+                    if self.path != "/indexnow" or not 0 < size <= 65536 or json.loads(self.rfile.read(size)) != expected:
+                        raise ValueError("unexpected fixture payload")
+                except (KeyError, OSError, TypeError, ValueError):
+                    self.send_error(400)
+                    return
+                accepted.append(True)
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, _format, *_args):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Receiver) as receiver:
+            thread = Thread(target=receiver.serve_forever)
+            thread.start()
+            try:
+                endpoint = f"http://127.0.0.1:{receiver.server_port}/indexnow"
+                result = json.loads(stack.oneoff(dest, [*cli, "--mode", "dry-run", "--receiver", endpoint],
+                                                mounts=mounts, network="host"))
+            finally:
+                receiver.shutdown()
+                thread.join()
+        require(result["states"] == {"accepted": 81} and result["attempted"] in (0, 81)
+                and len(accepted) == int(result["attempted"] == 81), "loopback receiver did not verify the complete V1 batch")
+        return {**result, "receiverRequests": len(accepted), "expectedV1URLs": 81}
 
     def operate_window(self, stack, dest, args):
         cli = ["--config", "/configuration/lab.yaml"]
@@ -205,7 +380,9 @@ class Install:
         if args.action == "window-prepare":
             self.check_window(stack)
             require(not args.fixture_registry or stack.fixture and fixture, "a fixture registry requires a reserved-zone clock")
-            if args.fixture_registry:
+            if args.offline:
+                stack.oneoff(dest, ["twins-import", *cli])
+            elif args.fixture_registry:
                 with tempfile.TemporaryDirectory(prefix=".registry-", dir=self.root) as tmp:
                     original = safe_path(args.fixture_registry)
                     require(original.is_file() and original.stat().st_size <= 4 << 20, "invalid fixture registry file")
@@ -281,7 +458,7 @@ class Install:
         self.journal("DOWNLOADING", old_version, doc["version"])
         images = stack.images(doc, pull=True)
         if old:
-            self.backup(stack, self.path(old_version))
+            self.backup(stack, self.path(old_version, old.get("edition")))
         if not dest.exists():
             with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".stage-") as stage:
                 directory = Path(stage) / "candidate"
@@ -290,6 +467,9 @@ class Install:
                 directory.rename(dest)
         else:
             require(json.loads((dest / "deployment.json").read_text()) == doc, "staged version contains a different release")
+            staged = json.loads((dest / "published/content/twins-manifest.json").read_text())
+            require(staged["publishedAt"] == stack.cfg["PUBLICATION_UTC"] and staged["snapshotVersion"] == stack.cfg["SNAPSHOT"],
+                    "cached release uses a different publication date or snapshot")
         stack.bind(dest, doc)
         self.journal("MIGRATING", old_version, doc["version"])
         if old:
@@ -306,7 +486,7 @@ class Install:
         active = self.state()
         if not active:
             return {"state": "NOT_INSTALLED"}
-        dest = self.path(active["version"])
+        dest = self.path(active["version"], active.get("edition"))
         result = {**active, "operation": json.loads(self.operation.read_text())}
         if logs:
             journal = command(["journalctl", "--no-pager", "-o", "json", "-n", "60",
@@ -350,12 +530,22 @@ class Install:
             result["edgeHealthy"] = False
         result["timers"] = stack.timers()
         result["resources"] = stack.resources()
-        result["gates"] = {"public": stack.gate.exists(), "mcp": stack.cfg["MCP_ENABLED"], "indexNow": stack.cfg["INDEXNOW_MODE"]}
+        result["indexNow"] = self.index_status(stack)
+        result["gates"] = {"public": stack.gate.exists(), "mcp": stack.cfg["MCP_ENABLED"], "indexNow": result["indexNow"]["state"].lower()}
         monitor = self.root / "monitor.json"
         result["monitor"] = json.loads(monitor.read_text()) if monitor.exists() else None
         result["databaseBytes"] = store.stat().st_size
         result["backups"] = len(list((stack.private / "backups").glob("hashcrab-*.zip")))
         return result
+
+    def configured_stack(self):
+        cfg = dotenv(self.root / ".env", self.template, self.args.fixture)
+        active = self.state()
+        if (published := active.get("publicationUTC")):
+            cfg["PUBLICATION_UTC"] = published
+        if (snapshot := active.get("snapshotVersion")):
+            cfg["SNAPSHOT"] = snapshot
+        return Stack(self.root, cfg, self.args.fixture)
 
     def run(self):
         args = self.args
@@ -366,13 +556,12 @@ class Install:
             with tempfile.TemporaryDirectory() as temp:
                 doc = resolved_bundle(args.version, Path(temp))
                 return {"state": "CHECKED", **{key: doc[key] for key in ("version", "revision", "images")}}
-        cfg = dotenv(self.root / ".env", self.template, args.fixture)
-        stack = Stack(self.root, cfg, args.fixture)
         if args.action == "doctor":
-            return stack.doctor(self.state(), manifest(json.loads((KIT / "deployment.json").read_text())))
+            return self.configured_stack().doctor(self.state(), manifest(json.loads((KIT / "deployment.json").read_text())))
         if args.action in ("status", "logs"):
-            return self.status(stack, args.action == "logs")
+            return self.status(self.configured_stack(), args.action == "logs")
         with self.lock():
+            stack = self.configured_stack()
             if args.action != "_job":
                 self.recover(stack)
             return self.perform(stack, args)
@@ -394,13 +583,29 @@ class Install:
                 return self.activate(stack, kit, doc)
         old = self.state()
         require(old, "no active installation")
-        dest = self.path(old["version"])
+        dest = self.path(old["version"], old.get("edition"))
+        if args.action == "window-reschedule":
+            return self.reschedule(stack, dest, old, args.t0)
         if args.action in ("window-prepare", "admit", "open", "close", "freeze"):
             return self.operate_window(stack, dest, args)
-        if args.action == "indexnow-off":
-            stack.cfg["INDEXNOW_MODE"] = "off"
-            atomic(self.root / ".env", encode(stack.cfg), 0o600)
-            return {"state": "OFF"}
+        if args.action == "indexnow-status":
+            return self.index_status(stack, args.window)
+        if args.action in ("indexnow-prepare", "indexnow-test", "indexnow-send", "indexnow-off"):
+            return self.operate_index(stack, dest, args)
+        if args.action in ("metrics", "external-status", "external-import"):
+            require(re.fullmatch(LABEL, args.window) and len(args.window) <= 80, "invalid window identifier")
+            common = ["--config", "/configuration/lab.yaml", "--window", args.window]
+            if args.action == "metrics":
+                return json.loads(stack.oneoff(dest, ["twins-metric", *common]))
+            if args.action == "external-status":
+                return json.loads(stack.oneoff(dest, ["twins-external-status", *common]))
+            source = safe_path(args.input)
+            require(source.is_file() and not source.is_symlink() and source.stat().st_size <= 16 << 20, "invalid external snapshot file")
+            with tempfile.TemporaryDirectory(prefix=".external-", dir=self.root) as tmp:
+                document = Path(tmp) / "external.json"
+                atomic(document, source.read_bytes(), 0o400, APP)
+                return json.loads(stack.oneoff(dest, ["twins-external-import", *common, "--input", "/fixture/external.json"],
+                                              mounts=["-v", f"{document}:/fixture/external.json:ro"]))
         if args.action == "set-mcp":
             self.check_window(stack)
             require((dest / "edge-generation").is_file(), "MCP changes require a current host deployment")
@@ -425,12 +630,12 @@ class Install:
         if args.action == "rollback":
             self.check_window(stack)
             require(old.get("previous"), "no previous release to restore")
-            previous = self.path(old["previous"])
+            previous = self.path(old["previous"], old.get("previousEdition"))
             doc = manifest(json.loads((previous / "deployment.json").read_text()))
             identity = stack.images(doc)
             self.backup(stack, dest)
             self.check_schema(stack, previous)
-            return {"state": "ROLLED_BACK", **self.switch(stack, previous, doc, identity, old)}
+            return {"state": "ROLLED_BACK", **self.switch(stack, previous, doc, identity, old, old.get("previousEdition"))}
         if args.action == "backup":
             return self.backup(stack, dest)
         if args.action == "restore":
@@ -479,15 +684,27 @@ def main():
         prep.add_argument("--" + flag)
     prep.add_argument("--owner-fd", type=int)
     prep.add_argument("--readonly-fd", type=int)
-    for action in ("doctor", "install", "status", "logs", "rollback", "backup", "tls-reload", "indexnow-off"):
+    for action in ("doctor", "install", "status", "logs", "rollback", "backup", "tls-reload", "indexnow-off", "indexnow-prepare"):
         sub.add_parser(action)
+    sub.add_parser("indexnow-status").add_argument("--window")
+    sub.add_parser("window-reschedule").add_argument("--t0", required=True)
+    for action in ("indexnow-test", "indexnow-send", "metrics", "external-status", "external-import"):
+        operation = sub.add_parser(action)
+        operation.add_argument("--window", required=True)
+        if action == "indexnow-send":
+            operation.add_argument("--approved-manifest", required=True)
+            operation.add_argument("--confirm-send", action="store_true", required=True)
+        if action == "external-import":
+            operation.add_argument("--input", required=True)
     for action in ("window-prepare", "admit", "open", "close", "freeze"):
         window = sub.add_parser(action)
         if action != "close":
             window.add_argument("--window", required=True)
         window.add_argument("--fixture-at", help=argparse.SUPPRESS)
         if action == "window-prepare":
-            window.add_argument("--fixture-registry", help=argparse.SUPPRESS)
+            registry = window.add_mutually_exclusive_group()
+            registry.add_argument("--fixture-registry", help=argparse.SUPPRESS)
+            registry.add_argument("--offline", action="store_true", help="plan with the local registry and no network access")
         if action == "admit":
             window.add_argument("--evidence", required=True)
         if action == "open":

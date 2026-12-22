@@ -45,6 +45,8 @@ type NginxHostOptions struct {
 	HTTPInclude    bool
 	PublicGate     string
 	Generation     string
+	IndexKeyFile   string
+	IndexKeyMount  string
 }
 
 func NginxForHost(cfg config.Config, root, documentRoot string, port int, rawLog, opsLog string, host NginxHostOptions) ([]byte, error) {
@@ -55,7 +57,10 @@ func NginxForHost(cfg config.Config, root, documentRoot string, port int, rawLog
 	if host.Generation != "" && !edgeGeneration.MatchString(host.Generation) {
 		return nil, fmt.Errorf("invalid host edge generation")
 	}
-	return nginxConfig(cfg, root, documentRoot, "", "", port, "", "", rawLog, opsLog, host)
+	if host.IndexKeyFile != "" && host.PublicGate == "" {
+		return nil, fmt.Errorf("host IndexNow ownership requires a public gate")
+	}
+	return nginxConfig(cfg, root, documentRoot, "", "", port, host.IndexKeyFile, host.IndexKeyMount, rawLog, opsLog, host)
 }
 
 func nginxConfig(cfg config.Config, root, documentRoot, cert, key string, port int, indexKeyFile, indexKeyMount, rawLog, opsLog string, host NginxHostOptions) ([]byte, error) {
@@ -187,7 +192,7 @@ http {
 		fmt.Fprintf(&b, "    if ($ssl_server_name != %s) { return 421; }\n    if ($http_host = \"\") { return 421; }\n    if ($host != %s) { return 421; }\n", role.Host, role.Host)
 		fmt.Fprintf(&b, "    access_log %s twins if=$observation;\n    access_log %s twins_ops if=$operational;\n", rawLog, opsLog)
 		if host.CertificateDir != "" {
-			if role.Role == "public" && host.PublicGate != "" {
+			if (role.Role == "public" || role.Role == "agent") && host.PublicGate != "" {
 				b.WriteString("    open_file_cache off;\n    if (!-f $twins_public_gate) { return 404; }\n")
 			} else {
 				b.WriteString("    if ($origin = external) { return 404; }\n")
@@ -195,6 +200,9 @@ http {
 		}
 		if role.Role != "control" {
 			b.WriteString("    location / { return 404; }\n")
+		}
+		if publicKey != "" && role.Variant != "v1" {
+			fmt.Fprintf(&b, "    location = /%s.txt { return 404; }\n", publicKey)
 		}
 		if host.Generation != "" {
 			fmt.Fprintf(&b, "    location = /__hashcrab_ready { if ($origin = external) { return 404; } access_log off; default_type text/plain; return 200 '%s'; }\n", host.Generation)
@@ -234,6 +242,9 @@ http {
 			if publicKey != "" {
 				fmt.Fprintf(&b, "    location = /%s.txt {\n", publicKey)
 				setRoute(&b, "/indexnow-key", "indexnow_key", "text", "")
+				if host.PublicGate != "" {
+					fmt.Fprintf(&b, "      if (!-f %s) { return 404; }\n", host.PublicGate)
+				}
 				b.WriteString("      limit_except GET { deny all; }\n")
 				fmt.Fprintf(&b, "      default_type text/plain; alias %s;\n", indexKeyMount)
 				b.WriteString("      add_header Cache-Control no-store always; add_header X-Robots-Tag noindex always;\n    }\n")

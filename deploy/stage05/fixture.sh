@@ -57,6 +57,9 @@ retry_maintenance_lock() {
     return "$status"
 }
 published=$(date -u -d '3 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+if [[ $reference == "$kit" ]]; then
+    published=$(date -u -d '35 minutes' +%Y-%m-%dT%H:%M:%SZ)
+fi
 "${runner[@]}" prepare --zone "$zone" --published "$published" --snapshot editorial-twins.v1 \
     --tls-root "$tls/live" --tls-ca "$tls/ca.pem" --nginx-port "$port" \
     --owner-fd 3 --readonly-fd 4 3<<<"$owner" 4<<<"$visitor" > "$evidence/prepare.json"
@@ -211,9 +214,34 @@ assert_public_status() {
     for role in web models climate-a climate-b; do
         test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port/")" = "$1"
     done
+    for role in agent-web agent-models; do
+        for path in /.well-known/c4c.json /capabilities.json; do
+            test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port$path")" = "$1"
+        done
+        for path in / /mcp /api/control/v1/twins; do
+            test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port$path")" = 404
+        done
+    done
+    test "$(external api -o /dev/null -w '%{http_code}' "https://api.$zone:$port/healthz")" = 404
 }
 assert_public_status 404
 if [[ $reference == "$kit" ]]; then
+retry_maintenance_lock "$root/deploy.sh" indexnow-prepare > "$evidence/indexnow-prepared.json"
+jq -e '.state=="PREPARED" and (.keySha256|length==64) and (.publicGate|not) and (.queue|length==0)' "$evidence/indexnow-prepared.json" >/dev/null
+retry_maintenance_lock "$root/deploy.sh" indexnow-prepare | cmp - "$evidence/indexnow-prepared.json"
+retry_maintenance_lock "$root/deploy.sh" install | jq -e '.state=="UNCHANGED"' >/dev/null
+index_key_file="$root/indexnow/ownership.txt"
+index_path="/$(cat "$index_key_file").txt"
+index_code() { external "$1" -o /dev/null -w '%{http_code}' "https://$1.$zone:$port$index_path"; }
+test "$(index_code climate-a)" = 404
+test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port$index_path")" = 404
+retry_maintenance_lock "$root/deploy.sh" indexnow-test --window twins-28d > "$evidence/indexnow-loopback.json"
+jq -e '.states.accepted==81 and .expectedV1URLs==81 and .attempted==81 and .receiverRequests==1' "$evidence/indexnow-loopback.json" >/dev/null
+test "$(date -u -d "$published" +%s)" -gt "$(date -u +%s)"
+retry_maintenance_lock "$root/deploy.sh" indexnow-test --window twins-28d > "$evidence/indexnow-repeat.json"
+jq -e '.states.accepted==81 and .attempted==0 and .receiverRequests==0' "$evidence/indexnow-repeat.json" >/dev/null
+if retry_maintenance_lock "$root/deploy.sh" indexnow-send --window twins-28d --approved-manifest "$(printf '%064d' 0)"; then exit 1; fi
+if retry_maintenance_lock "$root/deploy.sh" indexnow-send --window twins-28d --approved-manifest "$(printf '%064d' 0)" --confirm-send; then exit 1; fi
 python3 - "$root/private/observation.db" "$scratch/pre-gate.db" <<'PY'
 import sqlite3, sys
 with sqlite3.connect(sys.argv[1]) as old, sqlite3.connect(sys.argv[2]) as fresh:
@@ -221,7 +249,7 @@ with sqlite3.connect(sys.argv[1]) as old, sqlite3.connect(sys.argv[2]) as fresh:
 PY
 jq --arg now "$published" '{manifestHash,mode:"local",checkedAt:$now,hosts,tls:true,intake:true,isolation:true,barrier:true}' \
     "$live/published/content/twins-manifest.json" > "$scratch/admission.json"
-jq -n --arg now "$published" '{creationTime:$now,prefixes:[{ipv4Prefix:"198.51.100.0/24"}]}' > "$scratch/registry.json"
+jq -n --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{creationTime:$now,prefixes:[{ipv4Prefix:"198.51.100.0/24"}]}' > "$scratch/registry.json"
 prepare_gate() {
     local label=$1
     retry_maintenance_lock "$root/deploy.sh" window-prepare --window twins-28d --fixture-at "$published" --fixture-registry "$scratch/registry.json" > "$evidence/$label-registry.json"
@@ -229,6 +257,9 @@ prepare_gate() {
     retry_maintenance_lock "$root/deploy.sh" admit --window twins-28d --fixture-at "$published" --evidence "$scratch/admission.json" | jq -er .sha256
 }
 gate_partial=$(prepare_gate gate-partial)
+future=$(date -u -d '90 minutes' +%Y-%m-%dT%H:%M:%SZ)
+if retry_maintenance_lock "$root/deploy.sh" window-reschedule --t0 "$future" 2> "$scratch/reschedule-admitted"; then exit 1; fi
+grep -Fq 'this publication already has an admitted window' "$scratch/reschedule-admitted"
 if retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$(printf '%064d' 0)"; then exit 1; fi
 assert_public_status 404
 nginx_include=/etc/nginx/conf.d/hashcrab-stage05.conf
@@ -246,6 +277,7 @@ if retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at
 grep -Fq 'one or more external routes failed to open' "$scratch/partial-error"
 assert_public_status 404
 test ! -e /run/hashcrab-stage05/public
+test "$(index_code climate-a)" = 404
 systemctl stop hashcrab-stage05-{intake,daily,monitor}.{timer,service}
 "${compose[@]}" stop app >/dev/null
 python3 - "$root/private/observation.db" "$scratch/pre-gate.db" > "$evidence/gate-partial-result.json" <<'PY'
@@ -265,17 +297,28 @@ sleep 1
 gate_approval=$(prepare_gate gate-success)
 retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$gate_approval" > "$evidence/gate-open.json"
 assert_public_status 200
+external climate-a --fail "https://climate-a.$zone:$port$index_path" | cmp - "$index_key_file"
+for role in web models climate-b agent-web agent-models api; do test "$(index_code "$role")" = 404; done
 external climate-a --fail -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
     -H "MCP-Protocol-Version: $mcp_version" -H 'Mcp-Method: server/discover' --data-binary "@$scratch/discover.json" \
     "https://climate-a.$zone:$port/mcp" | jq -e '.result.resultType=="complete"' >/dev/null
 test "$(external climate-b -o /dev/null -w '%{http_code}' "https://climate-b.$zone:$port/mcp")" = 404
 test "$(external api -o /dev/null -w '%{http_code}' "https://api.$zone:$port/api/control/v1/twins")" = 404
-for role in agent-web agent-models; do
-    test "$(external "$role" -o /dev/null -w '%{http_code}' "https://$role.$zone:$port/.well-known/c4c.json")" = 404
-done
+live_manifest=$(jq -er '.manifest' "$evidence/gate-open.json")
+if retry_maintenance_lock "$root/deploy.sh" indexnow-send --window twins-28d --approved-manifest "$live_manifest" --confirm-send; then exit 1; fi
+retry_maintenance_lock "$root/deploy.sh" indexnow-off | jq -e '.state=="OFF"' >/dev/null
+test "$(index_code climate-a)" = 404
+assert_public_status 200
 retry_maintenance_lock "$root/deploy.sh" close --fixture-at "$published" > "$evidence/gate-closed.json"
 assert_public_status 404
-jq -n '{publicHosts:4,before:404,during:200,after:404,invalidApprovalRejected:true,partialOpeningReverted:true,v1MCP:true,v0MCP:false,controlClosed:true}' > "$evidence/gate-proof.json"
+test "$(index_code climate-a)" = 404
+retry_maintenance_lock "$root/deploy.sh" indexnow-status --window twins-28d > "$evidence/indexnow-status.json"
+jq -e '.state=="OFF" and (.publicGate|not) and ([.queue[].mode]|unique)==["dry-run"]' "$evidence/indexnow-status.json" >/dev/null
+jq -n '{publicHosts:4,agentHosts:2,agentRoutesEach:2,before:404,during:200,after:404,
+  invalidApprovalRejected:true,partialOpeningReverted:true,v1MCP:true,v0MCP:false,controlClosed:true}' > "$evidence/gate-proof.json"
+jq -n '{keyRetained:true,closedKey:404,openV1Key:200,otherHostsKey:404,gatedOnPartialFailure:true,initialT0InFuture:true,
+  keyDisabledDuringOpen:404,publicSitesUnaffected:true,missingConsentRejected:true,liveFixtureRejected:true,externalSubmissions:0}' \
+    > "$evidence/indexnow-proof.json"
 fi
 PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 "$(dirname -- "$0")/monitor-fixture.py" "$root" > "$evidence/monitor-proof.json"
 retry_maintenance_lock "$root/deploy.sh" set-mcp --enabled false >/dev/null
@@ -337,6 +380,9 @@ chown 61123:61123 "$root/private/backups/hashcrab-corrupt-fixture.zip"
 if retry_maintenance_lock "$root/deploy.sh" restore --archive hashcrab-corrupt-fixture.zip --name rejected; then exit 1; fi
 rm -f "$root/private/backups/hashcrab-corrupt-fixture.zip"
 printf '%s\n' '{"restoredPanel":true,"integrity":"ok","continuedIngestion":1,"replayedAdditionalEvents":0,"corruptCopyRejected":true}' > "$evidence/restore-continuity.json"
+if [[ $reference == "$kit" ]]; then
+    retry_maintenance_lock "$root/deploy.sh" indexnow-prepare > "$scratch/before-restart-indexnow.json"
+fi
 systemctl restart docker
 for i in $(seq 1 30); do
     if request api --fail "https://api.$zone:$port/healthz" | jq -e '.status=="UP"' >/dev/null; then break; fi
@@ -344,3 +390,44 @@ for i in $(seq 1 30); do
     sleep 2
 done
 printf '%s\n' '{"sevenTLS":true,"separateSource":true,"closedFromOutside":true,"rotatedOnlyV1":true,"corruptRenewalPreservedTLS":true,"twoAccounts":true,"repeatPreservedSecrets":true,"backupAndRestore":true,"daemonRestart":true}' > "$evidence/fixture.json"
+if [[ $reference == "$kit" ]]; then
+    retry_maintenance_lock "$root/deploy.sh" indexnow-status --window twins-28d > "$evidence/indexnow-after-restart.json"
+    cmp - "$evidence/indexnow-after-restart.json" < "$scratch/before-restart-indexnow.json"
+    test "$(index_code climate-a)" = 404
+    retry_maintenance_lock "$root/deploy.sh" doctor > "$evidence/installed-doctor.json"
+    jq -e '.state=="READY" and (.tls|length)==7 and .liveTLS==.tls and .utc' "$evidence/installed-doctor.json" >/dev/null
+    retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d > "$scratch/rehearsal-metrics.json"
+    old_manifest=$(jq -er .manifestHash "$live/published/content/twins-manifest.json")
+    retry_maintenance_lock "$root/deploy.sh" window-reschedule --t0 "$future" > "$evidence/reschedule.json"
+    jq -e --arg future "$future" --arg old "$old_manifest" '.state=="RESCHEDULED" and .publicationUTC==$future and
+        .previousManifestHash==$old and .manifestHash!=$old' "$evidence/reschedule.json" >/dev/null
+    retry_maintenance_lock "$root/deploy.sh" window-reschedule --t0 "$future" | jq -e '.state=="UNCHANGED"' >/dev/null
+    assert_public_status 404
+    retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d > "$scratch/historical-metrics.json"
+    jq -e --arg old "$old_manifest" '.manifestHash==$old' "$scratch/historical-metrics.json" >/dev/null
+    actual=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    retry_maintenance_lock "$root/deploy.sh" window-prepare --window final-28d --offline > "$evidence/final-offline.json"
+    jq -e '.state=="LOCAL_PLANNED" and .admission_mode==null' "$evidence/final-offline.json" >/dev/null
+    jq -n --arg now "$actual" '{creationTime:$now,prefixes:[{ipv4Prefix:"198.51.100.0/24"}]}' > "$scratch/final-registry.json"
+    retry_maintenance_lock "$root/deploy.sh" window-prepare --window final-28d --fixture-at "$actual" \
+        --fixture-registry "$scratch/final-registry.json" > "$evidence/final-window.json"
+    jq -e --arg hash "$(jq -er .manifestHash "$evidence/reschedule.json")" --arg start "${future%Z}.000000000" \
+        '.manifest_hash==$hash and .starts_at==$start and .admission_mode==null and .state=="LOCAL_PLANNED" and .registryRetrievedAt' \
+        "$evidence/final-window.json" >/dev/null
+    if retry_maintenance_lock "$root/deploy.sh" admit --window twins-28d --fixture-at "$published" --evidence "$scratch/admission.json"; then exit 1; fi
+    jq -n '{preservedRehearsal:true,refusedObsoleteAdmission:true,refusedRescheduleAfterAdmission:true,
+      beforeOpen:true,verifiedBothEditions:true,finalRegistryPinned:true}' > "$evidence/reschedule-proof.json"
+else
+    period=$(date -u -d "$published" +%F)
+    late=$(date -u -d "@$(( $(date -u -d "$published" +%s) + 35 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)
+    jq -n --arg when "$late" --arg day "$period" --arg url "https://climate-a.$zone$article" \
+        '{schema:"twins-external.v1",source:"google-search",state:"partial",receivedAt:$when,
+           periodFrom:$day,periodUntil:$day,timezone:"UTC",scope:"url",rows:[{url:$url,impressions:3,clicks:1}]}' > "$scratch/late.json"
+    retry_maintenance_lock "$root/deploy.sh" external-import --window twins-28d --input "$scratch/late.json" > "$evidence/external-import.json"
+    retry_maintenance_lock "$root/deploy.sh" external-import --window twins-28d --input "$scratch/late.json" | cmp - "$evidence/external-import.json"
+    retry_maintenance_lock "$root/deploy.sh" external-status --window twins-28d > "$evidence/external-status.json"
+    jq -e --arg late "$late" '."google-search".receivedAt==$late and ."google-search".rows[0].impressions==3' \
+        "$evidence/external-status.json" >/dev/null
+    retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d | jq -e --arg frozen "$frozen" '.hash==$frozen' >/dev/null
+    jq -n --arg frozen "$frozen" '{lateAvailable:true,frozenHash:$frozen,duplicateImportIdempotent:true}' > "$evidence/external-proof.json"
+fi

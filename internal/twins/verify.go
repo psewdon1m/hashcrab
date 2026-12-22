@@ -93,7 +93,8 @@ func Verify(cfg config.Config, root string) (Verification, error) {
 		if role.Variant == "v0" && !slices.Contains([]string{"robots", "asset", "content_html"}, r.Class) {
 			return Verification{}, errors.New("V0 route exceeds minimum profile")
 		}
-		if role.Role == "control" || role.Role == "agent" && r.Class != "c4c_manifest" {
+		if role.Role == "control" || role.Role == "agent" && (r.Class != "c4c_manifest" || r.Format != "json" ||
+			(r.Path != "/.well-known/c4c.json" && r.Path != "/capabilities.json")) {
 			return Verification{}, errors.New("restricted role contains public content")
 		}
 		if r.Page != "" {

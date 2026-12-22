@@ -13,7 +13,7 @@ import ssl
 import time
 
 from host import NGINX, MARK, atomic, command, encode, output, parse, ROLES, tls_set
-from release_contract import manifest, require
+from release_contract import manifest, require, semver
 
 APP = 61123
 READER = 61124
@@ -34,6 +34,15 @@ def available(port):
         return True
 
 
+def release_path(root, version, edition=None):
+    semver(version)
+    normal = root / "releases" / version
+    if edition is None:
+        return normal
+    require(re.fullmatch(r"publication-[0-9]{8}T[0-9]{6}Z", edition), "invalid publication edition")
+    return normal / "editions" / edition
+
+
 class Stack:
     def __init__(self, root, cfg, fixture):
         self.root = root
@@ -46,6 +55,8 @@ class Stack:
         self.socket_dir = root / "reader-socket"
         self.launcher = root / "deploy.sh"
         self.gate = Path("/run/hashcrab-stage05/public")
+        self.index_directory = root / "indexnow"
+        self.index_public = self.index_directory / "ownership.txt"
         self.serving_directory = None
 
     def docker_paths(self, dest, operation, kind, content, private):
@@ -158,15 +169,37 @@ class Stack:
                    PUBLISHED=directory / "published/content", PRIVATE=self.private, EDGE_LOGS=self.edge,
                    EMPTY_MOUNT=self.empty, PANEL_SECRETS=self.secrets / "panel.env", READER_SOCKET_DIR=self.socket_dir)
         atomic(directory / "compose.env", encode(env), 0o600)
+        self.render_nginx(directory)
+        self.compose(directory, ["config", "--quiet"])
+
+    def index_key(self):
+        durable = self.index_directory / "key"
+        if not durable.exists():
+            return None
+        require(self.index_directory.resolve() == self.index_directory and durable.is_file() and not durable.is_symlink()
+                and durable.stat().st_uid == 0 and durable.stat().st_mode & 0o777 == 0o600,
+                "unsafe IndexNow key storage")
+        key = durable.read_text().strip()
+        require(re.fullmatch(r"[a-f0-9]{48}", key), "invalid installed IndexNow key")
+        return key
+
+    def render_nginx(self, directory):
+        cfg = self.cfg
         generation = secrets.token_hex(16)
+        index_args, mounts = [], []
+        if self.index_public.exists():
+            key = self.index_key()
+            require(key and not self.index_public.is_symlink() and self.index_public.read_text() == key,
+                    "invalid IndexNow ownership file")
+            index_args = ["--index-key-file", "/configuration/indexnow-key", "--index-key-mount", self.index_public]
+            mounts = ["-v", f"{self.index_public}:/configuration/indexnow-key:ro"]
         fragment = self.oneoff(directory, ["twins-nginx", "--config", "/configuration/lab.yaml",
                                "--document-root", directory / "published/content", "--certificate-dir", cfg["TLS_ROOT"],
                                "--reader-socket", self.socket_dir / "reader.sock", "--port", cfg["NGINX_PORT"],
                                "--raw-log", self.edge / "edge.ndjson", "--ops-log", self.edge / "twins-operations.ndjson",
-                               "--public-gate", self.gate, "--edge-generation", generation, "--http-include"])
+                               "--public-gate", self.gate, "--edge-generation", generation, "--http-include", *index_args], mounts=mounts)
         atomic(directory / "nginx.conf", fragment)
         atomic(directory / "edge-generation", generation)
-        self.compose(directory, ["config", "--quiet"])
 
     def nginx_test(self):
         result = command(["nginx", "-t"], check=False)
@@ -190,7 +223,7 @@ class Stack:
         control = self.cfg["CONTROL_PORT"]
         current = ""
         if active:
-            installed = self.root / "releases" / active["version"]
+            installed = release_path(self.root, active["version"], active.get("edition"))
             current = self.compose(installed, ["port", "app", "8080"], check=False).stdout.decode().strip()
         require(current == "127.0.0.1:" + control or available(control), "control port is already occupied")
         nginx_running = command(["systemctl", "is-active", "--quiet", "nginx"], check=False).returncode == 0
@@ -295,14 +328,24 @@ class Stack:
         context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])
         expected = {(r["host"], r["path"]): release["files"][r["file"]] for r in release["routes"]}
         probes = []
+        key = self.index_key()
         for host in release["hosts"]:
             name, role = host["host"], host["role"]
-            visible = not external or public and role == "public"
+            visible = not external or public and role in ("public", "agent")
             uri = {"control": "/healthz", "agent": "/.well-known/c4c.json"}.get(role, "/")
             status = 200 if visible else 404
             probes.append((name, uri, status, expected[name, uri] if visible and role != "control" else None, False))
             if role == "control" and visible:
                 probes.append((name, "/api/control/v1/twins", 401, None, False))
+            if role == "agent":
+                uri = "/capabilities.json"
+                probes.append((name, uri, status, expected[name, uri] if visible else None, False))
+                for uri in ("/", "/mcp", "/api/control/v1/twins", "/catalog.json"):
+                    probes.append((name, uri, 404, None, False))
+            if key and (role != "control" or external or self.index_public.is_file()):
+                served = host.get("variant") == "v1" and self.index_public.is_file() and self.gate.exists() and visible
+                probes.append((name, "/" + key + ".txt", 200 if served else 404,
+                               hashlib.sha256(key.encode()).hexdigest() if served else None, False))
             if host.get("variant"):
                 article = release["pairs"][0]["path"]
                 probes.append((name, article, status, expected[name, article] if visible else None, False))
@@ -328,7 +371,8 @@ class Stack:
                     ok = json.loads(body).get("status") == "UP"
             except (OSError, http.client.HTTPException, ValueError, AttributeError):
                 ok = False
-            return {"host": name, "path": uri, "expected": expected_status, "status": actual, "ok": ok}
+            return {"host": name, "path": "/indexnow-key" if key and uri == "/" + key + ".txt" else uri,
+                    "expected": expected_status, "status": actual, "ok": ok}
 
         with ThreadPoolExecutor(max_workers=8) as executor:
             return list(executor.map(check, probes))
@@ -336,7 +380,8 @@ class Stack:
     def ready(self):
         directory = self.serving_directory
         if directory is None:
-            directory = self.root / "releases" / json.loads((self.root / "active.json").read_text())["version"]
+            state = json.loads((self.root / "active.json").read_text())
+            directory = release_path(self.root, state["version"], state.get("edition"))
         deadline = time.monotonic() + (15 if self.fixture else 90)
         marker = directory / "edge-generation"
         context = ssl.create_default_context(cafile=self.cfg["TLS_CA_FILE"])

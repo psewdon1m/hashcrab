@@ -324,7 +324,7 @@ func run(args []string) error {
 		default:
 			return errors.New("report format must be json or csv")
 		}
-	case "twins-external-import", "twins-indexnow":
+	case "twins-external-import", "twins-external-status", "twins-indexnow":
 		window := fs.String("window", "", "explicit local twins window ID")
 		input := fs.String("input", "", "normalized external JSON import")
 		mode := fs.String("mode", "off", "off, dry-run or live")
@@ -332,6 +332,8 @@ func run(args []string) error {
 		seed := fs.Bool("seed", false, "enqueue the start batch")
 		approved := fs.String("approved-manifest", "", "operator-approved live manifest SHA-256")
 		change := fs.String("change", "", "local IndexNow lifecycle event")
+		keyFile := fs.String("key-file", "", "read the ownership key from a mounted file")
+		once := fs.Bool("once", false, "make at most one approved start notification for this manifest")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
@@ -343,6 +345,16 @@ func run(args []string) error {
 		defer db.Close()
 		if !cfg.IsTwins() || *window == "" {
 			return errors.New("twins profile and explicit window required")
+		}
+		if args[0] == "twins-external-status" {
+			if _, err := twins.Measure(ctx, db.DB, *window); err != nil {
+				return err
+			}
+			status, err := twins.ExternalStatus(ctx, db.DB, *window)
+			if err != nil {
+				return err
+			}
+			return printJSON(status)
 		}
 		if args[0] == "twins-indexnow" {
 			if *change != "" {
@@ -357,7 +369,29 @@ func run(args []string) error {
 			if *mode == "live" {
 				keyEnv = "HASHCRAB_INDEXNOW_KEY"
 			}
-			counts, err := twins.SendIndexNow(ctx, db.DB, *window, *mode, *receiver, os.Getenv(keyEnv), *approved, *seed, time.Now().UTC())
+			key := os.Getenv(keyEnv)
+			if *keyFile != "" {
+				f, err := os.Open(*keyFile)
+				if err != nil {
+					return errors.New("cannot open IndexNow key file")
+				}
+				data, readErr := io.ReadAll(io.LimitReader(f, 131))
+				f.Close()
+				if readErr != nil || len(data) > 130 {
+					return errors.New("cannot read IndexNow key file")
+				}
+				key = strings.TrimSpace(string(data))
+			}
+			now := time.Now().UTC()
+			var counts twins.IndexCounts
+			if *once {
+				if *mode != "live" || *receiver != "" || *change != "" || !*seed {
+					return errors.New("one-time submission requires the approved live start batch")
+				}
+				counts, err = twins.SendIndexNowOnce(ctx, db.DB, *window, key, *approved, now)
+			} else {
+				counts, err = twins.SendIndexNow(ctx, db.DB, *window, *mode, *receiver, key, *approved, *seed, now)
+			}
 			if err != nil {
 				return err
 			}
@@ -375,12 +409,13 @@ func run(args []string) error {
 		cert := fs.String("certificate", "/etc/hashcrab/tls/fullchain.pem", "certificate containing all seven SANs")
 		key := fs.String("private-key", "/etc/hashcrab/tls/privkey.pem", "TLS private key path")
 		indexKey := fs.String("index-key-file", "", "optional public IndexNow key file")
+		indexKeyMount := fs.String("index-key-mount", "", "host path of the gated public IndexNow file")
 		rawLog := fs.String("raw-log", "", "override the configured observation log")
 		opsLog := fs.String("ops-log", "", "override the separate operations log")
 		certDir := fs.String("certificate-dir", "", "root of the per-host live certificates")
 		readerSocket := fs.String("reader-socket", "", "host path of the isolated reader Unix socket")
 		httpInclude := fs.Bool("http-include", false, "emit an include for an existing Nginx http context")
-		publicGate := fs.String("public-gate", "", "root-owned host gate shared by the four public sites")
+		publicGate := fs.String("public-gate", "", "root-owned host gate shared by public and agent hosts")
 		edgeGeneration := fs.String("edge-generation", "", "local generation identifier for readiness")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
@@ -392,12 +427,10 @@ func run(args []string) error {
 		observationLog := choose(*rawLog, cfg.Paths.RawLog)
 		operationsLog := choose(*opsLog, twins.OperationsLogPath(observationLog))
 		var data []byte
-		if *certDir != "" || *readerSocket != "" || *httpInclude || *publicGate != "" || *edgeGeneration != "" {
-			if *indexKey != "" {
-				return errors.New("closed host configuration cannot publish an IndexNow key")
-			}
+		if *certDir != "" || *readerSocket != "" || *httpInclude || *publicGate != "" || *edgeGeneration != "" || *indexKeyMount != "" {
 			data, err = twins.NginxForHost(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *port, observationLog, operationsLog,
-				twins.NginxHostOptions{CertificateDir: *certDir, ReaderSocket: *readerSocket, HTTPInclude: *httpInclude, PublicGate: *publicGate, Generation: *edgeGeneration})
+				twins.NginxHostOptions{CertificateDir: *certDir, ReaderSocket: *readerSocket, HTTPInclude: *httpInclude, PublicGate: *publicGate,
+					Generation: *edgeGeneration, IndexKeyFile: *indexKey, IndexKeyMount: *indexKeyMount})
 		} else {
 			data, err = twins.NginxWithLogs(cfg, choose(*root, cfg.Paths.Generated), *documentRoot, *cert, *key, *port, *indexKey, observationLog, operationsLog)
 		}
