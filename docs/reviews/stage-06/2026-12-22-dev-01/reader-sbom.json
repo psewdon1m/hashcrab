@@ -1,0 +1,590 @@
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-22T15:32:54Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense": "CC0-1.0",
+    "documentNamespace": "https://anchore.com/syft/dir/sbom-41cd5223-5e1c-469a-bf76-aa9599ceffbb",
+    "files": [
+      {
+        "SPDXID": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "d6b984edf6029192b0f04fd167e0f84974ee86c9b19987de400c4bb7e144a9da"
+          }
+        ],
+        "comment": "layerID: sha256:33828c5006f34f41de26f53933893c166b650cb89af85ca09bb259177f34f553",
+        "copyrightText": "NOASSERTION",
+        "fileName": "usr/bin/hashcrab",
+        "fileTypes": [
+          "APPLICATION",
+          "BINARY"
+        ],
+        "licenseConcluded": "NOASSERTION",
+        "licenseInfoInFiles": [
+          "NOASSERTION"
+        ]
+      }
+    ],
+    "name": "sbom",
+    "packages": [
+      {
+        "SPDXID": "SPDXRef-Package-go-module-github.com-dustin-go-humanize-2782ef097ff5cca3",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "1b392163b4f954d8449301f43d52608f3f9f5f5ae106b47ba514f79839297826"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:dustin:go-humanize:v1.0.1:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:dustin:go_humanize:v1.0.1:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/github.com/dustin/go-humanize@v1.0.1",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "github.com/dustin/go-humanize",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.0.1"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-github.com-google-uuid-0d909bdffae803ce",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:google:uuid:v1.6.0:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/github.com/google/uuid@v1.6.0",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "github.com/google/uuid",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.6.0"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:hashcrab:hashcrab:*:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/github.com/hashcrab/hashcrab",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "github.com/hashcrab/hashcrab",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "UNKNOWN"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-e9f46b50f39071a4",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "5b4f4854973de2272ae0d8d8ddc95becb93c3b5a89f01741105f33d226d4d2b1"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:remyoudompheng:bigfft:v0.0.0-20230129092748-24d4a6f8daec:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "github.com/remyoudompheng/bigfft",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v0.0.0-20230129092748-24d4a6f8daec"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-golang.org-x-crypto-ce9758a099a2cbb2",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "f8a5878db80e68043ae9d87f625919287973f59525abad40162ac047d9ed3fc3"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:golang:crypto:v0.55.0:*:*:*:*:go:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:go:ssh:v0.55.0:*:*:*:*:go:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/golang.org/x/crypto@v0.55.0",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "golang.org/x/crypto",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v0.55.0"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-golang.org-x-sys-9e9906d58121c4ea",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:golang:x\\/sys:v0.47.0:*:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/golang.org/x/sys@v0.47.0",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "golang.org/x/sys",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v0.47.0"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-gopkg.in-yaml.v3-1eb9404d79e7f352",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "7f1566fc6cc0cc45aa2c7baf72d23dd4a4bd8613669963a85aed174d8252ec20"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:yaml_project:yaml:v3.0.1:*:*:*:*:go:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "gopkg.in/yaml.v3",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v3.0.1"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-modernc.org-libc-86c35743f5832605",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "7d7d4e9b0e28dbfd42da2464908b2b4136ac25095d2e1466b8fade5cba16b3d9"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/modernc.org/libc@v1.74.4",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "modernc.org/libc",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.74.4"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-modernc.org-mathutil-b2e071bcf7eddf43",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "18265519775a37c813a81d4c7ffbaca7563f852aa0236bc01863f88d9302c4e5"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/modernc.org/mathutil@v1.7.1",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "modernc.org/mathutil",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.7.1"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-modernc.org-memory-097a3d0b51b74cef",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "a38402f1a310ce673008adeddd4c7f6479b014fcc4ea17f66392db911b3e85b2"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/modernc.org/memory@v1.11.0",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "modernc.org/memory",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.11.0"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-modernc.org-sqlite-d11945922f5da0b3",
+        "checksums": [
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "a8d40feb19f1e4cd0848db659f1a0e5f4f9c0f96c9d3f82bf5a3269dd15ccf38"
+          }
+        ],
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/modernc.org/sqlite@v1.57.0",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "modernc.org/sqlite",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "v1.57.0"
+      },
+      {
+        "SPDXID": "SPDXRef-Package-go-module-stdlib-413304ec3e546fcd",
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceLocator": "cpe:2.3:a:golang:go:1.27.5:-:*:*:*:*:*:*",
+            "referenceType": "cpe23Type"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceLocator": "pkg:golang/stdlib@1.27.5",
+            "referenceType": "purl"
+          }
+        ],
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "BSD-3-Clause",
+        "name": "stdlib",
+        "sourceInfo": "acquired package info from go module information: /usr/bin/hashcrab",
+        "supplier": "NOASSERTION",
+        "versionInfo": "go1.27.5"
+      },
+      {
+        "SPDXID": "SPDXRef-DocumentRoot-Directory-sbom",
+        "copyrightText": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "name": "sbom",
+        "primaryPackagePurpose": "FILE",
+        "supplier": "NOASSERTION"
+      }
+    ],
+    "relationships": [
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-memory-097a3d0b51b74cef"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-google-uuid-0d909bdffae803ce"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-gopkg.in-yaml.v3-1eb9404d79e7f352"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-dustin-go-humanize-2782ef097ff5cca3"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-stdlib-413304ec3e546fcd"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-libc-86c35743f5832605"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-sys-9e9906d58121c4ea"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-mathutil-b2e071bcf7eddf43"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-crypto-ce9758a099a2cbb2"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-sqlite-d11945922f5da0b3"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "DEPENDENCY_OF",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-e9f46b50f39071a4"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-memory-097a3d0b51b74cef"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-google-uuid-0d909bdffae803ce"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-gopkg.in-yaml.v3-1eb9404d79e7f352"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-dustin-go-humanize-2782ef097ff5cca3"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-stdlib-413304ec3e546fcd"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-libc-86c35743f5832605"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-sys-9e9906d58121c4ea"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-mathutil-b2e071bcf7eddf43"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-crypto-ce9758a099a2cbb2"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-modernc.org-sqlite-d11945922f5da0b3"
+      },
+      {
+        "comment": "evident-by: indicates the package's existence is evident by the given file",
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "OTHER",
+        "spdxElementId": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-e9f46b50f39071a4"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-dustin-go-humanize-2782ef097ff5cca3",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-google-uuid-0d909bdffae803ce",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-hashcrab-hashcrab-ab2d034156da7232",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-e9f46b50f39071a4",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-golang.org-x-crypto-ce9758a099a2cbb2",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-golang.org-x-sys-9e9906d58121c4ea",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-gopkg.in-yaml.v3-1eb9404d79e7f352",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-modernc.org-libc-86c35743f5832605",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-modernc.org-mathutil-b2e071bcf7eddf43",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-modernc.org-memory-097a3d0b51b74cef",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-modernc.org-sqlite-d11945922f5da0b3",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-Package-go-module-stdlib-413304ec3e546fcd",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-File-usr-bin-hashcrab-15c1b6b4400ce4d9",
+        "relationshipType": "CONTAINS",
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom"
+      },
+      {
+        "relatedSpdxElement": "SPDXRef-DocumentRoot-Directory-sbom",
+        "relationshipType": "DESCRIBES",
+        "spdxElementId": "SPDXRef-DOCUMENT"
+      }
+    ],
+    "spdxVersion": "SPDX-2.3"
+  }
+}

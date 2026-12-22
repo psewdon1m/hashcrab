@@ -1,0 +1,16 @@
+{
+  "schema": "ingestion-stress.v1",
+  "coreEvents": 1000000,
+  "inserted": 1000003,
+  "duplicates": 100,
+  "deadLetters": 101,
+  "collisions": 1,
+  "ingestionFiles": 104,
+  "reconciliationMismatches": 0,
+  "lockPreservedCursor": true,
+  "copytruncateGeneration": 2,
+  "safetyTransitionRows": 1,
+  "databaseIntegrity": "ok",
+  "databaseBytes": 1144741888,
+  "elapsedNanoseconds": 734701715700
+}

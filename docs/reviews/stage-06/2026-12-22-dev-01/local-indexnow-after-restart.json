@@ -1,0 +1,1 @@
+{"state": "PREPARED", "keySha256": "7f047db6b7048d871707cae1e45474be9c822ff723b786a8648e6bfbdcbca24c", "publicGate": false, "queue": [{"window": "twins-28d", "mode": "dry-run", "state": "accepted", "count": 81, "lastAttempt": "2026-12-22T14:58:53.082975623", "attempts": 81, "nextAttempt": "2026-12-22T14:58:53.082975623"}]}

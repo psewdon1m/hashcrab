@@ -1,0 +1,13 @@
+{
+  "keyRetained": true,
+  "closedKey": 404,
+  "openV1Key": 200,
+  "otherHostsKey": 404,
+  "gatedOnPartialFailure": true,
+  "initialT0InFuture": true,
+  "keyDisabledDuringOpen": 404,
+  "publicSitesUnaffected": true,
+  "missingConsentRejected": true,
+  "liveFixtureRejected": true,
+  "externalSubmissions": 0
+}

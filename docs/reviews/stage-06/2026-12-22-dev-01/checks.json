@@ -1,0 +1,92 @@
+{
+  "schema": "hashcrab-stage06.1-acceptance.v1",
+  "version": "v0.0.7",
+  "sha": "f05a1b04efb2ba959eeaae4dd6ad280d7f1f22a6",
+  "release": "https://github.com/psewdon1m/hashcrab/releases/tag/v0.0.7",
+  "ci": "https://github.com/psewdon1m/hashcrab/actions/runs/51090857140",
+  "releaseRun": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738",
+  "published": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/job/157784125928",
+  "images": {
+    "app": "ghcr.io/psewdon1m/hashcrab@sha256:a142012dfb6dee089d2eb756deeefd2a7aa3d31f7f74f9fab81aaac10c3c11df",
+    "reader": "ghcr.io/psewdon1m/hashcrab-reader@sha256:3f63d69287a4a90b0bfc4082531d9adc76dec0fefa13f98487816eba117d7b1b"
+  },
+  "counts": {
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0,
+    "files": 7742,
+    "stress": 1000000,
+    "mismatches": 0,
+    "baselineSha": "7705bda24f36b74d94e9a2ea0fb46501496a335d233dc815dd52882aaba7e277"
+  },
+  "criteria": [
+    {
+      "id": "R01",
+      "topic": "Воспроизводимая поставка",
+      "status": "PASS",
+      "detail": "Проверены точный CI, обе установки кандидата, GitHub Latest, публичный published и восемь анонимных загрузок GHCR.",
+      "evidence": [
+        "ci-jobs.json",
+        "ci-summary.json",
+        "ci-verified-file-count.txt",
+        "ci-stress.json",
+        "vm-resource-load.json",
+        "release-jobs.json",
+        "release-assets.json",
+        "anonymous-ghcr.json",
+        "published-install.json",
+        "published-repeat.json"
+      ]
+    },
+    {
+      "id": "R02",
+      "topic": "Подготовка и безопасная репетиция IndexNow",
+      "status": "PASS",
+      "detail": "На закрытой новой установке с предварительным будущим T0 один loopback POST содержал ровно 81 URL V1, повтор не создал запрос. Обход по TLS подтвердил, что файл доступен только на V1 в тестовом открытии. После перезапуска ключ и очередь сохранены.",
+      "evidence": [
+        "published-indexnow-loopback.json",
+        "published-indexnow-repeat.json",
+        "published-indexnow-proof.json",
+        "published-indexnow-after-restart.json"
+      ]
+    },
+    {
+      "id": "R03",
+      "topic": "Контролируемая разовая отправка",
+      "status": "PASS",
+      "detail": "Отсутствие подтверждения, неверный хеш и локальный допуск отклонены. Go-регрессия проверяет целостный live claim, изоляцию dry-run и отказ повтора при незавершённой попытке. Режим off закрыл файл и сохранил очередь. Уведомления во внешний IndexNow не отправлялись.",
+      "evidence": [
+        "published-indexnow-proof.json",
+        "published-indexnow-status.json",
+        "ci-jobs.json"
+      ]
+    },
+    {
+      "id": "R04",
+      "topic": "Внешняя выдача под общим шлюзом",
+      "status": "PASS",
+      "detail": "Отдельная сеть получила 404 → 200 → 404 для четырёх публичных сайтов и двух файлов на каждом из двух агентских имён. API и панель оставались закрыты. Частичная выдача закрыла шлюз и записала INVALID, V0 сохранил минимальный профиль.",
+      "evidence": [
+        "published-gate-proof.json",
+        "published-gate-partial-result.json",
+        "published-indexnow-proof.json"
+      ]
+    },
+    {
+      "id": "R05",
+      "topic": "Перенос даты и эксплуатация",
+      "status": "PASS",
+      "detail": "Рабочий T0 можно назначить до допуска. Новый снимок сохраняет план пар и исходные записи. Прежние отчёты и эксперимент остаются в БД, попытка использовать прежний допуск отклоняется. Проверены реестр, локальный импорт на D35, метрики, предупреждения и независимое восстановление.",
+      "evidence": [
+        "published-reschedule.json",
+        "published-reschedule-proof.json",
+        "published-final-offline.json",
+        "published-final-window.json",
+        "published-installed-doctor.json",
+        "upgrade-external-proof.json",
+        "published-restore-continuity.json",
+        "published-monitor-proof.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "job": "verify",
+    "run": 51090857140,
+    "artifact": 17563690767,
+    "name": "verified-ci-evidence",
+    "sha256": "e07179f3a0930a8eedd61e3394f37db5f4901b5abdad5a1bb10e7b7768cc991e",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51090857140/artifacts/17563690767"
+  },
+  {
+    "job": "deployment",
+    "run": 51090857140,
+    "artifact": 17561754773,
+    "name": "bounded-ubuntu-evidence",
+    "sha256": "23fbfd580a5691f32569c7dd3f3daedbb20c149cf2171605b185fda5c596082c",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51090857140/artifacts/17561754773"
+  },
+  {
+    "job": "build",
+    "run": 51096720738,
+    "artifact": 17562253318,
+    "name": "exact-candidate",
+    "sha256": "a0040610590f4d87266e3738a8b3bc5f0c5202d43d8f714f381c5591dbab2bfa",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/artifacts/17562253318"
+  },
+  {
+    "job": "clean-candidate (upgrade)",
+    "run": 51096720738,
+    "artifact": 17562847531,
+    "name": "clean-candidate-evidence-upgrade",
+    "sha256": "047d3725ebe6812215e17a4e23649abd6289000ceca0398c44905927de8dbbf5",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/artifacts/17562847531"
+  },
+  {
+    "job": "clean-candidate (opening)",
+    "run": 51096720738,
+    "artifact": 17562078802,
+    "name": "clean-candidate-evidence-opening",
+    "sha256": "acf0946625053cef00a78c587522ef07dc6fee0929aac90c6a374e3216ba89a8",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/artifacts/17562078802"
+  },
+  {
+    "job": "promote",
+    "run": 51096720738,
+    "artifact": 17562558134,
+    "name": "previous-stable-pointers",
+    "sha256": "f6711b60d4c79168c81f798bbfef5670e794043ff2743a4645d093cee5d9759d",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/artifacts/17562558134"
+  },
+  {
+    "job": "published",
+    "run": 51096720738,
+    "artifact": 17563027398,
+    "name": "published-evidence",
+    "sha256": "6cacdb0c41a6223942f318de44b33fb0319c11e2b7c05ba6c9359a47fc7283fb",
+    "url": "https://github.com/psewdon1m/hashcrab/actions/runs/51096720738/artifacts/17563027398"
+  }
+]
