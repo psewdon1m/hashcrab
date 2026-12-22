@@ -420,6 +420,7 @@ if [[ $reference == "$kit" ]]; then
 else
     period=$(date -u -d "$published" +%F)
     late=$(date -u -d "@$(( $(date -u -d "$published" +%s) + 35 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)
+    metric_hash=$(retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d | jq -er '.hash')
     jq -n --arg when "$late" --arg day "$period" --arg url "https://climate-a.$zone$article" \
         '{schema:"twins-external.v1",source:"google-search",state:"partial",receivedAt:$when,
            periodFrom:$day,periodUntil:$day,timezone:"UTC",scope:"url",rows:[{url:$url,impressions:3,clicks:1}]}' > "$scratch/late.json"
@@ -428,6 +429,8 @@ else
     retry_maintenance_lock "$root/deploy.sh" external-status --window twins-28d > "$evidence/external-status.json"
     jq -e --arg late "$late" '."google-search".receivedAt==$late and ."google-search".rows[0].impressions==3' \
         "$evidence/external-status.json" >/dev/null
-    retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d | jq -e --arg frozen "$frozen" '.hash==$frozen' >/dev/null
-    jq -n --arg frozen "$frozen" '{lateAvailable:true,frozenHash:$frozen,duplicateImportIdempotent:true}' > "$evidence/external-proof.json"
+    retry_maintenance_lock "$root/deploy.sh" metrics --window twins-28d | jq -e --arg hash "$metric_hash" '.hash==$hash' >/dev/null
+    test "$(freeze)" = "$frozen"
+    jq -n --arg frozen "$frozen" --arg hash "$metric_hash" \
+        '{lateAvailable:true,frozenHash:$frozen,metricHash:$hash,duplicateImportIdempotent:true}' > "$evidence/external-proof.json"
 fi
