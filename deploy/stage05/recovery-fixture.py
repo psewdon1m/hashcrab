@@ -50,7 +50,8 @@ def continuity():
 
 def check_restored(stack, before):
     assert install.state() == old and continuity() == before
-    assert all(p["ok"] for p in stack.edge_checks(old_dir))
+    failures = [p for p in stack.edge_checks(old_dir) if not p["ok"]]
+    assert not failures, failures
     assert not stack.gate.exists()
 
 
@@ -94,6 +95,9 @@ with install.lock():
         await_bad_response(stack, old_dir, 200)
         failed(lambda: install.activate(stack, old_dir / "kit", manifest(json.loads((old_dir / "deployment.json").read_text()))), "HTTPS routes did not become ready")
     finally:
+        # The faulty copy reused A's generation. Give the restored fragment a
+        # fresh marker so readiness checks cannot succeed on fading workers.
+        stack.render_nginx(old_dir)
         stack.switch_nginx(old_dir / "nginx.conf")
         stack.ready()
     check_restored(stack, before)
