@@ -1,5 +1,7 @@
 """Host Nginx, immutable containers and persistent storage bindings."""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import errno
 import hashlib
 import http.client
 import json
@@ -10,6 +12,9 @@ import secrets
 import shutil
 import socket
 import ssl
+import stat
+import subprocess
+import tempfile
 import time
 
 from host import NGINX, MARK, atomic, command, encode, output, parse, ROLES, tls_set
@@ -18,6 +23,38 @@ from release_contract import manifest, require, semver
 APP = 61123
 READER = 61124
 JOBS = {"intake": "60s", "daily": "1d", "monitor": "120s"}
+GIB = 1 << 30
+BACKUP_HEADROOM = 64 << 20
+TRANSFER_TIMEOUT = 1800
+
+
+class MaintenanceFailure(ValueError):
+    def __init__(self, operation, category, code, detail=""):
+        self.category = category
+        self.code = code
+        timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        super().__init__(f"{timestamp} operation={operation} category={category} code={code}"
+                         + (f" {detail}" if detail else ""))
+
+
+def oneoff_category(stderr, code):
+    # Match known failure classes, never copy subprocess output into host logs.
+    message = stderr[-8192:].lower()
+    if any(marker in message for marker in (b"no space left on device", b"database or disk is full",
+                                             b"sqlite_full", b"disk quota exceeded")):
+        return "space"
+    if any(marker in message for marker in (b"database is locked", b"database table is locked", b"sqlite_busy",
+                                             b"sqlite_locked")):
+        return "busy"
+    if b"exceeds configured limit" in message:
+        return "archive-limit"
+    if any(marker in message for marker in (b"permission denied", b"read-only file system", b"access denied")):
+        return "permissions"
+    if code in (125, 126, 127):
+        return "container-launch"
+    if code < 0 or code >= 128:
+        return "interrupted"
+    return "command"
 
 
 def docker(args, **kwargs):
@@ -59,7 +96,7 @@ class Stack:
         self.index_public = self.index_directory / "ownership.txt"
         self.serving_directory = None
 
-    def docker_paths(self, dest, operation, kind, content, private):
+    def docker_paths(self, dest, operation, kind, content, private, transfer=False):
         data = private or self.private
         pub = dest / "published"
         if content:
@@ -68,9 +105,9 @@ class Stack:
         storage = []
         if operation not in ("generate", "preflight", "twins-nginx"):
             storage.extend(["-v", f"{data}:/private"])
-            backups = (self.private / "backups") if operation in ("backup", "restore", "monitor") else self.empty
+            backups = (self.private / "backups") if operation in ("backup", "restore", "verify-backup", "monitor") else self.empty
             archives = (self.private / "archives") if operation == "retention" else self.empty
-            storage.extend(["-v", f"{backups}:/private/backups:{'rw' if operation == 'backup' else 'ro'}",
+            storage.extend(["-v", f"{backups}:/private/backups:{'rw' if operation == 'backup' and not transfer else 'ro'}",
                             "-v", f"{archives}:/private/archives:{'rw' if operation == 'retention' else 'ro'}"])
         return ["-v", f"{dest / 'lab.yaml'}:/configuration/lab.yaml:ro",
                 "-v", f"{inputs / 'twin-plan.json'}:/inputs/twin-plan.json:ro",
@@ -81,12 +118,124 @@ class Stack:
                 *([] if kind is None else ["--env", "HASHCRAB_SECRETS_FILE=/run/secrets/hashcrab",
                    "-v", f"{self.secrets / (kind + '.env')}:/run/secrets/hashcrab:ro"])]
 
-    def oneoff(self, dest, args, *, kind=None, content=True, private=None, network="none", mounts=(), check=True):
+    def oneoff(self, dest, args, *, kind=None, content=True, private=None, network="none", mounts=(), check=True, transfer=False):
         doc = manifest(json.loads((dest / "deployment.json").read_text()))
-        return docker(["run", "--rm", "--pull", "never", "--network", network, "--read-only", "--cap-drop", "ALL",
-                       "--security-opt", "no-new-privileges", "--memory", "384m", "--pids-limit", "80",
-                       "--tmpfs", "/tmp:size=16m", *self.docker_paths(dest, args[0], kind, content, private),
-                       *mounts, doc["images"]["app"], *args], timeout=300, check=check).stdout.decode()
+        operation = args[0]
+        timeout = TRANSFER_TIMEOUT if operation in ("backup", "restore", "verify-backup") else 300
+        try:
+            result = docker(["run", "--rm", "--pull", "never", "--network", network, "--read-only", "--cap-drop", "ALL",
+                             "--security-opt", "no-new-privileges", "--memory", "384m", "--pids-limit", "80",
+                             "--tmpfs", "/tmp:size=16m", *self.docker_paths(dest, operation, kind, content, private, transfer),
+                             *mounts, doc["images"]["app"], *args], timeout=timeout, check=False)
+        except subprocess.TimeoutExpired as error:
+            raise MaintenanceFailure(operation, "timeout", 124) from error
+        except OSError as error:
+            raise MaintenanceFailure(operation, "container-launch", error.errno or 125) from error
+        if check and result.returncode:
+            raise MaintenanceFailure(operation, oneoff_category(result.stderr, result.returncode), result.returncode)
+        return result.stdout.decode()
+
+    def backup_directory(self):
+        backups = self.private / "backups"
+        for directory in (self.private, backups):
+            self.transfer_directory(directory, APP, "backup")
+        return backups
+
+    def transfer_directory(self, path, uid, operation):
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            raise MaintenanceFailure(operation, "missing-directory", 1) from None
+        if (not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o700
+                or info.st_uid != uid or info.st_gid != uid or path.resolve() != path):
+            raise MaintenanceFailure(operation, "unsafe-storage", 1, "expected a private directory with its configured owner")
+        return info.st_dev
+
+    def transfer_file(self, path, operation, *, optional=False):
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            if optional:
+                return 0
+            raise MaintenanceFailure(operation, "missing-file", 1) from None
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != APP or info.st_gid != APP or info.st_nlink != 1
+                or info.st_mode & 0o022 or info.st_mode & 0o600 != 0o600):
+            raise MaintenanceFailure(operation, "unsafe-storage", 1, "expected a regular app-owned file")
+        return info.st_size
+
+    def transfer_space(self, operation, needed):
+        usage = shutil.disk_usage(self.private)
+        reserve = max(4 * GIB, (usage.total + 4) // 5)
+        if usage.free < needed + reserve:
+            raise MaintenanceFailure(operation, "space", 1, f"freeBytes={usage.free} workBytes={needed} reserveBytes={reserve}")
+
+    def backup(self, dest, filename):
+        backups = self.backup_directory()
+        db = self.private / "observation.db"
+        size = self.transfer_file(db, "backup")
+        require(size > 0, "backup source database is empty")
+        snapshot = size + self.transfer_file(db.with_suffix(".db-wal"), "backup", optional=True)
+        self.transfer_file(db.with_suffix(".db-shm"), "backup", optional=True)
+        # The image checks the ZIP cap after writing. Budget the unstaged SQLite
+        # copy, an effectively uncompressed ZIP, and a second SQLite for restore.
+        self.transfer_space("backup", 3 * snapshot + snapshot // 100 + BACKUP_HEADROOM)
+        path = backups / filename
+        return self.transfer(dest, "backup", path, ["--config", "/configuration/lab.yaml", "--out", "/backup-work/output.zip"])
+
+    def verify_backup(self, dest, archive):
+        self.transfer_file(self.backup_directory() / archive, "verify-backup")
+        return json.loads(self.oneoff(dest, ["verify-backup", "--path", f"/private/backups/{archive}"]))
+
+    def restore_backup(self, dest, archive, target):
+        for suffix in ("", "-wal", "-shm"):
+            require(not os.path.lexists(self.private / (target + suffix)), "restore target or sidecar already exists")
+        verified = self.verify_backup(dest, archive)
+        snapshot, = [item["size"] for item in verified["members"] if item["path"] == "data/hashcrab.db"]
+        self.transfer_space("restore", snapshot + BACKUP_HEADROOM)
+        return self.transfer(dest, "restore", self.private / target,
+                             ["--path", f"/private/backups/{archive}", "--target", "/backup-work/output.db"])
+
+    def transfer(self, dest, operation, final, args):
+        require(not os.path.lexists(final), "refusing to replace an existing backup or restore file")
+        base = self.root / "backup-work"
+        attempt = None
+        name = "hashcrab-transfer-" + secrets.token_hex(16)
+        preserve = False
+        try:
+            base.mkdir(mode=0o700, exist_ok=True)
+            device = self.transfer_directory(base, 0, operation)
+            if device != self.private.stat().st_dev or device != final.parent.stat().st_dev:
+                raise MaintenanceFailure(operation, "unsafe-storage", 1,
+                                         "backup workspace, database and output must share a filesystem")
+            attempt = Path(tempfile.mkdtemp(prefix=operation + "-", dir=base))
+            work = attempt / "work"
+            work.mkdir(mode=0o700)
+            os.chown(work, APP, APP)
+            options = ["--name", name, "--env", "TMPDIR=/backup-work", "--mount", f"type=bind,src={work},dst=/backup-work"]
+            result = json.loads(self.oneoff(dest, [operation, *args], mounts=options, transfer=True))
+            output_file = work / ("output.zip" if operation == "backup" else "output.db")
+            require(self.transfer_file(output_file, operation) > 0, "empty backup or restore output")
+            os.link(output_file, final, follow_symlinks=False)
+            fd = os.open(final.parent, os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            return result
+        except MaintenanceFailure as error:
+            if error.category in ("timeout", "container-launch", "interrupted"):
+                preserve = True
+                try:
+                    preserve = docker(["rm", "-f", name], check=False, timeout=20).returncode != 0
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
+            raise
+        except OSError as error:
+            category = "space" if error.errno in (errno.ENOSPC, errno.EDQUOT) else "filesystem"
+            raise MaintenanceFailure(operation, category, error.errno or 1) from error
+        finally:
+            if attempt is not None and not preserve:
+                shutil.rmtree(attempt)
 
     def compose(self, dest, args, **kwargs):
         if args[0] == "up":
@@ -275,15 +424,44 @@ class Stack:
         atomic(envfile, encode(env), 0o600)
 
     def rotate(self):
-        from datetime import datetime, timezone
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
         paths = [self.edge / n for n in ("edge.ndjson", "twins-operations.ndjson")]
         for path in paths:
             require(path.is_file() and not path.is_symlink(), "unsafe active log path")
-            path.rename(path.with_name(path.name + "." + stamp))
-            atomic(path, b"", 0o640)
-            os.chown(path, 0, APP)
-        command(["nginx", "-s", "reopen"])
+            require(not os.path.lexists(path.with_name(path.name + "." + stamp)), "existing rotation target")
+        for path in paths:
+            rotated = path.with_name(path.name + "." + stamp)
+            path.rename(rotated)
+            try:
+                atomic(path, b"", 0o640)
+                os.chown(path, 0, APP)
+            except OSError as error:
+                if not os.path.lexists(path):
+                    rotated.rename(path)
+                category = "space" if error.errno in (errno.ENOSPC, errno.EDQUOT) else "filesystem"
+                raise MaintenanceFailure("rotate", category, error.errno or 1) from error
+        result = command(["nginx", "-s", "reopen"], check=False)
+        if result.returncode:
+            raise MaintenanceFailure("reopen", oneoff_category(result.stderr, result.returncode), result.returncode)
+
+    def offload_enabled(self):
+        try:
+            info = (self.root / "offload-enabled").lstat()
+        except FileNotFoundError:
+            return False
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022,
+                "unsafe offload-enabled marker; ZIP pruning is suspended")
+        return True
+
+    def prune_backups(self):
+        if self.offload_enabled():
+            return
+        old = sorted(self.backup_directory().glob("hashcrab-*.zip"), reverse=True)[7:]
+        for path in old:
+            require(path.is_file() and not path.is_symlink(), "unsafe backup retention file")
+        for path in old:
+            path.unlink()
+
     def prune(self):
         import re
         import sqlite3
@@ -482,7 +660,8 @@ class Stack:
         journal = sum(p.stat().st_size for p in self.edge.glob("*.ndjson*") if not p.is_symlink())
         return {"diskFreeBytes": disk.free, "diskTotalBytes": disk.total, "diskWarn": disk.free < max(disk.total / 5, 4 * 1024**3),
                 "memoryKiB": memory, "memoryWarn": memory["MemAvailable"] < 256 * 1024,
-                "backupBytes": backups, "journalBytes": journal, "rawRotationDays": 7, "backupLimit": 7}
+                "backupBytes": backups, "journalBytes": journal, "rawRotationDays": 7,
+                "backupLimit": None if self.offload_enabled() else 7}
 
     def time_synchronized(self):
         return command(["timedatectl", "show", "--property=NTPSynchronized", "--value"], check=False).stdout.strip() == b"yes"

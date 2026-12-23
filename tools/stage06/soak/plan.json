@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "durationSeconds": 43200,
+  "expectedRequestsPerSecond": 0.5,
+  "peakRequestsPerSecond": 12,
+  "peakSecondsPerHour": 120,
+  "minimumFreeGiB": 4,
+  "minimumFreePercent": 20,
+  "minimumAvailableMemoryMiB": 256,
+  "maximumIngestionLagP95Seconds": 120,
+  "maximumCatchupSeconds": 120,
+  "maximumEdgeP99Ms": 1000,
+  "maximumApiP99Ms": 1500
+}

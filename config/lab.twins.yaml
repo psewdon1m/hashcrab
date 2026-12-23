@@ -63,7 +63,7 @@ limits:
   disk_limited_percent: 80
   disk_safety_percent: 85
   disk_critical_percent: 90
-  max_backup_bytes: 1073741824
+  max_backup_bytes: 2147483648
 
 content:
   mode: editorial

@@ -35,6 +35,11 @@ jobs:
           test -z "$(gofmt -l .)"
       - name: Static checks
         run: go vet ./...
+      - name: Stage 6 offline recovery, telemetry and archive transfer
+        run: |
+          python3 -B -m unittest discover -s tools/stage06/soak -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/stage06/offload -p 'test_*.py' -v
+          python3 -B tools/stage06/soak/soak.py
       - name: HTTPS fixture readiness
         env:
           HASHCRAB_TWINS_EDGE_STARTUP: '1'

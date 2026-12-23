@@ -23,6 +23,17 @@ FILES = {
     "inputs/twin-plan.json": "content/twins/twin-plan.json",
     "RUNBOOK.md": "docs/stage-05/RUNBOOK.md",
 }
+for group, names in {
+    "soak": ("soak.py", "plan.py", "checkpoint.py", "runner.py", "operations.py",
+             "finalization.py", "fixture.py", "backend.py", "plan.json", "README.md"),
+    "offload": ("export.py", "pull.py", "Install-Pull.ps1", "README.md"),
+}.items():
+    for name in names:
+        FILES[f"{group}/{name}"] = f"tools/stage06/{group}/{name}"
+
+if json.loads((BASE / FILES["soak/plan.json"]).read_text())["approved"] is not False:
+    raise ValueError("an approved load plan cannot be distributed")
+
 for doc in ("directions.json", "records.json", "sources.json", "review-receipts.json", "similarity-decisions.json"):
     FILES["inputs/editorial/" + doc] = "content/editorial/" + doc
 

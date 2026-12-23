@@ -21,7 +21,7 @@ from threading import Thread
 
 from host import LABEL, MARK, NGINX, PANEL, SECRETS, atomic, command, dotenv, encode, output, parse, safe_path, tls_set
 from release_contract import extract_package, manifest, require, resolved_bundle, semver
-from stack import APP, JOBS, Stack, release_path
+from stack import APP, JOBS, MaintenanceFailure, Stack, release_path
 
 KIT = Path(__file__).resolve().parent
 
@@ -96,8 +96,7 @@ class Install:
     def backup(self, stack, dest):
         now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         filename = f"hashcrab-{now}-{secrets.token_hex(4)}.zip"
-        stock = stack.oneoff(dest, ["backup", "--config", "/configuration/lab.yaml", "--out", f"/private/backups/{filename}"])
-        return {"backup": filename, "verified": json.loads(stock)}
+        return {"backup": filename, "verified": stack.backup(dest, filename)}
 
     def restore_runtime(self, stack, old, failed):
         if old:
@@ -638,15 +637,23 @@ class Install:
             return {"state": "ROLLED_BACK", **self.switch(stack, previous, doc, identity, old, old.get("previousEdition"))}
         if args.action == "backup":
             return self.backup(stack, dest)
-        if args.action == "restore":
-            require(re.fullmatch(r"[A-Za-z0-9._-]+\.zip", args.archive) and re.fullmatch(LABEL, args.name),
-                    "backup basename and clean restore name required")
-            backup = stack.private / "backups" / args.archive
-            require(backup.is_file() and not backup.is_symlink(), "backup does not exist")
+        if args.action == "set-offload":
+            prior = stack.offload_enabled()
+            enabled = args.enabled == "true"
+            marker = self.root / "offload-enabled"
+            if enabled and not prior:
+                atomic(marker, b"", 0o600)
+            elif not enabled and prior:
+                marker.unlink()
+            return {"state": "CONFIGURED", "offloadEnabled": enabled, "backupLimit": None if enabled else 7}
+        if args.action in ("verify-backup", "restore"):
+            require(re.fullmatch(r"[A-Za-z0-9._-]+\.zip", args.archive), "backup basename required")
+            if args.action == "verify-backup":
+                return {"state": "VERIFIED_BACKUP", "verified": stack.verify_backup(dest, args.archive)}
+            require(re.fullmatch(LABEL, args.name), "clean restore name required")
             name = f"restore-{args.name}.db"
-            verified = stack.oneoff(dest, ["restore", "--path", f"/private/backups/{args.archive}",
-                                          "--target", f"/private/{name}"])
-            return {"state": "VERIFIED_RESTORE", "target": name, "verified": json.loads(verified)}
+            verified = stack.restore_backup(dest, args.archive, name)
+            return {"state": "VERIFIED_RESTORE", "target": name, "verified": verified}
         if args.action == "tls-reload":
             current = tls_set(stack.cfg)
             stack.nginx_test()
@@ -667,10 +674,7 @@ class Install:
         stack.rotate()
         stack.oneoff(dest, ["ingest", *common, "--all-files"], kind="observer")
         stack.prune()
-        old_files = sorted((stack.private / "backups").glob("hashcrab-*.zip"), reverse=True)[7:]
-        for path in old_files:
-            require(path.is_file() and not path.is_symlink(), "unsafe backup retention file")
-            path.unlink()
+        stack.prune_backups()
         return archive
 
 
@@ -710,6 +714,7 @@ def main():
         if action == "open":
             window.add_argument("--approval", required=True)
     sub.add_parser("set-mcp").add_argument("--enabled", choices=("true", "false"), required=True)
+    sub.add_parser("set-offload").add_argument("--enabled", choices=("true", "false"), required=True)
     upd = sub.add_parser("update")
     upd.add_argument("--check", action="store_true")
     upd.add_argument("--version", default="latest")
@@ -717,10 +722,14 @@ def main():
     restore = sub.add_parser("restore")
     restore.add_argument("--archive", required=True)
     restore.add_argument("--name", required=True)
+    sub.add_parser("verify-backup").add_argument("--archive", required=True)
     sub.add_parser("_job").add_argument("job", choices=JOBS)
     args = parser.parse_args()
     try:
         print(json.dumps(Install(args).run()))
+    except MaintenanceFailure as error:
+        print(f"hashcrab-deploy: {error}", file=sys.stderr)
+        return 1
     except (KeyError, OSError, ValueError, subprocess.TimeoutExpired, sqlite3.Error) as error:
         if type(error) is ValueError:
             print(f"hashcrab-deploy: {error}", file=sys.stderr)
