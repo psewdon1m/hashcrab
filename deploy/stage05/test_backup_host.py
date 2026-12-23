@@ -136,9 +136,13 @@ class HostBackupTests(unittest.TestCase):
         old = {"version": "v0.0.7", "edition": "publication-20261223T012000Z"}
         stack = Mock()
         stack.backup.side_effect = MaintenanceFailure("backup", "space", 1)
-        with patch.object(install, "state", return_value=old), patch.object(install, "check_window"):
+        # The host journal sets root ownership. This unit test checks ordering
+        # without requiring the CI runner to chown its temporary directory.
+        with patch.object(install, "state", return_value=old), patch.object(install, "check_window"), \
+             patch.object(install, "journal") as journal:
             with self.assertRaisesRegex(MaintenanceFailure, "category=space"):
                 install.activate(stack, self.root / "kit", {"version": "v0.0.8"})
+        journal.assert_called_once_with("DOWNLOADING", old["version"], "v0.0.8")
         path, name = stack.backup.call_args.args
         self.assertEqual(path, install.path(old["version"], old["edition"]))
         self.assertRegex(name, r"^hashcrab-[0-9TZ]+-[0-9a-f]{8}\.zip$")
