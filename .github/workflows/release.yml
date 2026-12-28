@@ -85,7 +85,7 @@ jobs:
             --app "$(jq -er '."containerimage.digest"' image-evidence/app-reference.json | cut -d: -f2)" \
             --reader "$(jq -er '."containerimage.digest"' image-evidence/reader-reference.json | cut -d: -f2)" \
             --epoch "$(git show -s --format=%ct "$GITHUB_SHA")" --toolchain "$(go version)" --binary /tmp/hashcrab --out compatibility
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: exact-candidate
           path: |
@@ -133,7 +133,7 @@ jobs:
           else
             sudo --preserve-env=DOCKER_CONFIG bash scripts/fixture.sh kit candidate-evidence
           fi
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: clean-candidate-evidence-${{ matrix.profile }}
@@ -157,7 +157,7 @@ jobs:
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           bash scripts/promotion.sh capture artifacts/deployment.json previous.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: previous-stable-pointers
           path: previous.json
@@ -206,7 +206,7 @@ jobs:
             docker pull --platform linux/amd64 "$pinned"
           done
           sudo --preserve-env=DOCKER_CONFIG bash scripts/fixture.sh public-kit published-evidence
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: published-evidence
