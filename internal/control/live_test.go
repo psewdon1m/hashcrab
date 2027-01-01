@@ -21,7 +21,7 @@ func TestTrafficHistoricalSlice(t *testing.T) {
 	}
 	cfg.Registry = classify.WithReflection(cfg.Registry)
 	s.Config = cfg
-	root := t.TempDir()+"/release"
+	root := t.TempDir() + "/release"
 	m, err := twins.Generate(cfg, root)
 	if err != nil {
 		t.Fatal(err)
