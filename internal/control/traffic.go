@@ -55,6 +55,8 @@ type TrafficPoint struct {
 }
 
 type TrafficRow struct {
+	Category   string `json:"category"`
+	Claim      string `json:"claim,omitempty"`
 	Time       string `json:"timestamp"`
 	Site       string `json:"siteId"`
 	Host       string `json:"host"`
@@ -76,25 +78,46 @@ type TrafficTop struct {
 	Requests int    `json:"requests"`
 }
 
+type TrafficSplit struct {
+	Own         int `json:"own"`
+	OwnArticles int `json:"ownArticleDeliveries"`
+	Agents      int `json:"knownAgents"`
+	Scanning    int `json:"likelyScanning"`
+	Other       int `json:"other"`
+}
+type AgentSlice struct {
+	Site       string `json:"site"`
+	Name       string `json:"name"`
+	Confidence string `json:"confidence"`
+	Purpose    string `json:"role"`
+	Requests   int    `json:"requests"`
+	Articles   int    `json:"uniqueArticles"`
+	First      string `json:"first"`
+}
 type Traffic struct {
-	Filters        TrafficFilter      `json:"filters"`
-	Available      bool               `json:"sourceAvailable"`
-	Coverage       string             `json:"coverage"`
-	UpdatedAt      time.Time          `json:"updatedAt"`
-	LastIngest     string             `json:"lastIngestAt,omitempty"`
-	Step           int                `json:"stepSeconds"`
-	Requests       int                `json:"requests"`
-	Verified       int                `json:"verifiedRequests"`
-	Claimed        int                `json:"claimedRequests"`
-	Unknown        int                `json:"unknownRequests"`
-	VerifiedAgents int                `json:"verifiedAgents"`
-	StatusCounts   [6]int             `json:"statusCounts"`
-	ErrorRate      aggregate.Fraction `json:"errorRate"`
-	Bytes          int64              `json:"responseBytes"`
-	P95            *int64             `json:"p95LatencyMs"`
-	Series         []TrafficPoint     `json:"series"`
-	Top            []TrafficTop       `json:"topPages"`
-	Rows           []TrafficRow       `json:"rows"`
+	Split            TrafficSplit       `json:"breakdown"`
+	Registry         string             `json:"registryVersion"`
+	ReflectionSource string             `json:"reflectionRetrievedAt,omitempty"`
+	ReflectionState  string             `json:"reflectionState,omitempty"`
+	Agents           []AgentSlice       `json:"agentSlices"`
+	Filters          TrafficFilter      `json:"filters"`
+	Available        bool               `json:"sourceAvailable"`
+	Coverage         string             `json:"coverage"`
+	UpdatedAt        time.Time          `json:"updatedAt"`
+	LastIngest       string             `json:"lastIngestAt,omitempty"`
+	Step             int                `json:"stepSeconds"`
+	Requests         int                `json:"requests"`
+	Verified         int                `json:"verifiedRequests"`
+	Claimed          int                `json:"claimedRequests"`
+	Unknown          int                `json:"unknownRequests"`
+	VerifiedAgents   int                `json:"verifiedAgents"`
+	StatusCounts     [6]int             `json:"statusCounts"`
+	ErrorRate        aggregate.Fraction `json:"errorRate"`
+	Bytes            int64              `json:"responseBytes"`
+	P95              *int64             `json:"p95LatencyMs"`
+	Series           []TrafficPoint     `json:"series"`
+	Top              []TrafficTop       `json:"topPages"`
+	Rows             []TrafficRow       `json:"rows"`
 }
 
 type filterOption struct {
@@ -239,7 +262,12 @@ WITH hosts AS MATERIALIZED (
 ), selected AS (
 	SELECT f.timestamp_utc ts,f.request_id id,f.ingested_at ingested,f.site_id site,
 	 CASE WHEN f.hostname=hosts.agent THEN 'agent' ELSE 'public' END host,
-	 CASE WHEN p.site_id=f.site_id THEN p.id ELSE '' END page,
+	 CASE WHEN tr.page IS NOT NULL AND COALESCE(f.page_id,'') IN ('',tr.page) THEN tr.page
+	      WHEN p.site_id=f.site_id AND NOT EXISTS (SELECT 1 FROM twins_windows w WHERE w.experiment=f.experiment_id) THEN p.id ELSE '' END page,
+	 tr.kind kind, f.endpoint_fingerprint fingerprint,
+	 CASE WHEN ` + classify.ProbeSQL + ` OR f.traffic_origin='internal' THEN 1 ELSE 0 END own,
+	 COALESCE(CASE WHEN c.registry_version GLOB 'twins-registry.v1*' THEN COALESCE(a.agent_name,ca.agent_name) END,CASE WHEN f.normalized_user_agent='Go-http-client/1.1' AND f.route_class='indexnow_key' THEN 'Go key client (unconfirmed)' WHEN instr(lower(f.normalized_user_agent),'reflectionbot')>0 THEN 'Reflectionbot'
+	 WHEN instr(lower(f.normalized_user_agent),'bot')>0 OR instr(lower(f.normalized_user_agent),'crawler')>0 THEN 'Unlisted crawler claim' ELSE '' END) claim,
 	 f.method method,f.route_class route,f.status status,f.response_bytes bytes,f.latency_ms latency,
 	 COALESCE(c.identity_confidence,'PENDING') confidence,
 	 COALESCE(c.automation_class,'pending') class,
@@ -249,6 +277,8 @@ WITH hosts AS MATERIALIZED (
 	FROM request_facts f
 	JOIN hosts ON hosts.id=f.site_id
 	LEFT JOIN pages p ON p.id=f.page_id
+	LEFT JOIN twins_routes tr ON tr.experiment=f.experiment_id AND tr.snapshot=f.content_snapshot_version
+	 AND tr.site=f.site_id AND tr.host=f.hostname AND tr.path=f.path_normalized AND tr.class=f.route_class AND tr.representation=f.representation
 	LEFT JOIN classification_events c ON c.request_id=f.request_id AND c.classifier_version=? AND c.registry_version=?
 	LEFT JOIN registry_agents a ON a.registry_version=c.registry_version AND a.agent_id=c.agent_id AND a.provider_id=c.provider_id
 	LEFT JOIN registry_agents ca ON ca.registry_version=c.registry_version AND c.identity_confidence='CLAIMED_ONLY' AND ca.agent_id=(
@@ -257,7 +287,21 @@ WITH hosts AS MATERIALIZED (
 	WHERE f.timestamp_utc>=? AND f.timestamp_utc<? AND f.traffic_origin=?
 	AND (f.hostname=hosts.public OR f.hostname=hosts.agent)
 	%s
-), filtered AS (SELECT * FROM selected WHERE %s)
+), slice AS (SELECT * FROM selected WHERE %s),
+ times AS (
+ SELECT id,site,host,fingerprint,ts,status,
+ LAG(ts) OVER (PARTITION BY site,host,fingerprint ORDER BY ts,id) previous
+ FROM slice WHERE own=0 AND agent='' AND fingerprint<>''
+ ), groups AS (
+ SELECT id,status,site,host,fingerprint,
+ SUM(CASE WHEN previous IS NULL OR unixepoch(ts)-unixepoch(previous)>10 THEN 1 ELSE 0 END)
+ OVER (PARTITION BY site,host,fingerprint ORDER BY ts,id) burst FROM times
+ ), runs AS (
+ SELECT id,COUNT(*) OVER series size,SUM(status=404) OVER series missing
+ FROM groups WINDOW series AS (PARTITION BY site,host,fingerprint,burst)
+ ), filtered AS (SELECT s.*,CASE WHEN own=1 THEN 'own' WHEN agent<>'' AND confidence IN ('VERIFIED_CIDR','VERIFIED_DNS','CRYPTOGRAPHIC') THEN 'agent'
+ WHEN b.size>=20 AND b.missing*10>=b.size*9 THEN 'scanning' ELSE 'other' END category
+ FROM slice s LEFT JOIN runs b ON b.id=s.id)
 `
 
 type trafficQuery struct {
@@ -348,6 +392,20 @@ func (s *Server) readTraffic(ctx context.Context, q url.Values, summaryOnly bool
 	}
 	query := buildTrafficQuery(ds, classifier, registry, f, trafficWindow)
 	data := Traffic{Filters: f, UpdatedAt: now, Rows: []TrafficRow{}, Top: []TrafficTop{}, Series: []TrafficPoint{}}
+	data.Registry = registry
+	if s.Config.IsTwins() {
+		data.ReflectionState = "unavailable"
+		err = tx.QueryRowContext(ctx, `SELECT retrieved_at FROM provider_registry_sources WHERE registry_version_id=? AND provider_id='reflection' AND schema_version='prefixes-json.v1'`, registry).Scan(&data.ReflectionSource)
+		if err != nil && err != sql.ErrNoRows {
+			return Traffic{}, err
+		}
+		if fetched, parseErr := time.Parse(time.RFC3339Nano, data.ReflectionSource); parseErr == nil {
+			data.ReflectionState = "stale"
+			if age := now.Sub(fetched); age >= 0 && age <= 7*24*time.Hour {
+				data.ReflectionState = "fresh"
+			}
+		}
+	}
 	if err := tx.QueryRowContext(ctx, `SELECT COALESCE(MAX(last_checked_at),'') FROM ingestion_reconciliations`).Scan(&data.LastIngest); err != nil {
 		return Traffic{}, err
 	}
@@ -386,6 +444,9 @@ func readTrafficStats(ctx context.Context, tx *sql.Tx, query trafficQuery, data 
 	if err != nil {
 		return err
 	}
+	if err = readTrafficSplit(ctx, tx, query, data); err != nil {
+		return err
+	}
 	data.ErrorRate = aggregate.Ratio(data.StatusCounts[4]+data.StatusCounts[5], data.Requests)
 	if summaryOnly {
 		return nil
@@ -413,9 +474,33 @@ func readTrafficStats(ctx context.Context, tx *sql.Tx, query trafficQuery, data 
 	return rows.Err()
 }
 
+func readTrafficSplit(ctx context.Context, tx *sql.Tx, query trafficQuery, data *Traffic) error {
+	split := &data.Split
+	err := tx.QueryRowContext(ctx, query.cte+`SELECT COALESCE(SUM(category='own'),0),COALESCE(SUM(category='own' AND kind='article' AND method='GET' AND status=200 AND bytes>0 AND route='content_html' AND page<>''),0),
+ COALESCE(SUM(category='agent'),0),COALESCE(SUM(category='scanning'),0),COALESCE(SUM(category='other'),0) FROM filtered`, query.args...).Scan(&split.Own, &split.OwnArticles, &split.Agents, &split.Scanning, &split.Other)
+	if err != nil {
+		return err
+	}
+	rows, err := tx.QueryContext(ctx, query.cte+`SELECT site,claim,confidence,purpose,COUNT(*),COUNT(DISTINCT CASE WHEN kind='article' AND method='GET' AND status=200 AND bytes>0 AND route='content_html' THEN page END),MIN(ts)
+ FROM filtered WHERE own=0 AND claim<>'' GROUP BY site,claim,confidence,purpose ORDER BY site,claim,confidence,purpose`, query.args...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	data.Agents = []AgentSlice{}
+	for rows.Next() {
+		var item AgentSlice
+		if err = rows.Scan(&item.Site, &item.Name, &item.Confidence, &item.Purpose, &item.Requests, &item.Articles, &item.First); err != nil {
+			return err
+		}
+		data.Agents = append(data.Agents, item)
+	}
+	return rows.Err()
+}
+
 func readTrafficRows(ctx context.Context, tx *sql.Tx, query trafficQuery, data *Traffic) error {
 	args := append(slices.Clone(query.args), data.Filters.Limit, (data.Filters.Page-1)*data.Filters.Limit)
-	rows, err := tx.QueryContext(ctx, query.cte+`SELECT ts,site,host,page,method,route,agent,purpose,class,confidence,status,bytes,latency
+	rows, err := tx.QueryContext(ctx, query.cte+`SELECT ts,site,host,page,method,route,agent,purpose,class,confidence,status,bytes,latency,category,claim
 		FROM filtered ORDER BY ts DESC,id DESC LIMIT ? OFFSET ?`, args...)
 	if err != nil {
 		return err
@@ -423,7 +508,7 @@ func readTrafficRows(ctx context.Context, tx *sql.Tx, query trafficQuery, data *
 	defer rows.Close()
 	for rows.Next() {
 		var item TrafficRow
-		if err := rows.Scan(&item.Time, &item.Site, &item.Host, &item.Page, &item.Method, &item.Route, &item.Agent, &item.Purpose, &item.Class, &item.Confidence, &item.Status, &item.Bytes, &item.Latency); err != nil {
+		if err := rows.Scan(&item.Time, &item.Site, &item.Host, &item.Page, &item.Method, &item.Route, &item.Agent, &item.Purpose, &item.Class, &item.Confidence, &item.Status, &item.Bytes, &item.Latency, &item.Category, &item.Claim); err != nil {
 			return err
 		}
 		item.Time += "Z"

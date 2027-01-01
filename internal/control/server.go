@@ -19,6 +19,7 @@ import (
 
 	"github.com/hashcrab/hashcrab/internal/aggregate"
 	"github.com/hashcrab/hashcrab/internal/audit"
+	"github.com/hashcrab/hashcrab/internal/classify"
 	"github.com/hashcrab/hashcrab/internal/config"
 	"github.com/hashcrab/hashcrab/internal/ops"
 	"github.com/hashcrab/hashcrab/internal/report"
@@ -65,6 +66,7 @@ type Server struct {
 
 func NewServer(db *sql.DB, cfg config.Config, auth *Auth) (*Server, error) {
 	tmpl, err := template.New("").Funcs(template.FuncMap{
+		"deref": func(value *bool) bool { return value != nil && *value },
 		"ratio": formatFraction,
 		"peak": func(points []TrafficPoint) int {
 			peak := 1
@@ -373,6 +375,22 @@ func (s *Server) system(ctx context.Context) (PageData, error) {
 		{"Aggregator", "Completed runs", "SELECT MAX(completed_at) FROM aggregation_runs WHERE status='COMPLETED'", 30 * time.Minute},
 		{"Verified backup", "Backup audit", "SELECT MAX(occurred_at) FROM audit_events WHERE action='backup_verified' AND outcome='success'", 48 * time.Hour},
 	} {
+		if s.Config.IsTwins() {
+			switch check.name {
+			case "Classifier":
+				state, detail, err := classify.Health(ctx, s.DB, s.Now())
+				if err != nil {
+					return data, err
+				}
+				data.Rows = append(data.Rows, []string{check.name, state, detail})
+				continue
+			case "Aggregator":
+				data.Rows = append(data.Rows, []string{check.name, "On demand", "Twins report reads request facts and classifications on request · closed windows use a frozen report"})
+				continue
+			case "Verified backup":
+				check.interval = 24*time.Hour + 15*time.Minute
+			}
+		}
 		var measured sql.NullString
 		if err := s.DB.QueryRowContext(ctx, check.query).Scan(&measured); err != nil {
 			return data, err

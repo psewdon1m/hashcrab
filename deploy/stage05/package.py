@@ -15,6 +15,8 @@ FILES = {
     "deploy.sh": "deploy/stage05/deploy.sh",
     "deploy.py": "deploy/stage05/deploy.py",
     "host.py": "deploy/stage05/host.py",
+    "public_probe.py": "deploy/stage05/public_probe.py",
+    "gateway.py": "deploy/stage05/gateway.py",
     "stack.py": "deploy/stage05/stack.py",
     "release_contract.py": "deploy/stage05/release_contract.py",
     "compose.yaml": "deploy/stage05/compose.yaml",

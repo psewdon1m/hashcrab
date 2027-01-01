@@ -101,6 +101,7 @@ type Measurement struct {
 	Policy            string               `json:"policyVersion"`
 	Window            Window               `json:"window"`
 	Quality           SourceQuality        `json:"quality"`
+	Gaps              []Gap                `json:"gaps,omitempty"`
 	Preliminary       bool                 `json:"preliminary"`
 	Coverage          Coverage             `json:"coverage"`
 	Pairs             []PairResult         `json:"pairs"`
@@ -243,6 +244,19 @@ func ImportWindowWithRegistry(ctx context.Context, db *sql.DB, cfg config.Config
 			}
 		}
 		return tx.Commit()
+	}
+	kinds := map[string]string{}
+	for _, page := range m.Pages {
+		kinds[page.ID] = page.Kind
+	}
+	for _, route := range m.Routes {
+		if route.Page == "" {
+			continue
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO twins_routes VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`,
+			m.Experiment, m.Snapshot, route.Site, route.Host, route.Path, route.Class, route.Format, route.Page, kinds[route.Page]); err != nil {
+			return err
+		}
 	}
 	for _, p := range m.Pairs {
 		if _, err = tx.ExecContext(ctx, `INSERT INTO twins_pairs(window_id,pair_id,source_id,hub,path,v1_id,v0_id) VALUES(?,?,?,?,?,?,?)`, id, p.PairID, p.SourceID, p.Hub, p.Path, p.V1ID, p.V0ID); err != nil {
@@ -410,7 +424,7 @@ func measure(ctx context.Context, db queryer, w Window) (Measurement, error) {
  FROM request_facts f LEFT JOIN classification_events c ON c.request_id=f.request_id AND c.registry_version=? AND c.classifier_version=?
  LEFT JOIN registry_agents a ON a.registry_version=c.registry_version AND a.agent_id=c.agent_id AND a.provider_id=c.provider_id
  WHERE f.experiment_id=? AND f.content_snapshot_version=? AND f.edge_policy_version=? AND f.timestamp_utc>=? AND f.timestamp_utc<?
- AND f.traffic_origin='external' AND f.method='GET' AND f.status=200 AND f.response_bytes>0 AND f.route_class='content_html' AND f.representation='html'
+ AND f.traffic_origin='external' AND NOT `+classify.ProbeSQL+` AND f.method='GET' AND f.status=200 AND f.response_bytes>0 AND f.route_class='content_html' AND f.representation='html'
  ORDER BY f.timestamp_utc,f.request_id`, w.Registry, w.Classifier, w.Manifest.Experiment, w.Manifest.Snapshot, PolicyVersion, sqlTime(w.Start), sqlTime(w.End))
 	if err != nil {
 		return m, err
@@ -466,7 +480,17 @@ func measure(ctx context.Context, db queryer, w Window) (Measurement, error) {
 	if err != nil {
 		return m, err
 	}
-	valid := w.State != "INVALID" && m.Quality.Failures == 0 && m.Quality.Collisions == 0 && m.Quality.Unclassified == 0
+	m.Gaps, err = gaps(ctx, db, w.ID)
+	if err != nil {
+		return m, err
+	}
+	continuous := true
+	for _, gap := range m.Gaps {
+		if gap.Reason != "probe_missing" && !strings.HasPrefix(gap.Reason, "probe_unknown:") {
+			continuous = false
+		}
+	}
+	valid := continuous && w.State != "INVALID" && m.Quality.Failures == 0 && m.Quality.Collisions == 0 && m.Quality.Unclassified == 0
 	m.Coverage, err = Calculate(cells(m.Pairs, "", ""), len(providers), valid)
 	if err != nil {
 		return m, err

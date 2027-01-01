@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"regexp"
@@ -32,14 +33,15 @@ type networkRule struct {
 }
 
 type Classifier struct {
-	DB         *sql.DB
-	Protector  *privacy.Protector
-	Registry   string
-	agents     []agentRule
-	networks   []networkRule
-	Now        func() time.Time
-	Resolver   DNSResolver
-	strictRole bool
+	DB                *sql.DB
+	Protector         *privacy.Protector
+	Registry          string
+	agents            []agentRule
+	networks          []networkRule
+	Now               func() time.Time
+	Resolver          DNSResolver
+	reflectionFetched time.Time
+	strictRole        bool
 }
 
 type DNSResolver interface {
@@ -76,6 +78,14 @@ func New(db *sql.DB, protector *privacy.Protector, cfg config.RegistryConfig) (*
 	}
 	if db == nil {
 		return c, nil
+	}
+	if cfg.UnambiguousRole {
+		var retrieved string
+		err := db.QueryRow("SELECT retrieved_at FROM provider_registry_sources WHERE registry_version_id=? AND provider_id='reflection' AND source_url=? AND schema_version='prefixes-json.v1' AND status='ACTIVE'", cfg.Version, reflectionSource).Scan(&retrieved)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
+		}
+		c.reflectionFetched, _ = time.Parse(time.RFC3339Nano, retrieved)
 	}
 	rules, err := storedRules(db, cfg.Version)
 	if err != nil {
@@ -234,7 +244,7 @@ func (c *Classifier) RunPending(ctx context.Context, limit int) (int, error) {
 	if limit <= 0 {
 		limit = 250
 	}
-	rows, err := c.DB.QueryContext(ctx, `SELECT rf.request_id,rf.normalized_user_agent,rf.traffic_origin,rf.endpoint_fingerprint,
+	rows, err := c.DB.QueryContext(ctx, `SELECT rf.request_id,rf.normalized_user_agent,rf.traffic_origin,rf.route_class,rf.endpoint_fingerprint,
 		rf.fingerprint_version,rf.key_epoch,rp.encrypted_source_ip,rp.encryption_nonce,rp.encryption_key_epoch
 		FROM request_facts rf
 		LEFT JOIN request_private rp ON rp.request_id=rf.request_id
@@ -245,13 +255,13 @@ func (c *Classifier) RunPending(ctx context.Context, limit int) (int, error) {
 	}
 	defer rows.Close()
 	type pending struct {
-		requestID, ua, origin, fingerprint, fpVersion, keyEpoch string
-		ciphertext, nonce, encryptionEpoch                      sql.NullString
+		requestID, ua, origin, route, fingerprint, fpVersion, keyEpoch string
+		ciphertext, nonce, encryptionEpoch                             sql.NullString
 	}
 	var batch []pending
 	for rows.Next() {
 		var p pending
-		if err := rows.Scan(&p.requestID, &p.ua, &p.origin, &p.fingerprint, &p.fpVersion, &p.keyEpoch, &p.ciphertext, &p.nonce, &p.encryptionEpoch); err != nil {
+		if err := rows.Scan(&p.requestID, &p.ua, &p.origin, &p.route, &p.fingerprint, &p.fpVersion, &p.keyEpoch, &p.ciphertext, &p.nonce, &p.encryptionEpoch); err != nil {
 			return 0, err
 		}
 		batch = append(batch, p)
@@ -264,6 +274,9 @@ func (c *Classifier) RunPending(ctx context.Context, limit int) (int, error) {
 		var ip net.IP
 		if p.ciphertext.Valid && c.Protector != nil {
 			ip, _ = c.Protector.Unprotect(p.requestID, privacy.ProtectedIP{Ciphertext: p.ciphertext.String, Nonce: p.nonce.String, EncryptionKeyEpoch: p.encryptionEpoch.String})
+		}
+		if IsProbe(p.ua, p.route) {
+			p.origin = "internal"
 		}
 		decision, decideErr := c.DecideContext(ctx, p.ua, p.origin, ip, p.fingerprint)
 		if decideErr != nil {
@@ -282,6 +295,20 @@ func (c *Classifier) RunPending(ctx context.Context, limit int) (int, error) {
 	}
 	return count, nil
 }
+
+// Probe labels are diagnostic, never proof of an agent identity.
+func IsProbe(ua, route string) bool {
+	switch strings.SplitN(ua, "/", 2)[0] {
+	case "HashCrab-ReadOnly-Duty", "HashCrab-Day0-Validation", "HashCrab-Public-Probe", "HashCrab-IndexNow-Key", "HashCrabMonitor":
+		return true
+	}
+	return false
+}
+
+const ProbeSQL = `(f.normalized_user_agent IN ('HashCrab-ReadOnly-Duty','HashCrab-Day0-Validation','HashCrab-Public-Probe','HashCrab-IndexNow-Key','HashCrabMonitor')
+ OR f.normalized_user_agent GLOB 'HashCrab-ReadOnly-Duty/*' OR f.normalized_user_agent GLOB 'HashCrab-Day0-Validation/*'
+ OR f.normalized_user_agent GLOB 'HashCrab-Public-Probe/*' OR f.normalized_user_agent GLOB 'HashCrab-IndexNow-Key/*'
+ OR f.normalized_user_agent GLOB 'HashCrabMonitor/*' OR EXISTS(SELECT 1 FROM twins_confirmed_key_checks k WHERE k.request_id=f.request_id))`
 
 func (c *Classifier) Decide(userAgent, origin string, ip net.IP) Decision {
 	if origin != "external" {
@@ -341,6 +368,12 @@ func (c *Classifier) unambiguous(userAgent string, ip net.IP) Decision {
 		if ip == nil || !n.Network.Contains(ip) {
 			continue
 		}
+		if n.ProviderID == "reflection" {
+			age := c.Now().Sub(c.reflectionFetched)
+			if c.reflectionFetched.IsZero() || age < 0 || age > 7*24*time.Hour {
+				continue
+			}
+		}
 		verified[n.ProviderID] = true
 		if len(claims) == 1 && n.ProviderID == claims[0].ProviderID && (n.AgentID == "" || n.AgentID == claims[0].Agent.ID) {
 			eligible = true
@@ -356,7 +389,7 @@ func (c *Classifier) unambiguous(userAgent string, ip net.IP) Decision {
 			return Decision{ProviderID: provider, AutomationClass: "verified_provider", VerificationMethod: "official_cidr", IdentityConfidence: "VERIFIED_PROVIDER"}
 		}
 	}
-	if len(claims) == 1 && len(verified) == 0 {
+	if len(claims) == 1 && (len(verified) == 0 || claims[0].ProviderID == "reflection") {
 		a := claims[0]
 		return Decision{ClaimedAgent: a.Agent.CanonicalName, ProviderID: a.ProviderID, AgentID: a.Agent.ID,
 			AutomationClass: "claimed_automation", VerificationMethod: "user_agent", IdentityConfidence: "CLAIMED_ONLY"}

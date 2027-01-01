@@ -83,6 +83,25 @@ def verify(path, row):
                       manifest["recordCounts"][table], "record-count")
 
 
+def freshness(rows, now):
+    latest = max(row["name"] for row in rows)
+    stamp = datetime.datetime.strptime(latest[9:25], "%Y%m%dT%H%M%SZ").replace(tzinfo=datetime.timezone.utc)
+    age = int((now - stamp).total_seconds())
+    return dict(latestVerifiedSource=stamp.isoformat(), latestDelivered=stamp.isoformat(),
+                sourceAgeSeconds=age, sourceFresh=0 <= age <= 87300, deliveredFresh=0 <= age <= 87300)
+
+
+def diagnostic(stage, error):
+    result = dict(ok=False, stage=stage, error=type(error).__name__)
+    if isinstance(error, subprocess.CalledProcessError):
+        result["code"] = error.returncode
+    elif isinstance(error, OSError):
+        result["code"] = error.errno
+    if type(error) is ValueError and re.fullmatch("[a-z0-9-]+", str(error)):
+        result["check"] = str(error)
+    return result
+
+
 def pull(root, send, allow_cleanup):
     rows = send({"op": "list"})["files"]
     check(isinstance(rows, list) and rows and len({r["name"] for r in rows}) == len(rows), "inventory")
@@ -111,6 +130,7 @@ def pull(root, send, allow_cleanup):
         check(reply["accepted"] == len(rows), "ack")
         removed = len(reply["removed"])
     return dict(verified=len(rows), downloaded=received, bytes=sum(r["size"] for r in rows),
+                **freshness(rows, datetime.datetime.now(datetime.timezone.utc)),
                 removed=removed, cleanup=allow_cleanup)
 
 
@@ -125,11 +145,18 @@ def main():
     os.umask(0o077)
     root = args.out.resolve(strict=True)
     try:
-        report = dict(ok=True, **pull(root, transport(args), args.ack))
+        stage = "profile"
+        ssh = transport(args)
+        stage = "inventory"
+        def send(request, stream=None):
+            nonlocal stage
+            stage = request["op"]
+            reply = ssh(request, stream)
+            stage = "verification" if stage == "get" else stage
+            return reply
+        report = dict(ok=True, **pull(root, send, args.ack))
     except Exception as error:
-        report = dict(ok=False, error=type(error).__name__)
-        if type(error) is ValueError and re.fullmatch("[a-z0-9-]+", str(error)):
-            report["check"] = str(error)
+        report = diagnostic(stage, error)
     report["utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     line = json.dumps(report)
     with (root / "transfers.jsonl").open("a", encoding="utf-8") as f:

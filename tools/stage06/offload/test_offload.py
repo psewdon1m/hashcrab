@@ -63,6 +63,31 @@ class Transfer(unittest.TestCase):
         finally:
             os.close(directory)
 
+    def test_delivery_freshness_and_retry(self):
+        import datetime
+        import subprocess
+        newest = self.root / "hashcrab-20261206T142000Z-bbcdecda.zip"
+        fixture(newest)
+        def interrupted(request, stream=None):
+            if request["op"] == "get":
+                stream.write(b"partial")
+                raise subprocess.CalledProcessError(255, ["ssh", "private"])
+            return self.send(request, stream)
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            pull.pull(self.pc, interrupted, True)
+        self.assertEqual(pull.diagnostic("get", caught.exception),
+                         dict(ok=False, stage="get", error="CalledProcessError", code=255))
+        self.assertEqual(list(self.pc.iterdir()), [])
+        self.assertNotIn("ack", self.calls)
+        self.assertTrue(newest.exists())
+        self.assertEqual(pull.pull(self.pc, self.send, False)["downloaded"], 6)
+        report = pull.pull(self.pc, self.send, False)
+        self.assertEqual((report["verified"], report["downloaded"]), (6, 0))
+        rows = self.send({"op": "list"})["files"]
+        now = datetime.datetime(2026, 12, 6, 15, tzinfo=datetime.timezone.utc)
+        self.assertTrue(pull.freshness(rows, now)["sourceFresh"])
+        self.assertFalse(pull.freshness(rows, now + datetime.timedelta(days=2))["deliveredFresh"])
+
     def test_only_confirmed_old_files_with_two_generations_retained(self):
         self.assertEqual(pull.pull(self.pc, self.send, False)["downloaded"], 5)
         self.assertTrue(all(p.exists() for p in self.paths))

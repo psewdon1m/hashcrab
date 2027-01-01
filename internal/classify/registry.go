@@ -66,6 +66,21 @@ type RegistryUpdate struct {
 }
 
 // FetchRegistry reads and validates the feeds without taking a SQLite writer lock.
+const reflectionSource = "https://reflection.ai/bot/ips.json"
+
+// Extend only fetched twins registries. Existing windows retain their immutable seed and range set.
+func WithReflection(cfg config.RegistryConfig) config.RegistryConfig {
+	if cfg.Version != "twins-registry.v1" || !cfg.UnambiguousRole {
+		return cfg
+	}
+	cfg.Providers = append(append([]config.ProviderConfig(nil), cfg.Providers...), config.ProviderConfig{
+		ID: "reflection", Name: "Reflection AI",
+		Sources: []config.RegistrySourceConfig{{URL: reflectionSource, AgentID: "reflection:reflectionbot", Format: "prefixes_json"}},
+		Agents:  []config.AgentConfig{{ID: "reflection:reflectionbot", CanonicalName: "Reflectionbot", Purpose: "ai_training", UserAgentPattern: `(?i)\bReflectionbot\b`}},
+	})
+	return cfg
+}
+
 func FetchRegistry(ctx context.Context, cfg config.RegistryConfig, client *http.Client) (*RegistryUpdate, error) {
 	if client == nil {
 		client = &http.Client{Timeout: 15 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {

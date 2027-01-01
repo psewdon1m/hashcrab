@@ -22,6 +22,23 @@ class HostBackupTests(unittest.TestCase):
         self.archives = self.stack.private / "backups"
         self.archives.mkdir()
 
+    def test_delayed_delivery_is_distinct_from_retained_bytes(self):
+        with patch.object(self.stack, "offload_enabled", return_value=True):
+            archive = self.archives / "hashcrab-20261201T012345Z-01234567.zip"
+            archive.write_bytes(b"confirmed")
+            self.assertIsNone(self.stack.delivery([archive])["pendingBytes"])
+            info = archive.stat()
+            marker = self.archives / ".delivered.json"
+            marker.write_text(json.dumps(dict(at=1, files={archive.name: [info.st_size, info.st_mtime_ns, info.st_ino]})))
+            marker.chmod(0o600)
+            with patch("stack.APP", info.st_uid):
+                for n in range(2, 5):
+                    (self.archives / f"hashcrab-2026120{n}T012345Z-01234567.zip").write_bytes(b"waiting")
+                report = self.stack.delivery(list(self.archives.glob("*.zip")))
+                self.assertEqual((report["confirmedBytes"], report["pendingCount"], report["pendingBytes"]), (9, 3, 21))
+                archive.write_bytes(b"different size")
+                self.assertEqual(self.stack.delivery([archive])["confirmedBytes"], 0)
+
     def test_space_floor_uses_larger_limit_and_accepts_boundary(self):
         for total, reserve in ((19 * GIB, 4 * GIB), (25 * GIB + 1, 5 * GIB + 1)):
             work = 900 << 20

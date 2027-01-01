@@ -222,6 +222,7 @@ func verifyPublicIndexKey(ctx context.Context, client *http.Client, host, key st
 	if err != nil {
 		return errors.New("IndexNow key URL invalid")
 	}
+	req.Header.Set("User-Agent", "HashCrab-IndexNow-Key/1.0")
 	resp, err := client.Do(req)
 	if err != nil {
 		return errors.New("IndexNow HTTPS key verification failed")

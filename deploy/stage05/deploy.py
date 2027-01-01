@@ -2,7 +2,7 @@
 """Host operator for an authenticated HashCrab deployment package."""
 import argparse
 import base64
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import fcntl
 from getpass import getpass
@@ -19,6 +19,7 @@ import sys
 import tempfile
 from threading import Thread
 
+import gateway
 from host import LABEL, MARK, NGINX, PANEL, SECRETS, atomic, command, dotenv, encode, output, parse, safe_path, tls_set
 from release_contract import extract_package, manifest, require, resolved_bundle, semver
 from stack import APP, JOBS, MaintenanceFailure, Stack, release_path
@@ -182,18 +183,20 @@ class Install:
             os.chown(target, APP, APP)
             original = stack.private / "observation.db"
             clone = target / original.name
-            with sqlite3.connect(original.as_uri() + "?mode=ro", uri=True) as live, sqlite3.connect(clone) as copied:
+            with closing(sqlite3.connect(original.as_uri() + "?mode=ro", uri=True)) as live, closing(sqlite3.connect(clone)) as copied:
                 live.backup(copied)
                 before = copied.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()
-            os.chown(clone, APP, APP)
+            for part in target.glob("observation.db*"):
+                os.chown(part, APP, APP)
             stack.oneoff(dest, ["migrate", "--config", "/configuration/lab.yaml"], private=target)
-            with sqlite3.connect(clone) as copied:
+            with closing(sqlite3.connect(clone)) as copied:
                 after = copied.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()
-                require(before == after and copied.execute("PRAGMA integrity_check").fetchone() == ("ok",),
+                allowed = after == before or after == before + [("008_continuity.sql",)]
+                require(allowed and copied.execute("PRAGMA integrity_check").fetchone() == ("ok",),
                         "candidate schema is incompatible with offline rollback")
 
     def window(self, stack, id=None):
-        query = """SELECT w.id, w.state, w.manifest_hash, w.registry_version, w.registry_hash, w.starts_at, w.ends_at, w.admission_mode,
+        query = """SELECT w.id, w.state, w.manifest_hash, w.registry_version, w.registry_hash, w.starts_at, w.ends_at, w.admission_mode, w.admission_sha256, w.admitted_at, w.opened_at,
                    (SELECT max(retrieved_at) FROM provider_registry_sources s
                     WHERE s.registry_version_id=w.registry_version AND s.schema_version='prefixes-json.v1') AS registryRetrievedAt
                    FROM twins_windows w """
@@ -249,11 +252,21 @@ class Install:
         key = stack.index_key()
         with sqlite3.connect((stack.private / "observation.db").as_uri() + "?mode=ro", uri=True) as db:
             db.row_factory = sqlite3.Row
-            rows = db.execute("""SELECT window_id AS window,mode,state,COUNT(*) AS count,
+            rows = db.execute("""SELECT window_id AS window,mode,state,COUNT(*) AS count,MAX(last_status) AS httpStatus,
                     MAX(attempted_at) AS lastAttempt,SUM(attempts) AS attempts,MIN(next_attempt) AS nextAttempt
                 FROM twins_index_queue WHERE (? IS NULL OR window_id=?)
                 GROUP BY window_id,mode,state ORDER BY window_id,mode,state""", (window, window)).fetchall()
+            visits = db.execute("""SELECT w.id,COUNT(*),MAX(f.timestamp_utc) FROM request_facts f
+                 JOIN twins_windows w ON w.experiment=f.experiment_id AND w.snapshot=f.content_snapshot_version
+                 JOIN classification_events c ON c.request_id=f.request_id AND c.registry_version=w.registry_version AND c.classifier_version=w.classifier_version
+                 WHERE f.traffic_origin='external' AND f.route_class='indexnow_key' AND f.status=200 AND f.method='GET' AND f.response_bytes>0
+                 AND c.agent_id='microsoft:bingbot' AND c.identity_confidence IN ('VERIFIED_CIDR','VERIFIED_DNS')
+                 AND f.timestamp_utc>=w.starts_at AND f.timestamp_utc<w.ends_at AND (? IS NULL OR w.id=?)
+                 AND f.timestamp_utc>=(SELECT MIN(attempted_at) FROM twins_index_queue WHERE window_id=w.id AND mode='live' AND last_status=202)
+                 GROUP BY w.id""", (window, window)).fetchall()
         return {"state": "PREPARED" if stack.index_public.is_file() else "OFF",
+                "keyVisits": [dict(window=w, verifiedVisits=n, lastVisit=at) for w, n, at in visits],
+                "awaitingKey": "local queue state, review provider evidence without resending",
                 "keySha256": sha256(key.encode()).hexdigest() if key else None,
                 "publicGate": stack.gate.exists(), "queue": [dict(row) for row in rows]}
 
@@ -361,7 +374,7 @@ class Install:
         fixture = ["--fixture-at", args.fixture_at] if args.fixture_at else []
         require(not fixture or stack.fixture, "a simulated clock requires the reserved-zone fixture")
         if args.action == "close":
-            stack.close_gate()
+            gateway.revoke(stack)
             current = self.window(stack)
             if current:
                 stack.oneoff(dest, ["twins-invalidate", *cli, "--window", current["id"], "--reason", "operator-stop", *fixture])
@@ -374,7 +387,7 @@ class Install:
             require(current and current["state"] in ("OBSERVING", "CLOSED"), "an observing or frozen window is required")
             now = datetime.fromisoformat(args.fixture_at) if fixture else datetime.now(timezone.utc)
             require(datetime.fromisoformat(current["ends_at"]).replace(tzinfo=timezone.utc) <= now, "freeze is outside the closing interval")
-            stack.close_gate()
+            gateway.revoke(stack)
             return json.loads(stack.oneoff(dest, ["twins-freeze", *cli]))
         if args.action == "window-prepare":
             self.check_window(stack)
@@ -406,6 +419,7 @@ class Install:
                 atomic(reviewed, source.read_bytes(), 0o400, APP)
                 return json.loads(stack.oneoff(dest, ["twins-admit", *cli, "--evidence", "/fixture/admission.json"],
                                               mounts=["-v", f"{reviewed}:/fixture/admission.json:ro"]))
+        require(not (stack.root / "public-disabled").exists(), "public opening is explicitly disabled")
         require(re.fullmatch(r"[0-9a-f]{64}", args.approval), "supply the reviewed admission SHA-256")
         require(stack.fixture or stack.time_synchronized(), "live opening requires a synchronized host clock")
         stack.ready()
@@ -414,11 +428,22 @@ class Install:
         try:
             stack.open_gate({"window": args.window, "manifest": release["manifestHash"], "endsAt": current["ends_at"]})
             require(all(p["ok"] for p in stack.edge_checks(dest, external=True, public=True)), "one or more external routes failed to open")
-        except (OSError, ValueError, subprocess.TimeoutExpired):
-            stack.close_gate()
+            gateway.issue(self, stack, dest, self.window(stack, args.window), args.approval)
+        except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.TimeoutExpired):
+            gateway.revoke(stack)
             stack.oneoff(dest, ["twins-invalidate", *cli, "--reason", "asymmetric-opening"])
             raise
         return {"state": "OBSERVING", "window": args.window, "manifest": release["manifestHash"]}
+
+    def catch_up(self, stack):
+        # Persistent timers cover a powered-off host. Also catch a missed start or
+        # a missing timer stamp without launching a second copy under this lock.
+        with sqlite3.connect((stack.private / "observation.db").as_uri() + "?mode=ro", uri=True) as db:
+            stamp = db.execute("SELECT MAX(occurred_at) FROM audit_events WHERE action='backup_verified' AND outcome='success'").fetchone()[0]
+        due = not stamp or (gateway.now() - gateway.utc(stamp)).total_seconds() > 86400
+        if due:
+            command(["systemctl", "start", "--no-block", "hashcrab-stage05-daily.service"])
+        return due
 
     def monitor(self, stack, dest):
         if stack.gate.exists():
@@ -473,6 +498,7 @@ class Install:
         self.journal("MIGRATING", old_version, doc["version"])
         if old:
             self.check_schema(stack, dest)
+            stack.oneoff(dest, ["migrate", "--config", "/configuration/lab.yaml"])
         elif stack.fixture:
             stack.oneoff(dest, ["twins-import", "--config", "/configuration/lab.yaml", "--window", "twins-28d"])
         else:
@@ -503,6 +529,7 @@ class Install:
             return int((now - parsed.replace(tzinfo=parsed.tzinfo or timezone.utc)).total_seconds())
 
         with sqlite3.connect(store.as_uri() + "?mode=ro", uri=True) as db:
+            result["public"] = gateway.diagnostics(stack, db)
             result["windows"] = db.execute("SELECT state,COUNT(*) FROM twins_windows GROUP BY state").fetchall()
             result["queue"] = db.execute("SELECT state,COUNT(*) FROM twins_index_queue GROUP BY state").fetchall()
             result["events"] = db.execute("SELECT COUNT(*) FROM request_facts").fetchone()[0]
@@ -514,7 +541,9 @@ class Install:
             waiting = db.execute("SELECT MIN(next_attempt) FROM twins_index_queue WHERE state IN ('pending','retry')").fetchone()[0]
         result["intake"]["ageSeconds"] = age(result["intake"]["lastEventAt"])
         result["queueOldestDueAt"] = waiting
-        result["backupVerification"] = {"verifiedAt": result["backupVerifiedAt"], "ageSeconds": age(result["backupVerifiedAt"])}
+        verified_age = age(result["backupVerifiedAt"])
+        result["backupVerification"] = {"verifiedAt": result["backupVerifiedAt"], "ageSeconds": verified_age,
+                                        "stale": verified_age is None or not 0 <= verified_age <= 87300}
         process_rows = [json.loads(row) for row in stack.compose(dest, ["ps", "--all", "--format", "json"]).stdout.decode().splitlines()]
         result["services"] = [row.get("Service") for row in process_rows if row.get("State") == "running"]
         result["serviceStates"] = {row["Service"]: row["State"] for row in process_rows}
@@ -583,6 +612,35 @@ class Install:
         old = self.state()
         require(old, "no active installation")
         dest = self.path(old["version"], old.get("edition"))
+        if args.action == "public-disable":
+            atomic(stack.root / "public-disabled", b"", 0o600)
+            gateway.revoke(stack)
+            return {"state": "DISABLED"}
+        if args.action == "public-enable":
+            self.check_window(stack)
+            require(not stack.gate.exists(), "public gate must remain closed")
+            (stack.root / "public-disabled").unlink(missing_ok=True)
+            return {"state": "CLOSED"}
+        if args.action == "confirm-key-check":
+            require(re.fullmatch(LABEL, args.window) and re.fullmatch(LABEL, args.request), "invalid identifiers")
+            signal = gateway.record(stack, dest, args.window, dict(side="key-check", at=gateway.now().isoformat(), reason=args.request))
+            return {"state": signal}
+        if args.action == "public-plan":
+            return gateway.plan(stack, dest)
+        if args.action == "public-report":
+            current = self.window(stack)
+            require(current, "no observing window")
+            source = safe_path(args.input)
+            require(source.is_file() and source.stat().st_size < 65536, "invalid public probe file")
+            report = json.loads(source.read_text())
+            state, reason = gateway.public_probe.outcome(gateway.plan(stack, dest), report)
+            signal = gateway.record(stack, dest, current["id"], dict(side="external", at=report["at"], state=state, reason=reason))
+            return dict(state=state, reason=reason, signal=signal)
+        if args.action == "record-gap":
+            require(re.fullmatch(LABEL, args.window) and re.fullmatch(LABEL, args.reason), "invalid incident identifiers")
+            signal = gateway.record(stack, dest, args.window, dict(side="incident", start=args.start, at=args.detected,
+                                                                     end=args.end, reason=args.reason))
+            return dict(state=signal, window=args.window)
         if args.action == "window-reschedule":
             return self.reschedule(stack, dest, old, args.t0)
         if args.action in ("window-prepare", "admit", "open", "close", "freeze"):
@@ -661,6 +719,12 @@ class Install:
             stack.wait_tls(current)
             return {"state": "RELOADED", "tls": current}
         require(args.action == "_job", "unknown operation")
+        if args.job == "public":
+            result = gateway.run(self, stack, dest)
+            result["resources"] = stack.sample_resources()
+            if not stack.fixture:
+                result["backupDue"] = self.catch_up(stack)
+            return result
         if args.job == "monitor":
             return self.monitor(stack, dest)
         common = ["--config", "/configuration/lab.yaml"]
@@ -723,6 +787,16 @@ def main():
     restore.add_argument("--archive", required=True)
     restore.add_argument("--name", required=True)
     sub.add_parser("verify-backup").add_argument("--archive", required=True)
+    confirmation = sub.add_parser("confirm-key-check")
+    confirmation.add_argument("--window", required=True)
+    confirmation.add_argument("--request", required=True)
+    sub.add_parser("public-disable")
+    sub.add_parser("public-enable")
+    sub.add_parser("public-plan")
+    sub.add_parser("public-report").add_argument("--input", required=True)
+    gap = sub.add_parser("record-gap")
+    for name in ("window", "start", "detected", "end", "reason"):
+        gap.add_argument("--" + name, required=True)
     sub.add_parser("_job").add_argument("job", choices=JOBS)
     args = parser.parse_args()
     try:

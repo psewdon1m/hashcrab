@@ -22,7 +22,7 @@ from release_contract import manifest, require, semver
 
 APP = 61123
 READER = 61124
-JOBS = {"intake": "60s", "daily": "1d", "monitor": "120s"}
+JOBS = {"intake": "60s", "daily": "1d", "monitor": "120s", "public": "60s"}
 GIB = 1 << 30
 BACKUP_HEADROOM = 64 << 20
 TRANSFER_TIMEOUT = 1800
@@ -617,6 +617,29 @@ class Stack:
             actual = output(["docker", "inspect", "-f", "{{.Image}}", container]).strip()
             require(actual == target, f"running {role} does not match the verified image")
 
+    def verify_isolation(self, directory):
+        env = parse((directory / "compose.env").read_text())
+        for role, uid in (("reader", READER), ("app", APP)):
+            container = self.compose(directory, ["ps", "-q", role]).stdout.decode().strip()
+            info = json.loads(docker(["inspect", container]).stdout)[0]
+            limits = info["HostConfig"]
+            require(info["State"]["Running"] and info["Config"]["User"] == f"{uid}:{uid}"
+                    and limits["ReadonlyRootfs"] and "ALL" in limits["CapDrop"]
+                    and any(v.startswith("no-new-privileges") for v in limits["SecurityOpt"])
+                    and not limits["Privileged"], f"unsafe {role} runtime")
+            mounts = {m["Destination"]: (m["Source"], m["RW"]) for m in info["Mounts"]}
+            if role == "reader":
+                require(limits["NetworkMode"] == "none" and not limits["PortBindings"] and mounts == {
+                    "/configuration/reader.yaml": (env["APP_CONFIG"], False),
+                    "/inputs/twin-plan.json": (env["READER_PLAN"], False),
+                    "/published": (env["PUBLISHED"], False),
+                    "/socket": (env["READER_SOCKET_DIR"], True)}, "reader isolation mismatch")
+            else:
+                require(limits["PortBindings"] == {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": self.cfg["CONTROL_PORT"]}]}
+                        and mounts.get("/private") == (str(self.private), True)
+                        and mounts.get("/private/backups") == (str(self.empty), False)
+                        and mounts.get("/private/archives") == (str(self.empty), False), "control isolation mismatch")
+
     def install_jobs(self, directory):
         self.check_legacy_jobs()
         kit = directory / "kit" if "READER_PLAN" in parse((directory / "compose.env").read_text()) else Path(__file__).resolve().parent
@@ -631,17 +654,24 @@ class Stack:
             for p in (unit, timer):
                 require(not p.is_symlink() and (not p.exists() or p.read_text().startswith(marker)),
                         "a periodic job already has another owner")
-            atomic(unit, marker + f"[Unit]\nAfter=docker.service network-online.target\n[Service]\nType=oneshot\nExecStart={self.launcher} _job {job}\n")
+            retry = "Restart=on-failure\nRestartSec=60s\n" if job == "daily" else ""
+            atomic(unit, marker + f"[Unit]\nAfter=docker.service network-online.target nginx.service\n"
+                   f"[Service]\nType=oneshot\nExecStart={self.launcher} _job {job}\n{retry}")
             # Start the first interval when the timer is enabled, even on a host with long uptime.
-            atomic(timer, marker + f"[Timer]\nOnActiveSec={interval}\nOnUnitActiveSec={interval}\n[Install]\nWantedBy=timers.target\n")
+            schedule = f"OnActiveSec={interval}\nOnUnitActiveSec={interval}\n"
+            if job == "daily":
+                schedule = "OnCalendar=*-*-* 00:00:00 UTC\nPersistent=true\n"
+            atomic(timer, marker + f"[Timer]\n{schedule}AccuracySec=5s\n[Install]\nWantedBy=timers.target\n")
         command(["systemctl", "daemon-reload"])
-        command(["systemctl", "enable", "--now", *(f"hashcrab-stage05-{job}.timer" for job in JOBS)])
+        timers = [f"hashcrab-stage05-{job}.timer" for job in JOBS]
+        command(["systemctl", "enable", *timers])
+        command(["systemctl", "restart", *timers])
 
     def timers(self):
         statuses = {}
         for job in JOBS:
             unit = f"hashcrab-stage05-{job}"
-            properties = ["LoadState", "ActiveState", "UnitFileState", "LastTriggerUSec", "NextElapseUSecMonotonic"]
+            properties = ["LoadState", "ActiveState", "UnitFileState", "LastTriggerUSec", "NextElapseUSecMonotonic", "NextElapseUSecRealtime"]
             timer = command(["systemctl", "show", unit + ".timer", *("--property=" + p for p in properties)], check=False)
             service = command(["systemctl", "show", unit + ".service", "--property=Result"], check=False)
             values = {}
@@ -652,16 +682,57 @@ class Stack:
             statuses[job] = values
         return statuses
 
+    def delivery(self, archives):
+        marker = self.private / "backups/.delivered.json"
+        unknown = dict(deliveryState="unknown", pendingBytes=None, pendingCount=None, confirmedBytes=None)
+        if not self.offload_enabled():
+            return dict(unknown, deliveryState="off")
+        try:
+            info = marker.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != APP or info.st_mode & 0o077 or info.st_size > 4 << 20:
+                return unknown
+            report = json.loads(marker.read_text())
+            confirmed, pending = 0, []
+            for path in archives:
+                info = path.stat()
+                if report["files"].get(path.name) == [info.st_size, info.st_mtime_ns, info.st_ino]:
+                    confirmed += info.st_size
+                else:
+                    pending.append(info.st_size)
+            return dict(deliveryState="pending" if pending else "confirmed", pendingBytes=sum(pending),
+                        pendingCount=len(pending), confirmedBytes=confirmed,
+                        acknowledgedAt=datetime.fromtimestamp(report["at"], timezone.utc).isoformat())
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+            return unknown
+
     def resources(self):
         disk = shutil.disk_usage(self.root)
         memory = {fields[0][:-1]: int(fields[1]) for line in Path("/proc/meminfo").read_text().splitlines()
                   if (fields := line.split()) and fields[0] in ("MemTotal:", "MemAvailable:", "SwapTotal:")}
-        backups = sum(p.stat().st_size for p in (self.private / "backups").glob("hashcrab-*.zip") if not p.is_symlink())
+        archives = [p for p in (self.private / "backups").glob("hashcrab-*.zip") if not p.is_symlink()]
+        backups = sum(p.stat().st_size for p in archives)
+        db = sum(p.stat().st_size for p in self.private.glob("observation.db*") if not p.is_symlink())
+        reserve = max(4 * GIB, (disk.total + 4) // 5)
+        work = 3 * db + db // 100 + BACKUP_HEADROOM
+        sample = self.root / "resources.json"
+        previous = json.loads(sample.read_text()) if sample.exists() else {}
         journal = sum(p.stat().st_size for p in self.edge.glob("*.ndjson*") if not p.is_symlink())
-        return {"diskFreeBytes": disk.free, "diskTotalBytes": disk.total, "diskWarn": disk.free < max(disk.total / 5, 4 * 1024**3),
+        sizes = {"databaseBytes": db, "journalBytes": journal, "backupBytes": backups}
+        delivery = self.delivery(archives)
+        delta = {key: size - previous[key] for key, size in {**sizes, "pendingBytes": delivery["pendingBytes"]}.items()
+                 if size is not None and previous.get(key) is not None}
+        return {"diskFreeBytes": disk.free, "diskTotalBytes": disk.total, "diskWarn": disk.free < reserve + work,
+                "reserveBytes": reserve, "backupAndRestoreWorkBytes": work, "archiveCount": len(archives),
+                "retainedForDelivery": self.offload_enabled(), "deltaBytes": delta, "since": previous.get("at"), **sizes, **delivery,
                 "memoryKiB": memory, "memoryWarn": memory["MemAvailable"] < 256 * 1024,
-                "backupBytes": backups, "journalBytes": journal, "rawRotationDays": 7,
+                "rawRotationDays": 7,
                 "backupLimit": None if self.offload_enabled() else 7}
+
+    def sample_resources(self):
+        sizes = self.resources()
+        atomic(self.root / "resources.json", json.dumps({"at": datetime.now(timezone.utc).isoformat(),
+               **{key: sizes[key] for key in ("databaseBytes", "journalBytes", "backupBytes", "pendingBytes")}}), 0o600)
+        return sizes
 
     def time_synchronized(self):
         return command(["timedatectl", "show", "--property=NTPSynchronized", "--value"], check=False).stdout.strip() == b"yes"

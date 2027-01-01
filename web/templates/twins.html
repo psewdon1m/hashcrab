@@ -32,6 +32,8 @@
     <p>{{.Schema}} · {{.Policy}} · {{.Window.Classifier}} · {{.Window.Registry}}</p>
   </details>
   {{if ne .Quality.Scope "UNOBSERVED"}}
+  {{if .Gaps}}<h3>Continuity and missing checks</h3>
+  <ul>{{range .Gaps}}<li>{{.Side}} · {{.Reason}} · UTC {{.Start}} · detected {{.Detected}} · {{if .End}}until {{.End}}{{else}}ongoing{{end}}</li>{{end}}</ul>{{end}}
   <p>Both {{.Coverage.Cells.Both}} · V1 only {{.Coverage.Cells.V1}} · V0 only {{.Coverage.Cells.V0}} · Neither {{.Coverage.Cells.Neither}}</p>
   <p>Reconciled files {{.Quality.Files}} · Duplicates {{.Quality.Duplicates}} · Collisions {{.Quality.Collisions}}</p>
   {{if .ProviderDependent}}<p>The direction depends on which provider is included.</p>{{end}}
@@ -87,6 +89,8 @@
 {{end}}
 {{if .Report}}
 <details><summary>IndexNow notification queue</summary>
+<p>HTTP 202 means the notification was accepted for processing. Local awaiting_key requires provider review without resending. A key visit does not establish indexing.</p>
+<p>Verified Bingbot key visits after HTTP 202 {{.Key.Visited}} {{.Key.Last}}</p>
 {{if .QueueError}}<p>Queue state is temporarily unavailable.</p>{{else}}<ul>{{range .Queue}}<li>{{.State}} · {{.Count}} URLs · {{.Attempts}} attempts</li>{{else}}<li>No notifications queued.</li>{{end}}</ul>{{end}}
 </details>
 {{end}}
@@ -110,9 +114,9 @@
       <th scope="row"><a href="/twins?window={{$.Twins.Window}}&amp;pair={{.ID}}">{{.Source}}</a></th>
       <td>{{.Hub}}</td>
       <td><a href="{{.V1.URL}}">V1 article</a>{{if .V1.First}} · {{.V1.Requests}}<br>First {{.V1.First.Format "2006-01-02 15:04"}} UTC<br>Last {{.V1.Last.Format "2006-01-02 15:04"}} UTC{{end}}
-      {{if $.Twins.Pair}}{{template "twins-inspection" .V1Inspection}}{{end}}</td>
+      {{template "twins-inspection" .V1Inspection}}</td>
       <td><a href="{{.V0.URL}}">V0 article</a>{{if .V0.First}} · {{.V0.Requests}}<br>First {{.V0.First.Format "2006-01-02 15:04"}} UTC<br>Last {{.V0.Last.Format "2006-01-02 15:04"}} UTC{{end}}
-      {{if $.Twins.Pair}}{{template "twins-inspection" .V0Inspection}}{{end}}</td>
+      {{template "twins-inspection" .V0Inspection}}</td>
       <td>{{.Canonical}}</td>
     </tr>{{end}}</tbody>
   </table></div>
@@ -121,11 +125,10 @@
 {{end}}
 {{define "twins-inspection"}}
 {{with .}}
-<p>Canonical selection {{.Selection}} · checked {{.CheckedAt.Format "2006-01-02 15:04 MST"}}</p>
+<p>Google inspection · {{if .Indexed}}{{if deref .Indexed}}Indexed{{else}}Not indexed{{end}}{{else}}Index state unknown{{end}} · Canonical selection {{.Selection}} · checked {{.CheckedAt.Format "2006-01-02 15:04 MST"}}</p>
 {{with .Selected}}<p>Selected URL <a href="{{.}}">{{.}}</a></p>{{end}}
 {{with .UserCanonical}}<p>Declared URL <a href="{{.}}">{{.}}</a></p>{{end}}
 {{if not .LastCrawl.IsZero}}<p>Last crawl {{.LastCrawl.Format "2006-01-02 15:04 MST"}}</p>{{end}}
 {{with .Reason}}<p>{{.}}</p>{{end}}
 {{else}}<p>No inspection for this URL.</p>{{end}}
 {{end}}
-

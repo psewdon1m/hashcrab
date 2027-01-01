@@ -40,6 +40,7 @@ type twinsPage struct {
 	Sources                                                            map[string]externalSourceView
 	Purpose                                                            string
 	InspectedPairs                                                     int
+	Key                                                                twins.KeyEvidence
 	Queue                                                              []twins.QueueStatus
 	ExternalError, QueueError                                          bool
 }
@@ -64,7 +65,27 @@ func (s *Server) twinsAPI(w http.ResponseWriter, r *http.Request) {
 		_ = m.CSV(w)
 		return
 	}
-	writeJSON(w, 200, m)
+	sources, err := twins.ExternalStatus(r.Context(), s.DB, m.Window.ID)
+	if err != nil {
+		writeJSONError(w, 503, "EXTERNAL_UNAVAILABLE", "External data unavailable")
+		return
+	}
+	queue, err := twins.IndexQueueStatus(r.Context(), s.DB, m.Window.ID)
+	if err != nil {
+		writeJSONError(w, 503, "QUEUE_UNAVAILABLE", "IndexNow queue unavailable")
+		return
+	}
+	key, err := twins.IndexKeyEvidence(r.Context(), s.DB, m.Window.ID)
+	if err != nil {
+		writeJSONError(w, 503, "QUEUE_UNAVAILABLE", "Key evidence unavailable")
+		return
+	}
+	writeJSON(w, 200, struct {
+		twins.Measurement
+		External map[string]externalSourceView `json:"external"`
+		Queue    []twins.QueueStatus           `json:"queue"`
+		Key      twins.KeyEvidence             `json:"keyEvidence"`
+	}{m, operatorSources(m.Window.Start, s.Now(), sources), queue, key})
 }
 func (s *Server) twinsPage(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
@@ -112,6 +133,8 @@ func (s *Server) twinsPage(w http.ResponseWriter, r *http.Request) {
 			t.Sources = operatorSources(m.Window.Start, s.Now(), sources)
 			t.Queue, err = twins.IndexQueueStatus(r.Context(), s.DB, t.Window)
 			t.QueueError = err != nil
+			t.Key, err = twins.IndexKeyEvidence(r.Context(), s.DB, t.Window)
+			t.QueueError = t.QueueError || err != nil
 			external := map[string]twins.ExternalRow{}
 			inspection := sources["google-inspection"]
 			for _, row := range inspection.Rows {

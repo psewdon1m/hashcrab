@@ -99,6 +99,10 @@ func MonitorLocal(ctx context.Context, db *sql.DB, cfg config.Config, now time.T
 	checks = append(checks, check{"ingestion-lag", "CRITICAL", "INGESTION_LAG", "active edge log is missing or has stale uncommitted bytes", rawHealthy, map[string]any{"path": cfg.Paths.RawLog, "pendingBytes": pendingBytes, "staleSeconds": int64(staleFor.Seconds())}})
 
 	entries, err := os.ReadDir(cfg.Paths.BackupDir)
+	maxAge := 36 * time.Hour
+	if cfg.IsTwins() {
+		maxAge = 24*time.Hour + 15*time.Minute
+	}
 	backupHealthy := err == nil
 	latestBackup := time.Time{}
 	if err == nil {
@@ -114,7 +118,7 @@ func MonitorLocal(ctx context.Context, db *sql.DB, cfg config.Config, now time.T
 				latestBackup = info.ModTime().UTC()
 			}
 		}
-		backupHealthy = !latestBackup.IsZero() && now.Sub(latestBackup) <= 36*time.Hour
+		backupHealthy = !latestBackup.IsZero() && now.Sub(latestBackup) <= maxAge
 	} else if !os.IsNotExist(err) {
 		return MonitorResult{}, err
 	}
@@ -122,7 +126,7 @@ func MonitorLocal(ctx context.Context, db *sql.DB, cfg config.Config, now time.T
 	if !latestBackup.IsZero() {
 		backupAge = int64(now.Sub(latestBackup).Seconds())
 	}
-	checks = append(checks, check{"backup-freshness", "WARNING", "BACKUP_STALE", "no recent non-empty backup ZIP exists", backupHealthy, map[string]any{"directory": cfg.Paths.BackupDir, "ageSeconds": backupAge, "maximumAgeSeconds": int64((36 * time.Hour).Seconds())}})
+	checks = append(checks, check{"backup-freshness", "WARNING", "BACKUP_STALE", "no recent non-empty backup ZIP exists", backupHealthy, map[string]any{"directory": cfg.Paths.BackupDir, "ageSeconds": backupAge, "maximumAgeSeconds": int64(maxAge.Seconds())}})
 
 	result := MonitorResult{Checked: len(checks)}
 	for _, item := range checks {

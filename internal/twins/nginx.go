@@ -125,6 +125,7 @@ http {
 `)
 	if host.CertificateDir != "" {
 		b.WriteString(`  map "$remote_addr:$http_user_agent" $twins_probe {
+    ~:HashCrab-Public-Probe/1[.]0$ 2;
     default 0;
     "127.0.0.1:HashCrabMonitor/1.0" 1;
     "127.0.0.2:HashCrabMonitor/1.0" 1;
@@ -137,7 +138,7 @@ http {
     ~^[01]:[^:]*:: 1;
     ~:421$ 1;
   }
-  map $operational $observation { 0 1; 1 0; }
+  map "$twins_probe:$operational" $observation { default 0; "0:0" 1; }
   map "$twins_probe:$status" $operation { default control; ~:421$ host-mismatch; ~^1: monitor; }
 `)
 	} else {

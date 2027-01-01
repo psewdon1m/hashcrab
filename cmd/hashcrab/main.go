@@ -46,7 +46,7 @@ func main() {
 	}
 }
 
-func run(args []string) error {
+func run(args []string) (returnedErr error) {
 	if len(args) == 0 {
 		return usageError()
 	}
@@ -268,7 +268,7 @@ func run(args []string) error {
 				if err != nil {
 					return err
 				}
-				update, err = classify.FetchRegistry(ctx, cfg.Registry, client)
+				update, err = classify.FetchRegistry(ctx, classify.WithReflection(cfg.Registry), client)
 				if err != nil {
 					return err
 				}
@@ -592,6 +592,34 @@ func run(args []string) error {
 			results = append(results, result)
 		}
 		return printJSON(results)
+	case "twins-probe":
+		window := fs.String("window", "", "observation ID")
+		input := fs.String("input", "", "probe file")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		ctx := context.Background()
+		cfg, s, err := openConfigured(ctx, *configPath)
+		if err != nil {
+			return err
+		}
+		defer s.Close()
+		if !cfg.IsTwins() {
+			return errors.New("twins profile required")
+		}
+		raw, err := os.ReadFile(*input)
+		if err != nil {
+			return err
+		}
+		var probe twins.Probe
+		if err = json.Unmarshal(raw, &probe); err != nil {
+			return err
+		}
+		signal, err := twins.RecordProbe(ctx, s.DB, *window, probe, time.Now().UTC())
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]string{"signal": signal})
 	case "classify":
 		once := fs.Bool("once", false, "run one batch only")
 		if err := fs.Parse(args[1:]); err != nil {
@@ -603,6 +631,18 @@ func run(args []string) error {
 			return err
 		}
 		defer s.Close()
+		total := 0
+		if cfg.IsTwins() {
+			if err = classify.StartRun(ctx, s.DB, time.Now()); err != nil {
+				return err
+			}
+			defer func() {
+				finishErr := classify.FinishRun(ctx, s.DB, time.Now(), total, returnedErr)
+				if returnedErr == nil {
+					returnedErr = finishErr
+				}
+			}()
+		}
 		protector, err := loadProtector(cfg)
 		if err != nil {
 			return err
@@ -627,7 +667,6 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		total := 0
 		for {
 			n, runErr := classifier.RunPending(ctx, cfg.Limits.ClassificationBatch)
 			if runErr != nil {

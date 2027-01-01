@@ -3,6 +3,7 @@ package twins
 import (
 	"context"
 	"database/sql"
+	"github.com/hashcrab/hashcrab/internal/classify"
 	"slices"
 )
 
@@ -90,7 +91,7 @@ func secondaryFacts(ctx context.Context, db queryer, w Window) (*Secondary, erro
  COALESCE(c.provider_id,''),COALESCE(c.identity_confidence,''),COALESCE(a.purpose,'')
  FROM request_facts f LEFT JOIN classification_events c ON c.request_id=f.request_id AND c.registry_version=? AND c.classifier_version=?
  LEFT JOIN registry_agents a ON a.registry_version=c.registry_version AND a.agent_id=c.agent_id AND a.provider_id=c.provider_id
- WHERE f.experiment_id=? AND f.content_snapshot_version=? AND f.edge_policy_version=? AND f.timestamp_utc>=? AND f.timestamp_utc<? AND f.traffic_origin='external'
+ WHERE f.experiment_id=? AND f.content_snapshot_version=? AND f.edge_policy_version=? AND f.timestamp_utc>=? AND f.timestamp_utc<? AND f.traffic_origin='external' AND NOT `+classify.ProbeSQL+`
  ORDER BY f.timestamp_utc,f.request_id`, w.Registry, w.Classifier, w.Manifest.Experiment, w.Manifest.Snapshot, PolicyVersion, sqlTime(w.Start), sqlTime(w.End))
 	if err != nil {
 		return nil, err
@@ -198,6 +199,23 @@ func secondaryFacts(ctx context.Context, db queryer, w Window) (*Secondary, erro
 		slices.Sort(out.PairPurposes[source])
 	}
 	return out, nil
+}
+
+type KeyEvidence struct {
+	Visited int    `json:"verifiedVisits"`
+	Last    string `json:"lastVisit,omitempty"`
+}
+
+func IndexKeyEvidence(ctx context.Context, db *sql.DB, window string) (KeyEvidence, error) {
+	var result KeyEvidence
+	err := db.QueryRowContext(ctx, `SELECT COUNT(*),COALESCE(MAX(f.timestamp_utc),'') FROM request_facts f
+ JOIN twins_windows w ON f.experiment_id=w.experiment AND f.content_snapshot_version=w.snapshot
+ JOIN classification_events c ON c.request_id=f.request_id AND c.registry_version=w.registry_version AND c.classifier_version=w.classifier_version
+ WHERE w.id=? AND f.route_class='indexnow_key' AND f.traffic_origin='external' AND f.method='GET' AND f.status=200 AND f.response_bytes>0
+ AND c.agent_id='microsoft:bingbot' AND c.identity_confidence IN ('VERIFIED_CIDR','VERIFIED_DNS')
+ AND f.timestamp_utc>=w.starts_at AND f.timestamp_utc<w.ends_at
+ AND f.timestamp_utc>=(SELECT MIN(attempted_at) FROM twins_index_queue WHERE window_id=w.id AND mode='live' AND last_status=202)`, window).Scan(&result.Visited, &result.Last)
+	return result, err
 }
 
 type QueueStatus struct {

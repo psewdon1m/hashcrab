@@ -25,6 +25,10 @@
   <p>1xx {{index .StatusCounts 1}} · 2xx {{index .StatusCounts 2}} · 3xx {{index .StatusCounts 3}} · 4xx {{index .StatusCounts 4}} · 5xx {{index .StatusCounts 5}}</p>
   <p>{{.Verified}} verified requests · {{.Claimed}} claimed · {{.Unknown}} unknown</p>
   {{end}}
+  <p>Own checks {{.Split.Own}} (article deliveries {{.Split.OwnArticles}}) · Verified agents {{.Split.Agents}} · Likely scanning {{.Split.Scanning}} · Other {{.Split.Other}}</p>
+  {{if .ReflectionState}}<p>Registry {{.Registry}} · Reflectionbot network source {{.ReflectionState}} {{.ReflectionSource}} · 7-day verification limit</p>{{end}}
+  {{if .Agents}}<details><summary>Agent claims and network evidence by site</summary>
+  <ul>{{range .Agents}}<li>{{.Site}} · {{.Name}} · {{.Confidence}} · {{.Purpose}} · {{.Requests}} requests · {{.Articles}} distinct articles · First {{.First}} UTC</li>{{end}}</ul></details>{{end}}
   {{if $.TrafficLink}}<a href="{{$.TrafficLink}}">Open traffic for this period</a>{{end}}
   {{if eq $.Active "traffic"}}
     {{if .Series}}

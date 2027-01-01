@@ -70,6 +70,20 @@ def respond(directory, request, stdout, uid, since):
                 os.unlink(name, dir_fd=directory)
                 removed.append(name)
         os.fsync(directory)
+        kept = {}
+        for row in rows:
+            if row["name"] not in removed:
+                info = os.stat(row["name"], dir_fd=directory, follow_symlinks=False)
+                kept[row["name"]] = [info.st_size, info.st_mtime_ns, info.st_ino]
+        # Write only after the complete inventory has been acknowledged.
+        tmp = ".delivered-" + os.urandom(8).hex()
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+        with os.fdopen(fd, "w") as stream:
+            json.dump({"at": time.time(), "files": kept}, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, ".delivered.json", src_dir_fd=directory, dst_dir_fd=directory)
+        os.fsync(directory)
         answer = {"accepted": len(rows), "removed": removed}
     stdout.write((json.dumps(answer) + "\n").encode())
 

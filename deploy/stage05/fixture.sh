@@ -82,6 +82,12 @@ PY
 }
 if [[ $reference != "$kit" ]]; then
     initial=$(jq -er .version "$root/active.json")
+    if [[ $initial == v0.0.8 ]]; then
+        export -f request retry_maintenance_lock
+        export tls scratch zone port
+        bash "$(dirname -- "$0")/incident-fixture.sh" "$root" "$initial" "$published" "$kit" "$evidence"
+        exit 0
+    fi
     jq --arg now "$published" '{manifestHash, mode:"local", checkedAt:$now, hosts, tls:true,
         intake:true, isolation:true, barrier:true}' "$root/releases/$initial/published/content/twins-manifest.json" > "$root/private/admission.json"
     chown 61123:61123 "$root/private/admission.json"
@@ -167,6 +173,9 @@ for pair in "owner:$owner" "readonly:$visitor"; do
     code=$(request api -o /dev/null -c "$scratch/cookie" -w '%{http_code}' \
         --data-urlencode "username=$account" --data-urlencode "password@$scratch/password" "https://api.$zone:$port/login")
     test "$code" = 303
+    request api --fail -b "$scratch/cookie" "https://api.$zone:$port/api/control/v1/twins?window=twins-28d" | jq -e '.pairs|length==72' >/dev/null
+    request api --fail -b "$scratch/cookie" "https://api.$zone:$port/api/control/v1/traffic" | jq -e '.Traffic.breakdown' >/dev/null
+    request api --fail -b "$scratch/cookie" "https://api.$zone:$port/system" | grep -q 'On demand'
     request api --fail -b "$scratch/cookie" "https://api.$zone:$port/twins" >/dev/null
 done
 test "$(request climate-a -o /dev/null -w '%{http_code}' "https://climate-a.$zone:$port/mcp")" = 405
@@ -278,7 +287,7 @@ grep -Fq 'one or more external routes failed to open' "$scratch/partial-error"
 assert_public_status 404
 test ! -e /run/hashcrab-stage05/public
 test "$(index_code climate-a)" = 404
-systemctl stop hashcrab-stage05-{intake,daily,monitor}.{timer,service}
+systemctl stop hashcrab-stage05-{intake,daily,monitor,public}.{timer,service}
 "${compose[@]}" stop app >/dev/null
 python3 - "$root/private/observation.db" "$scratch/pre-gate.db" > "$evidence/gate-partial-result.json" <<'PY'
 import json, sqlite3, sys
@@ -297,6 +306,22 @@ sleep 1
 gate_approval=$(prepare_gate gate-success)
 retry_maintenance_lock "$root/deploy.sh" open --window twins-28d --fixture-at "$published" --approval "$gate_approval" > "$evidence/gate-open.json"
 assert_public_status 200
+PYTHONPATH="$kit" PYTHONDONTWRITEBYTECODE=1 python3 - "$root" "$live" > "$evidence/public-contract.json" <<'PY'
+import json,sys,ssl
+from pathlib import Path
+from stack import Stack
+from host import parse
+import gateway,public_probe
+root,live=map(Path,sys.argv[1:])
+stack=Stack(root,parse((root/".env").read_text()),True)
+stack.verify_isolation(live)
+doc=gateway.plan(stack,live)
+report=public_probe.check(doc,stack.tls_request,ssl.create_default_context(cafile=stack.cfg["TLS_CA_FILE"]))
+assert public_probe.outcome(doc,report)==("ok","")
+print(json.dumps(dict(allowed=sum(r["status"]==200 for r in report["routes"]),
+                      denied=sum(r["status"]==404 for r in report["routes"]),
+                      digestChecks=sum(bool(r["sha256"]) for r in doc["routes"]))))
+PY
 external climate-a --fail "https://climate-a.$zone:$port$index_path" | cmp - "$index_key_file"
 for role in web models climate-b agent-web agent-models api; do test "$(index_code "$role")" = 404; done
 external climate-a --fail -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
@@ -310,6 +335,7 @@ retry_maintenance_lock "$root/deploy.sh" indexnow-off | jq -e '.state=="OFF"' >/
 test "$(index_code climate-a)" = 404
 assert_public_status 200
 retry_maintenance_lock "$root/deploy.sh" close --fixture-at "$published" > "$evidence/gate-closed.json"
+systemctl start hashcrab-stage05-public.timer
 assert_public_status 404
 test "$(index_code climate-a)" = 404
 retry_maintenance_lock "$root/deploy.sh" indexnow-status --window twins-28d > "$evidence/indexnow-status.json"
