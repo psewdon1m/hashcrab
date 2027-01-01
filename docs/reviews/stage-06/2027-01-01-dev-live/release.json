@@ -1,0 +1,37 @@
+{
+  "version": "v0.0.9",
+  "revision": "c33d1074e1a53393ffeee9efe3c4ae0737c6dbe9",
+  "releaseID": 506670731,
+  "ci": 53164093638,
+  "workflow": 53166540142,
+  "publishedJob": 164640356150,
+  "assets": 11,
+  "checksumMatches": true,
+  "assetBytesMatchCandidate": true,
+  "platform": "linux/amd64",
+  "pull": [
+    "latest",
+    "v0.0.9",
+    "sha-c33d1074e1a53393ffeee9efe3c4ae0737c6dbe9",
+    "digest"
+  ],
+  "images": {
+    "app": "sha256:9b9c60940184abf221844c796a8221f9d191e490d7316d4c6a54cdbaeb3b59a7",
+    "reader": "sha256:2c8b4dc4875224efddc912c64e70a427234e99bbdacd1d4898b24d4ad03ab310"
+  },
+  "artifacts": {
+    "18411733373": "a1596b1d65c564fe9cfdad65c9517e38d7a11d53aee9eb3c9270a5fe74e929ad",
+    "18411424455": "435bfe34ce1f6e2d9e6b5890762fbe8986300bb1fddd52787c00af2cbe0aefc9",
+    "18412202789": "b05d663c219ba397788292fe11b5720dc8b49407ba7d8437e9aab777e997bbd4",
+    "18411119713": "5f5d6766af30502f4f75547fb24f8105afd1c1fcef0a39eb433e57fe1071affd",
+    "18412736069": "40c605ca5634596995724e75c8a1cbfdebed43f940ac544c447cecfa27924289",
+    "18413155907": "078abb2949aea08008ba81509e25edbccec2febb95ceb20828e95572a6985c7b",
+    "18412239716": "0380844a40d84447895981f94ddf55c650b82cb3753ec465a815fcddda03da8c"
+  },
+  "catchUp": {
+    "previousCopies": 3,
+    "nextCopies": 4,
+    "verified": true,
+    "restored": true
+  }
+}
