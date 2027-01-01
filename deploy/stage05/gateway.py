@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import ssl
 import subprocess
 import tempfile
 
@@ -134,7 +135,8 @@ def run(install, stack, dest):
     if status["required"] == "open":
         try:
             doc = plan(stack, dest)
-            report = public_probe.check(doc, stack.tls_request if stack.fixture else None)
+            context = ssl.create_default_context(cafile=stack.cfg["TLS_CA_FILE"]) if stack.fixture else None
+            report = public_probe.check(doc, stack.tls_request if stack.fixture else None, context)
             state, reason = public_probe.outcome(doc, report)
             status["host"] = dict(state=state, reason=reason, at=report["at"], passed=sum(
                 r["status"] == p["expected"] and not r["reason"] for p, r in zip(doc["routes"], report["routes"])),

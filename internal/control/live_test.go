@@ -2,11 +2,13 @@ package control
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"github.com/hashcrab/hashcrab/internal/classify"
 	"github.com/hashcrab/hashcrab/internal/config"
 	"github.com/hashcrab/hashcrab/internal/twins"
 	"net/url"
+	"os"
 	"testing"
 	"time"
 )
@@ -143,8 +145,52 @@ func TestTrafficHistoricalSlice(t *testing.T) {
 	if !verified {
 		t.Fatal(data.Agents)
 	}
+	add("bing-key", 4000, key, "bingbot", "agent", 200)
+	exec(`INSERT INTO classification_events(request_id,classifier_version,registry_version,claimed_agent,provider_id,agent_id,automation_class,verification_method,identity_confidence,endpoint_fingerprint,fingerprint_version,key_epoch,classified_at)
+ VALUES('bing-key',?,?,'bingbot','microsoft','microsoft:bingbot','verified_search_bot','official_cidr','VERIFIED_CIDR','agent','v1','test',?)`, classify.Version, cfg.Registry.Version, start.Format(time.RFC3339))
+	visit, err := twins.IndexKeyEvidence(ctx, s.DB, "slice")
+	if err != nil || visit.Visited != 1 {
+		t.Fatalf("key evidence %v %v", visit, err)
+	}
+	queue, err := twins.IndexQueueStatus(ctx, s.DB, "slice")
+	if err != nil || len(queue) != 1 || queue[0].State != "live: awaiting_key" || queue[0].Attempts != 1 {
+		t.Fatalf("queue changed %v %v", queue, err)
+	}
+	snapshots, err := twins.ExternalStatus(ctx, s.DB, "slice")
+	if err != nil || len(snapshots["google-inspection"].Rows) != 0 {
+		t.Fatal("key visit must not imply indexing")
+	}
 	report, err := twins.Measure(ctx, s.DB, "slice")
 	if err != nil || len(report.Pairs) != 72 || report.Coverage.V1 != 0 || report.Coverage.V0 != 0 {
 		t.Fatalf("coverage %+v, %v", report.Coverage, err)
+	}
+
+	yes, no := true, false
+	pair := report.Pairs[0]
+	day := start.Format(time.DateOnly)
+	payload := twins.ExternalSnapshot{Schema: "twins-external.v1", Source: "google-inspection", State: "partial", Received: start.Add(time.Hour), From: day, Until: day, Timezone: "UTC", Scope: "url", Rows: []twins.ExternalRow{
+		{URL: pair.V1.URL, Indexed: &yes, Selected: pair.V1.URL}, {URL: pair.V0.URL, Indexed: &no, Selected: pair.V1.URL},
+	}}
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatal(err)
+	}
+	file := t.TempDir() + "/partial.json"
+	if err = os.WriteFile(file, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if _, err = twins.ImportExternal(ctx, s.DB, "slice", file); err != nil {
+			t.Fatal(err)
+		}
+	}
+	snapshots, err = twins.ExternalStatus(ctx, s.DB, "slice")
+	source := operatorSources(start, start.Add(4*24*time.Hour), snapshots)["google-inspection"]
+	if err != nil || !source.Stale || len(source.Rows) != 2 || !*source.Rows[0].Indexed || *source.Rows[1].Indexed || source.Rows[1].Selected != pair.V1.URL {
+		t.Fatalf("inspection %+v %v", source, err)
+	}
+	var count int
+	if err = s.DB.QueryRow("SELECT count(*) FROM twins_external_snapshots").Scan(&count); err != nil || count != 1 {
+		t.Fatal("external replay")
 	}
 }

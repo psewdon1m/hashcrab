@@ -68,6 +68,25 @@ class Schedule(unittest.TestCase):
             self.assertEqual(status["host"]["state"], "stale")
             self.assertEqual(status["external"]["state"], "unknown")
 
+    def test_overdue_backup_restart(self):
+        import sqlite3
+        from deploy import Install
+        with tempfile.TemporaryDirectory() as folder:
+            private = Path(folder)
+            with sqlite3.connect(private / "observation.db") as db:
+                db.execute("CREATE TABLE audit_events(action,outcome,occurred_at)")
+                now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+                db.execute("INSERT INTO audit_events VALUES('backup_verified','success',?)",
+                           ((now - timedelta(hours=23)).isoformat(),))
+            root = Mock(private=private)
+            with patch("deploy.command") as run, patch.object(gateway, "now", return_value=now):
+                self.assertFalse(Install.catch_up(None, root))
+                run.assert_not_called()
+                with sqlite3.connect(private / "observation.db") as db:
+                    db.execute("UPDATE audit_events SET occurred_at=?", ((now - timedelta(hours=25)).isoformat(),))
+                self.assertTrue(Install.catch_up(None, root))
+                run.assert_called_once_with(["systemctl", "start", "--no-block", "hashcrab-stage05-daily.service"])
+
     def test_calendar_and_public_timer(self):
         from stack import Stack
         with tempfile.TemporaryDirectory() as folder:

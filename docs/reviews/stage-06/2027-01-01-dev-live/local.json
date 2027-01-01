@@ -2,12 +2,18 @@
   "source": "v0.0.8",
   "sourceRevision": "fc21e3fcbf9c9060419c4bc2ff96b15e08ba2081",
   "environment": "Ubuntu 24.04 WSL, Docker 29.1.3, Compose 2.40.3, isolated TLS registry for candidate",
-  "origin": {"verifiedAssets": 11, "pinnedImages": 2},
+  "origin": {
+    "verifiedAssets": 11,
+    "pinnedImages": 2
+  },
   "migration": {
     "activeUpdateRejected": true,
     "originalWindow": "INVALID",
     "originalEvents": 1,
-    "oldDryRun": {"urls": 81, "attempts": 81},
+    "oldDryRun": {
+      "urls": 81,
+      "attempts": 81
+    },
     "originalArchiveVerified": true,
     "restore": true,
     "secretsUnchanged": true,
@@ -16,10 +22,65 @@
     "indexNowLiveCalls": 0
   },
   "trafficFixture": {
-    "requests": 1819, "own": 282, "ownArticleDeliveries": 28,
-    "outside": 1537, "likelyScanning": 1385, "other": 152,
-    "reflection": {"requests": 102, "v1": 67, "v0": 0, "denominator": 72},
-    "aiSearch": {"v1": 0, "v0": 0, "denominator": 72}
+    "requests": 1819,
+    "own": 282,
+    "ownArticleDeliveries": 28,
+    "outside": 1537,
+    "likelyScanning": 1385,
+    "other": 152,
+    "reflection": {
+      "requests": 102,
+      "v1": 67,
+      "v0": 0,
+      "denominator": 72
+    },
+    "aiSearch": {
+      "v1": 0,
+      "v0": 0,
+      "denominator": 72
+    }
   },
-  "tests": {"linuxGoPackages": 17, "vet": "passed", "offload": 7, "soak": 16}
+  "tests": {
+    "linuxGoPackages": 17,
+    "vet": "passed",
+    "offload": 7,
+    "soak": 16,
+    "deploy": 26,
+    "goTrafficRegression": "PASS",
+    "heartbeat": "PASS",
+    "sourceFreshness": "PASS",
+    "continuity": "PASS"
+  },
+  "host": {
+    "routes": {
+      "allowed": 13,
+      "denied": 11,
+      "digestChecks": 12
+    },
+    "internal": {
+      "wrongBodyRaisedAlert": true,
+      "restoredClearedAlert": true,
+      "additionalRawBytes": 0,
+      "healthyChecks": 24
+    },
+    "timers": 4,
+    "systemdVerify": true,
+    "twoAccounts": true,
+    "closedExternal": true,
+    "partialOpeningReverted": true,
+    "backupAndRestore": true,
+    "daemonRestart": true,
+    "rescheduled": true,
+    "boot": {
+      "markerLost": true,
+      "kernelShared": true,
+      "simulatedNewBootID": true,
+      "recovered": true,
+      "passed": 24,
+      "repeat": "open",
+      "coverage": "INVALID",
+      "disabled": "closed",
+      "newQueue": 0
+    }
+  }
 }
